@@ -8,3 +8,4 @@
 [uid=0 gid=0 perms=755] vitalwatch/alarmd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/alarmd
 [uid=0 gid=0 perms=755] vitalwatch/watchdogd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/watchdogd
 [uid=0 gid=0 perms=755] vitalwatch/fault_inject=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/fault_inject
+[uid=0 gid=0 perms=755] vitalwatch/vwdash=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/vwdash

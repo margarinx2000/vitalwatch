@@ -52,8 +52,18 @@ Working today (verified on QNX 8.0 under QEMU, x86_64):
   `resume` a named component, resolved through the watchdog's
   pidfiles). `sensor_sim` also has an in-band one-shot `hang`
   scenario that wedges its own producer loop.
+- `vwdash` — console dashboard. A read-only observer: it drains the
+  vitals ring from its own cursor (re-evaluating alarmd's clinical
+  rules with the same two-reading confirmation), reads the watchdog
+  heartbeat table for component liveness, and counts watchdog
+  restarts from pidfile pid changes. ANSI in-place redraw at 1–2 Hz
+  (or `--plain` frames for log capture), with a live sensor→eval
+  latency readout on the same `ClockCycles()` basis as alarmd's
+  histogram. Verified on target: frames showed the tachy scenario's
+  CRITICAL state (`HR >150 bpm`) and, after `fault_inject kill
+  alarmd`, the restarted alarmd's new pid with restarts=1.
 
-Roadmap: console dashboard → demo video.
+Roadmap: codelab → public repo / Devpost → demo video.
 
 ## Evidence of QNX use
 
@@ -72,6 +82,9 @@ Roadmap: console dashboard → demo video.
   spawning (`posix_spawn`), death/stall detection with bounded-time
   restart, dependency-ordered failover — `src/watchdogd.c`; every
   component heartbeats while healthy (`include/vitals.h`).
+- Read-only observability: a second, independent consumer of the
+  ring + heartbeat table renders the live console dashboard —
+  `src/vwdash.c`.
 - Built with the QNX SDP 8.0 toolchain (`qcc -Vgcc_ntox86_64`), baked
   into a `mkqnximage` QEMU system image — `Makefile`, `vm/`.
 
@@ -82,7 +95,7 @@ host QEMU (x86_64).
 
 ```sh
 source ~/qnx/qnx800/qnxsdp-env.sh   # SDP 8.0 environment
-make                                # -> build/x86_64/{vitalsd,sensor_sim,alarmd,watchdogd,fault_inject}
+make                                # -> build/x86_64/{vitalsd,sensor_sim,alarmd,watchdogd,fault_inject,vwdash}
 
 # Bake the binaries into the QEMU image's data partition and rebuild:
 cd vm && mkqnximage --build=all --noprompt && cd ..
@@ -97,6 +110,20 @@ tools/serial.py --send "/data/vitalwatch/fault_inject kill alarmd"  # watchdog r
 tools/serial.py --send "/data/vitalwatch/fault_inject stall ecg"    # heartbeat stall -> restart
 tools/serial.py --send "/data/vitalwatch/fault_inject kill vitalsd" # dependency-ordered failover
 tools/serial.py --send "slay watchdogd"                             # clean pipeline shutdown
+
+# Console dashboard on the target (q quits in the foreground;
+# --plain emits log-friendly frames instead of ANSI redraws):
+tools/serial.py --send "/data/vitalwatch/vwdash"
+
+# Long supervised sessions are better driven with the duplex console:
+# it logs everything the guest prints and sends commands appended to
+# a command file (serial.py's read loop never idles out while the
+# continuous producers are running):
+tools/console.py --log vm/output/session.log --cmdfile /tmp/vw-cmd &
+echo '/data/vitalwatch/watchdogd ecg=tachy spo2 nibp &' >> /tmp/vw-cmd
+
+# Latency / recovery charts from the on-target logs (Devpost-ready):
+tools/latency_chart.py              # text report + vm/output/latency-chart.svg
 
 # Or run the components by hand:
 tools/serial.py --send "/data/vitalwatch/vitalsd &"
@@ -120,8 +147,12 @@ Target: QNX 8.0.0, x86_64, QEMU (2 vCPU / 1 GB), serial console.
 - `src/watchdogd.c` — pipeline watchdog (heartbeat supervision,
   bounded-time restart, dependency-ordered failover)
 - `src/fault_inject.c` — fault-injection tool for watchdog demos
+- `src/vwdash.c` — console dashboard (ring consumer, heartbeat /
+  pidfile observer, ANSI + plain renderers)
 - `vm/` — `mkqnximage` project (image definition + local snippets)
-- `tools/` — host-side VM launcher + serial-console driver
+- `tools/` — host-side VM launcher, serial-console drivers
+  (`serial.py` one-shot, `console.py` duplex session console) and
+  `latency_chart.py` (log → text/SVG latency + recovery charts)
 
 ## License
 
