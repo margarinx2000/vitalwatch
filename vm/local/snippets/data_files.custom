@@ -1,0 +1,7 @@
+# local/snippets/data_files.custom
+# Placeholder for local list of files to add to data partition
+
+# VitalWatch binaries -> /data/vitalwatch/ on the target
+[uid=0 gid=0 dperms=755 type=dir] vitalwatch
+[uid=0 gid=0 perms=755] vitalwatch/vitalsd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/vitalsd
+[uid=0 gid=0 perms=755] vitalwatch/sensor_sim=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/sensor_sim

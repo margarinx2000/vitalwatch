@@ -1,0 +1,4 @@
+build/
+vm/output/
+vm/local/qemu-options
+*.o
