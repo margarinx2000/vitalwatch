@@ -5,3 +5,4 @@
 [uid=0 gid=0 dperms=755 type=dir] vitalwatch
 [uid=0 gid=0 perms=755] vitalwatch/vitalsd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/vitalsd
 [uid=0 gid=0 perms=755] vitalwatch/sensor_sim=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/sensor_sim
+[uid=0 gid=0 perms=755] vitalwatch/alarmd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/alarmd

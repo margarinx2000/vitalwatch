@@ -1,7 +1,7 @@
 /*
  * sensor_sim - simulated patient-monitor sensor for VitalWatch.
  *
- * Usage: sensor_sim <ecg|spo2|nibp> [count]
+ * Usage: sensor_sim <ecg|spo2|nibp> [count] [scenario]
  *
  * Emits vital_reading_t records to /dev/vitals at a sensor-realistic
  * fixed rate (ECG 4 Hz, SpO2 1 Hz, NIBP every 5 s), each stamped with
@@ -9,6 +9,13 @@
  * sensor->manager latency. Values follow a plausible resting-patient
  * model: slow sinusoidal drift plus small noise. Deterministic seed
  * per sensor type so demo runs are reproducible.
+ *
+ * Scenarios drive the patient out of the clinical envelope so the
+ * alarm supervisor can be exercised end to end:
+ *   ecg  tachy  heart rate ramps 72 -> ~168 bpm (WARNING, then CRITICAL)
+ *   ecg  brady  heart rate sinks 72 -> ~34 bpm  (WARNING, then CRITICAL)
+ *   spo2 desat  SpO2 sinks 97.5 -> ~84 %        (WARNING, then CRITICAL)
+ *   nibp hyper  pressure ramps to ~195/128      (WARNING, then CRITICAL)
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -36,9 +43,13 @@ static int noise(int amp)
     return (rand() % (2 * amp + 1)) - amp;
 }
 
+enum scenario { SC_NONE, SC_TACHY, SC_BRADY, SC_DESAT, SC_HYPER };
+
 int main(int argc, char **argv)
 {
     const char *kind;
+    const char *scenario = NULL;
+    enum scenario sc = SC_NONE;
     uint32_t sensor;
     double hz;
     long count = 20;
@@ -47,12 +58,15 @@ int main(int argc, char **argv)
     uint32_t seq = 0;
 
     if (argc < 2) {
-        fprintf(stderr, "usage: sensor_sim <ecg|spo2|nibp> [count]\n");
+        fprintf(stderr,
+                "usage: sensor_sim <ecg|spo2|nibp> [count] [scenario]\n");
         return EXIT_FAILURE;
     }
     kind = argv[1];
     if (argc >= 3)
         count = atol(argv[2]);
+    if (argc >= 4)
+        scenario = argv[3];
 
     if (strcmp(kind, "ecg") == 0) {
         sensor = VSENSOR_ECG;
@@ -68,6 +82,24 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
+    if (scenario != NULL) {
+        if (strcmp(scenario, "tachy") == 0 && sensor == VSENSOR_ECG)
+            sc = SC_TACHY;
+        else if (strcmp(scenario, "brady") == 0 && sensor == VSENSOR_ECG)
+            sc = SC_BRADY;
+        else if (strcmp(scenario, "desat") == 0 && sensor == VSENSOR_SPO2)
+            sc = SC_DESAT;
+        else if (strcmp(scenario, "hyper") == 0 && sensor == VSENSOR_NIBP)
+            sc = SC_HYPER;
+        else {
+            fprintf(stderr,
+                    "scenario '%s' not valid for %s "
+                    "(ecg: tachy|brady, spo2: desat, nibp: hyper)\n",
+                    scenario, kind);
+            return EXIT_FAILURE;
+        }
+    }
+
     srand(1234u + sensor);
 
     fd = open("/dev/vitals", O_WRONLY);
@@ -76,8 +108,9 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    printf("[sensor_sim] %s -> /dev/vitals, %ld readings at %.1f Hz\n", kind,
-           count, hz);
+    printf("[sensor_sim] %s -> /dev/vitals, %ld readings at %.1f Hz%s%s\n",
+           kind, count, hz, scenario ? ", scenario=" : "",
+           scenario ? scenario : "");
     fflush(stdout);
 
     for (i = 0; i < count; i++) {
@@ -95,15 +128,45 @@ int main(int argc, char **argv)
 
         switch (sensor) {
         case VSENSOR_ECG:
-            rec.hr_bpm_x10 = (int)(720 + 60 * sin(t / 7.0) + noise(15));
+            if (sc == SC_TACHY) {
+                long ramp = i * 70;
+                if (ramp > 960)
+                    ramp = 960;
+                rec.hr_bpm_x10 = (int)(720 + ramp + noise(15));
+            } else if (sc == SC_BRADY) {
+                long ramp = i * 60;
+                if (ramp > 380)
+                    ramp = 380;
+                rec.hr_bpm_x10 = (int)(720 - ramp + noise(10));
+            } else {
+                rec.hr_bpm_x10 = (int)(720 + 60 * sin(t / 7.0) + noise(15));
+            }
             break;
         case VSENSOR_SPO2:
-            rec.spo2_x10 = 975 + (int)(8 * sin(t / 11.0)) + noise(3);
+            if (sc == SC_DESAT) {
+                long ramp = i * 11;
+                if (ramp > 135)
+                    ramp = 135;
+                rec.spo2_x10 = (int)(975 - ramp + noise(2));
+            } else {
+                rec.spo2_x10 = 975 + (int)(8 * sin(t / 11.0)) + noise(3);
+            }
             rec.hr_bpm_x10 = (int)(715 + 50 * sin(t / 7.0) + noise(12));
             break;
         case VSENSOR_NIBP:
-            rec.nibp_sys_mmhg = 118 + (int)(6 * sin(t / 60.0)) + noise(3);
-            rec.nibp_dia_mmhg = 78 + (int)(4 * sin(t / 60.0)) + noise(2);
+            if (sc == SC_HYPER) {
+                long ramp_sys = i * 9;
+                long ramp_dia = i * 6;
+                if (ramp_sys > 77)
+                    ramp_sys = 77;
+                if (ramp_dia > 50)
+                    ramp_dia = 50;
+                rec.nibp_sys_mmhg = (int)(118 + ramp_sys + noise(2));
+                rec.nibp_dia_mmhg = (int)(78 + ramp_dia + noise(2));
+            } else {
+                rec.nibp_sys_mmhg = 118 + (int)(6 * sin(t / 60.0)) + noise(3);
+                rec.nibp_dia_mmhg = 78 + (int)(4 * sin(t / 60.0)) + noise(2);
+            }
             break;
         }
         rec.t_cycles = ClockCycles();

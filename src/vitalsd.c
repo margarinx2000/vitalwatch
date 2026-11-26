@@ -9,8 +9,14 @@
  * console so the pipeline is visible end to end.
  *
  * Reading /dev/vitals (e.g. `cat /dev/vitals`) returns a text snapshot
- * of the latest state - handy for demos and for the alarm supervisor
- * milestone to poll while it is being built.
+ * of the latest state - handy for demos.
+ *
+ * Every accepted reading is also mirrored into a shared-memory ring
+ * buffer (/dev/shmem/vitals_ring). Consumers such as the alarm
+ * supervisor register with a devctl (VITALS_DCMD_SUBSCRIBE) and get a
+ * pulse on their own channel per reading, then drain the ring at
+ * their own pace - the supervisor half of the pipeline needs no
+ * polling and no per-reading message traffic.
  *
  * Single-threaded dispatch loop: no locking needed.
  */
@@ -19,15 +25,27 @@
 #include <string.h>
 #include <errno.h>
 #include <unistd.h>
+#include <fcntl.h>
 #include <inttypes.h>
 #include <sys/iofunc.h>
 #include <sys/dispatch.h>
 #include <sys/neutrino.h>
 #include <sys/syspage.h>
+#include <sys/mman.h>
 
 #include "vitals.h"
 
 #define MAX_SENSORS 8
+#define MAX_SUBSCRIBERS 4
+
+typedef struct {
+    int coid; /* ConnectAttach() id to the subscriber's channel, -1 = free */
+    int32_t pulse_code;
+    int32_t pulse_priority;
+} subscriber_t;
+
+static vital_ring_t *g_ring; /* NULL if the shm ring could not be created */
+static subscriber_t g_subs[MAX_SUBSCRIBERS];
 
 typedef struct {
     int present;
@@ -56,6 +74,26 @@ static void handle_reading(const vital_reading_t *rec)
     st->latest = *rec;
     st->count++;
     g_total++;
+
+    /* Publish to the shared ring, then pulse subscribers. The entry is
+     * fully stored before write_seq advances, so a subscriber that
+     * wakes on the pulse always sees a complete reading. */
+    if (g_ring != NULL) {
+        uint64_t seq = g_ring->write_seq;
+        int i;
+
+        g_ring->entries[seq & (VITALS_RING_LEN - 1u)] = *rec;
+        __sync_synchronize();
+        g_ring->write_seq = seq + 1;
+
+        for (i = 0; i < MAX_SUBSCRIBERS; i++) {
+            if (g_subs[i].coid == -1)
+                continue;
+            if (MsgSendPulse(g_subs[i].coid, g_subs[i].pulse_priority,
+                             g_subs[i].pulse_code, (int)rec->sensor) == -1)
+                g_subs[i].coid = -1; /* subscriber went away */
+        }
+    }
 
     if (cps && now >= rec->t_cycles) {
         st->last_latency_us = (now - rec->t_cycles) * 1000000u / cps;
@@ -166,6 +204,48 @@ static int io_read(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb)
     return _RESMGR_NPARTS(1);
 }
 
+static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg,
+                     iofunc_ocb_t *ocb)
+{
+    int status;
+    vital_subscribe_t sub;
+    int i, slot;
+
+    if ((status = iofunc_devctl_default(ctp, msg, ocb)) != _RESMGR_DEFAULT)
+        return status;
+
+    if (msg->i.dcmd != VITALS_DCMD_SUBSCRIBE)
+        return _RESMGR_ERRNO(ENOSYS);
+
+    if (resmgr_msgread(ctp, &sub, sizeof(sub), sizeof(msg->i)) !=
+        (int)sizeof(sub))
+        return _RESMGR_ERRNO(EINVAL);
+
+    slot = -1;
+    for (i = 0; i < MAX_SUBSCRIBERS; i++) {
+        if (g_subs[i].coid == -1) {
+            slot = i;
+            break;
+        }
+    }
+    if (slot == -1)
+        return _RESMGR_ERRNO(ENOSPC);
+
+    g_subs[slot].coid =
+        ConnectAttach(0, sub.pid, sub.chid, _NTO_SIDE_CHANNEL, 0);
+    if (g_subs[slot].coid == -1)
+        return _RESMGR_ERRNO(errno);
+    g_subs[slot].pulse_code = sub.pulse_code;
+    g_subs[slot].pulse_priority = sub.pulse_priority;
+
+    printf("[vitalsd] subscriber #%d registered (pid %d, pulse code %d)\n",
+           slot, (int)sub.pid, (int)sub.pulse_code);
+    fflush(stdout);
+
+    msg->o.ret_val = 0;
+    return _RESMGR_NPARTS(0);
+}
+
 int main(int argc, char **argv)
 {
     dispatch_t *dpp;
@@ -177,6 +257,35 @@ int main(int argc, char **argv)
 
     (void)argc;
     (void)argv;
+
+    {
+        int i;
+        int ring_fd;
+
+        for (i = 0; i < MAX_SUBSCRIBERS; i++)
+            g_subs[i].coid = -1;
+
+        ring_fd = shm_open(VITALS_RING_NAME, O_CREAT | O_RDWR, 0666);
+        if (ring_fd != -1) {
+            if (ftruncate(ring_fd, sizeof(vital_ring_t)) == 0) {
+                void *p = mmap(NULL, sizeof(vital_ring_t),
+                               PROT_READ | PROT_WRITE, MAP_SHARED, ring_fd, 0);
+                if (p != MAP_FAILED)
+                    g_ring = (vital_ring_t *)p;
+            }
+            close(ring_fd);
+        }
+        if (g_ring != NULL) {
+            g_ring->write_seq = 0;
+            printf("[vitalsd] vitals ring up at /dev/shmem%s (%u entries)\n",
+                   VITALS_RING_NAME, VITALS_RING_LEN);
+        } else {
+            printf("[vitalsd] WARNING: no vitals ring (%s) - subscribers "
+                   "disabled\n",
+                   strerror(errno));
+        }
+        fflush(stdout);
+    }
 
     if ((dpp = dispatch_create()) == NULL) {
         perror("dispatch_create");
@@ -191,6 +300,7 @@ int main(int argc, char **argv)
                      _RESMGR_IO_NFUNCS, &io_funcs);
     io_funcs.write = io_write;
     io_funcs.read = io_read;
+    io_funcs.devctl = io_devctl;
 
     iofunc_attr_init(&attr, S_IFCHR | 0666, NULL, NULL);
 

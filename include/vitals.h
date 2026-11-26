@@ -46,4 +46,37 @@ static inline const char *vital_sensor_name(uint32_t sensor)
     }
 }
 
+/* ------------------------------------------------------------------ */
+/* Alarm-supervisor subscription interface.                            */
+/*                                                                     */
+/* vitalsd mirrors every accepted reading into a shared-memory ring    */
+/* buffer (vital_ring_t in VITALS_RING_NAME) and, for each registered  */
+/* subscriber, delivers a pulse to the subscriber's channel.           */
+/* Subscribers drain the ring from their own read cursor: zero-copy,   */
+/* no per-reading message traffic, and the sender's t_cycles stamp     */
+/* survives end to end so the supervisor measures true                 */
+/* sensor->alarm latency. Registration is a devctl() on /dev/vitals.  */
+/* ------------------------------------------------------------------ */
+
+#include <sys/dcmd_misc.h>
+#include <devctl.h>
+
+#define VITALS_RING_NAME "/vitals_ring"
+#define VITALS_RING_LEN 256u /* power of two */
+
+typedef struct {
+    volatile uint64_t write_seq; /* total readings published so far */
+    vital_reading_t entries[VITALS_RING_LEN];
+} vital_ring_t;
+
+typedef struct {
+    int32_t pid;            /* subscriber process id */
+    int32_t chid;           /* subscriber channel id */
+    int32_t pulse_code;     /* pulse code delivered on each new reading */
+    int32_t pulse_priority; /* priority of the notification pulse */
+} vital_subscribe_t;
+
+/* devctl() command on /dev/vitals: register for new-reading pulses. */
+#define VITALS_DCMD_SUBSCRIBE __DIOT(_DCMD_MISC, 0x56, vital_subscribe_t)
+
 #endif /* VITALS_H */
