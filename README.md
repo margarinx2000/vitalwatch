@@ -63,7 +63,9 @@ Working today (verified on QNX 8.0 under QEMU, x86_64):
   CRITICAL state (`HR >150 bpm`) and, after `fault_inject kill
   alarmd`, the restarted alarmd's new pid with restarts=1.
 
-Roadmap: codelab → public repo / Devpost → demo video.
+The bring-up is written up as a codelab — see
+[CODELAB.md](CODELAB.md), *"Zero to a QNX resource manager under
+QEMU"*. Roadmap: public repo / Devpost → demo video.
 
 ## Evidence of QNX use
 
@@ -137,6 +139,9 @@ Target: QNX 8.0.0, x86_64, QEMU (2 vCPU / 1 GB), serial console.
 
 ## Layout
 
+- `CODELAB.md` — "Zero to a QNX resource manager under QEMU"
+  tutorial (SDP install → image build → resource manager →
+  pub/sub, scheduling, watchdog)
 - `include/vitals.h` — shared vitals data model / wire format /
   subscription interface
 - `src/vitalsd.c` — `/dev/vitals` resource manager
