@@ -292,12 +292,15 @@ static uint64_t g_last_seen[MAX_SENSORS]; /* ClockCycles() of last reading */
 static int g_seen[MAX_SENSORS];
 static int g_stale_flagged[MAX_SENSORS];
 static uint64_t g_readings; /* readings evaluated by this supervisor */
+static vital_hb_t *g_hb;    /* watchdog heartbeat table, NULL if none */
 
 static void process_reading(const vital_reading_t *r)
 {
     uint64_t now = ClockCycles();
     uint64_t cps = SYSPAGE_ENTRY(qtime)->cycles_per_sec;
     uint64_t lat_us = 0;
+
+    vital_hb_beat(g_hb, HB_ALARMD); /* alive and evaluating */
 
     if (cps && now >= r->t_cycles)
         lat_us = (now - r->t_cycles) * 1000000u / cps;
@@ -463,6 +466,10 @@ int main(int argc, char **argv)
     sigaction(SIGINT, &sa, NULL);
     sigaction(SIGTERM, &sa, NULL);
 
+    g_hb = vital_hb_attach(8);
+    if (g_hb != NULL)
+        printf("[alarmd] watchdog heartbeat on (slot %d)\n", HB_ALARMD);
+
     cursor = ring->write_seq; /* skip anything published before we came up */
     printf("[alarmd] supervisor live - rules: HR 40-150 (warn 50-120) "
            "bpm, SpO2 >=88 (warn <94) %%, NIBP sys 70-180 (warn 90-140), "
@@ -492,6 +499,7 @@ int main(int argc, char **argv)
                     process_reading(&rec);
             }
         } else if (pulse.code == PULSE_CODE_TIMER) {
+            vital_hb_beat(g_hb, HB_ALARMD); /* alive even when idle */
             stale_check();
             hist_print();
         }

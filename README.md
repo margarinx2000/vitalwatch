@@ -7,9 +7,10 @@ medical sensors (ECG, SpO₂, NIBP) stream readings through a QNX resource
 manager (`/dev/vitals`) using native message passing; every reading is
 timestamped at the sensor so the pipeline's sensor→consumer latency is
 measured, not assumed. On top of this pipeline, VitalWatch adds a
-deadline-aware alarm supervisor and a watchdog with bounded-time failover
-(roadmap below) — the properties a real patient monitor needs and the
-reason it belongs on a real-time microkernel.
+deadline-aware alarm supervisor and a watchdog that detects dead or
+stalled components within a bounded time and restarts them — the
+properties a real patient monitor needs and the reason it belongs on
+a real-time microkernel.
 
 ## Status
 
@@ -25,7 +26,9 @@ Working today (verified on QNX 8.0 under QEMU, x86_64):
   emitting `vital_reading_t` records (see `include/vitals.h`) with a
   plausible resting-patient signal model, plus out-of-envelope
   scenarios (`tachy`, `brady`, `desat`, `hyper`) that drive the patient
-  through the alarm thresholds.
+  through the alarm thresholds. A count of 0 runs continuously (how
+  the watchdog runs its producers), and the one-shot `hang` scenario
+  wedges the producer loop for fault-injection demos.
 - `alarmd` — alarm supervisor. Subscribes to the vitals stream
   (devctl registration + per-reading pulses from `vitalsd`, drains the
   shared ring), evaluates clinical threshold rules for HR / SpO₂ / NIBP
@@ -34,9 +37,23 @@ Working today (verified on QNX 8.0 under QEMU, x86_64):
   sensors that have gone silent. Verified on target: WARNING →
   CRITICAL → cleared lifecycle for both HR (tachy scenario) and SpO₂
   (desat scenario), mean sensor→alarm latency ~0.35 ms under QEMU TCG.
+- `watchdogd` — pipeline supervisor. Owns the whole pipeline: spawns
+  `vitalsd`, `alarmd` and continuous sensor producers, and watches
+  them via a shared-memory heartbeat table (each component bumps its
+  slot while healthy) plus `waitpid` death detection on a 500 ms
+  tick. A component that dies is restarted within ~1 s; one whose
+  heartbeat freezes past its bound (4–5 s) is SIGKILLed and
+  restarted; when `vitalsd` restarts, its dependents restart after
+  it in dependency order. Repeated fast deaths back off and are
+  eventually given up on. Verified on target: kill and stall faults
+  injected into every component class were detected and recovered,
+  and the recovered pipeline raised clinical alarms again.
+- `fault_inject` — demo fault-injection tool (`kill` / `stall` /
+  `resume` a named component, resolved through the watchdog's
+  pidfiles). `sensor_sim` also has an in-band one-shot `hang`
+  scenario that wedges its own producer loop.
 
-Roadmap: fault injection + watchdog failover → console dashboard →
-demo video.
+Roadmap: console dashboard → demo video.
 
 ## Evidence of QNX use
 
@@ -51,6 +68,10 @@ demo video.
 - Real-time scheduling: the supervisor thread runs `SCHED_FIFO`
   (`sched_setscheduler`) and is driven by kernel timer pulses
   (`timer_create` + `SIGEV_PULSE`) — `src/alarmd.c`.
+- Watchdog supervision: shared-memory heartbeat table, process
+  spawning (`posix_spawn`), death/stall detection with bounded-time
+  restart, dependency-ordered failover — `src/watchdogd.c`; every
+  component heartbeats while healthy (`include/vitals.h`).
 - Built with the QNX SDP 8.0 toolchain (`qcc -Vgcc_ntox86_64`), baked
   into a `mkqnximage` QEMU system image — `Makefile`, `vm/`.
 
@@ -61,13 +82,23 @@ host QEMU (x86_64).
 
 ```sh
 source ~/qnx/qnx800/qnxsdp-env.sh   # SDP 8.0 environment
-make                                # -> build/x86_64/{vitalsd,sensor_sim,alarmd}
+make                                # -> build/x86_64/{vitalsd,sensor_sim,alarmd,watchdogd,fault_inject}
 
 # Bake the binaries into the QEMU image's data partition and rebuild:
 cd vm && mkqnximage --build=all --noprompt && cd ..
 
 # Boot the image headless (serial console on /tmp/vw-serial.sock):
 tools/run-vm.sh
+
+# Supervised pipeline (recommended): the watchdog spawns and
+# supervises vitalsd + alarmd + continuous ECG/SpO2 producers:
+tools/serial.py --send "/data/vitalwatch/watchdogd &"
+tools/serial.py --send "/data/vitalwatch/fault_inject kill alarmd"  # watchdog restarts it
+tools/serial.py --send "/data/vitalwatch/fault_inject stall ecg"    # heartbeat stall -> restart
+tools/serial.py --send "/data/vitalwatch/fault_inject kill vitalsd" # dependency-ordered failover
+tools/serial.py --send "slay watchdogd"                             # clean pipeline shutdown
+
+# Or run the components by hand:
 tools/serial.py --send "/data/vitalwatch/vitalsd &"
 tools/serial.py --send "/data/vitalwatch/alarmd &"
 tools/serial.py --send "/data/vitalwatch/sensor_sim ecg 8"
@@ -82,9 +113,13 @@ Target: QNX 8.0.0, x86_64, QEMU (2 vCPU / 1 GB), serial console.
 - `include/vitals.h` — shared vitals data model / wire format /
   subscription interface
 - `src/vitalsd.c` — `/dev/vitals` resource manager
-- `src/sensor_sim.c` — sensor simulator (with alarm scenarios)
+- `src/sensor_sim.c` — sensor simulator (alarm scenarios, continuous
+  mode, `hang` fault-injection scenario)
 - `src/alarmd.c` — alarm supervisor (clinical rules, SCHED_FIFO,
   timer pulses, latency histogram)
+- `src/watchdogd.c` — pipeline watchdog (heartbeat supervision,
+  bounded-time restart, dependency-ordered failover)
+- `src/fault_inject.c` — fault-injection tool for watchdog demos
 - `vm/` — `mkqnximage` project (image definition + local snippets)
 - `tools/` — host-side VM launcher + serial-console driver
 

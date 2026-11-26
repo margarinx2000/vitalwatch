@@ -8,7 +8,12 @@
  * ClockCycles() so the receiving resource manager can measure true
  * sensor->manager latency. Values follow a plausible resting-patient
  * model: slow sinusoidal drift plus small noise. Deterministic seed
- * per sensor type so demo runs are reproducible.
+ * per sensor type so demo runs are reproducible. A count of 0 runs
+ * forever - that is how watchdogd runs its sensor producers.
+ *
+ * After every successful write the sensor bumps its watchdog
+ * heartbeat slot, so the supervisor can tell a producing sensor from
+ * a silent one.
  *
  * Scenarios drive the patient out of the clinical envelope so the
  * alarm supervisor can be exercised end to end:
@@ -16,6 +21,16 @@
  *   ecg  brady  heart rate sinks 72 -> ~34 bpm  (WARNING, then CRITICAL)
  *   spo2 desat  SpO2 sinks 97.5 -> ~84 %        (WARNING, then CRITICAL)
  *   nibp hyper  pressure ramps to ~195/128      (WARNING, then CRITICAL)
+ *
+ * Fault-injection scenario (any sensor):
+ *   hang  emit a few readings, then wedge the producer loop forever
+ *         (process alive, no readings, no heartbeats) so watchdogd
+ *         can be watched detecting the stall and restarting us. The
+ *         fault is ONE-SHOT per boot: a marker in /dev/shmem makes
+ *         the restarted instance - same binary, same arguments - run
+ *         normally, modelling a transient wedge rather than a
+ *         deterministic crash. For repeatable kill/stall faults use
+ *         the fault_inject utility instead.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -43,7 +58,9 @@ static int noise(int amp)
     return (rand() % (2 * amp + 1)) - amp;
 }
 
-enum scenario { SC_NONE, SC_TACHY, SC_BRADY, SC_DESAT, SC_HYPER };
+enum scenario { SC_NONE, SC_TACHY, SC_BRADY, SC_DESAT, SC_HYPER, SC_HANG };
+
+#define HANG_AFTER_READINGS 6 /* produce this many, then wedge */
 
 int main(int argc, char **argv)
 {
@@ -91,12 +108,34 @@ int main(int argc, char **argv)
             sc = SC_DESAT;
         else if (strcmp(scenario, "hyper") == 0 && sensor == VSENSOR_NIBP)
             sc = SC_HYPER;
+        else if (strcmp(scenario, "hang") == 0)
+            sc = SC_HANG;
         else {
             fprintf(stderr,
                     "scenario '%s' not valid for %s "
-                    "(ecg: tachy|brady, spo2: desat, nibp: hyper)\n",
+                    "(ecg: tachy|brady, spo2: desat, nibp: hyper, "
+                    "any: hang)\n",
                     scenario, kind);
             return EXIT_FAILURE;
+        }
+    }
+
+    /* The hang fault fires once per boot: if our marker is already in
+     * /dev/shmem, a previous instance hung and was restarted - run
+     * clean this time. */
+    if (sc == SC_HANG) {
+        char marker[64];
+        int mfd;
+
+        snprintf(marker, sizeof(marker), "/vw-hang-%s.done", kind);
+        mfd = shm_open(marker, O_CREAT | O_EXCL | O_RDWR, 0666);
+        if (mfd == -1) {
+            printf("[sensor_sim] %s: hang already fired this boot - "
+                   "running normally\n",
+                   kind);
+            sc = SC_NONE;
+        } else {
+            close(mfd);
         }
     }
 
@@ -108,79 +147,103 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    printf("[sensor_sim] %s -> /dev/vitals, %ld readings at %.1f Hz%s%s\n",
-           kind, count, hz, scenario ? ", scenario=" : "",
-           scenario ? scenario : "");
-    fflush(stdout);
+    {
+        vital_hb_t *hb = vital_hb_attach(8);
+        int hb_slot = vital_hb_sensor_slot(sensor);
 
-    for (i = 0; i < count; i++) {
-        vital_reading_t rec;
-        double t = (double)i / hz;
+        if (count == 0)
+            printf("[sensor_sim] %s -> /dev/vitals, continuous at "
+                   "%.1f Hz%s%s\n",
+                   kind, hz, scenario ? ", scenario=" : "",
+                   scenario ? scenario : "");
+        else
+            printf("[sensor_sim] %s -> /dev/vitals, %ld readings at "
+                   "%.1f Hz%s%s\n",
+                   kind, count, hz, scenario ? ", scenario=" : "",
+                   scenario ? scenario : "");
+        fflush(stdout);
 
-        memset(&rec, 0, sizeof(rec));
-        rec.magic = VITALS_MAGIC;
-        rec.sensor = sensor;
-        rec.seq = seq++;
-        rec.hr_bpm_x10 = VITALS_NA;
-        rec.spo2_x10 = VITALS_NA;
-        rec.nibp_sys_mmhg = VITALS_NA;
-        rec.nibp_dia_mmhg = VITALS_NA;
+        for (i = 0; count == 0 || i < count; i++) {
+            vital_reading_t rec;
+            double t = (double)i / hz;
 
-        switch (sensor) {
-        case VSENSOR_ECG:
-            if (sc == SC_TACHY) {
-                long ramp = i * 70;
-                if (ramp > 960)
-                    ramp = 960;
-                rec.hr_bpm_x10 = (int)(720 + ramp + noise(15));
-            } else if (sc == SC_BRADY) {
-                long ramp = i * 60;
-                if (ramp > 380)
-                    ramp = 380;
-                rec.hr_bpm_x10 = (int)(720 - ramp + noise(10));
-            } else {
-                rec.hr_bpm_x10 = (int)(720 + 60 * sin(t / 7.0) + noise(15));
+            memset(&rec, 0, sizeof(rec));
+            rec.magic = VITALS_MAGIC;
+            rec.sensor = sensor;
+            rec.seq = seq++;
+            rec.hr_bpm_x10 = VITALS_NA;
+            rec.spo2_x10 = VITALS_NA;
+            rec.nibp_sys_mmhg = VITALS_NA;
+            rec.nibp_dia_mmhg = VITALS_NA;
+
+            switch (sensor) {
+            case VSENSOR_ECG:
+                if (sc == SC_TACHY) {
+                    long ramp = i * 70;
+                    if (ramp > 960)
+                        ramp = 960;
+                    rec.hr_bpm_x10 = (int)(720 + ramp + noise(15));
+                } else if (sc == SC_BRADY) {
+                    long ramp = i * 60;
+                    if (ramp > 380)
+                        ramp = 380;
+                    rec.hr_bpm_x10 = (int)(720 - ramp + noise(10));
+                } else {
+                    rec.hr_bpm_x10 = (int)(720 + 60 * sin(t / 7.0) + noise(15));
+                }
+                break;
+            case VSENSOR_SPO2:
+                if (sc == SC_DESAT) {
+                    long ramp = i * 11;
+                    if (ramp > 135)
+                        ramp = 135;
+                    rec.spo2_x10 = (int)(975 - ramp + noise(2));
+                } else {
+                    rec.spo2_x10 = 975 + (int)(8 * sin(t / 11.0)) + noise(3);
+                }
+                rec.hr_bpm_x10 = (int)(715 + 50 * sin(t / 7.0) + noise(12));
+                break;
+            case VSENSOR_NIBP:
+                if (sc == SC_HYPER) {
+                    long ramp_sys = i * 9;
+                    long ramp_dia = i * 6;
+                    if (ramp_sys > 77)
+                        ramp_sys = 77;
+                    if (ramp_dia > 50)
+                        ramp_dia = 50;
+                    rec.nibp_sys_mmhg = (int)(118 + ramp_sys + noise(2));
+                    rec.nibp_dia_mmhg = (int)(78 + ramp_dia + noise(2));
+                } else {
+                    rec.nibp_sys_mmhg = 118 + (int)(6 * sin(t / 60.0)) + noise(3);
+                    rec.nibp_dia_mmhg = 78 + (int)(4 * sin(t / 60.0)) + noise(2);
+                }
+                break;
             }
-            break;
-        case VSENSOR_SPO2:
-            if (sc == SC_DESAT) {
-                long ramp = i * 11;
-                if (ramp > 135)
-                    ramp = 135;
-                rec.spo2_x10 = (int)(975 - ramp + noise(2));
-            } else {
-                rec.spo2_x10 = 975 + (int)(8 * sin(t / 11.0)) + noise(3);
+            rec.t_cycles = ClockCycles();
+
+            if (write(fd, &rec, sizeof(rec)) != sizeof(rec)) {
+                perror("write /dev/vitals");
+                close(fd);
+                return EXIT_FAILURE;
             }
-            rec.hr_bpm_x10 = (int)(715 + 50 * sin(t / 7.0) + noise(12));
-            break;
-        case VSENSOR_NIBP:
-            if (sc == SC_HYPER) {
-                long ramp_sys = i * 9;
-                long ramp_dia = i * 6;
-                if (ramp_sys > 77)
-                    ramp_sys = 77;
-                if (ramp_dia > 50)
-                    ramp_dia = 50;
-                rec.nibp_sys_mmhg = (int)(118 + ramp_sys + noise(2));
-                rec.nibp_dia_mmhg = (int)(78 + ramp_dia + noise(2));
-            } else {
-                rec.nibp_sys_mmhg = 118 + (int)(6 * sin(t / 60.0)) + noise(3);
-                rec.nibp_dia_mmhg = 78 + (int)(4 * sin(t / 60.0)) + noise(2);
+            vital_hb_beat(hb, hb_slot);
+
+            if (sc == SC_HANG && i + 1 >= HANG_AFTER_READINGS) {
+                printf("[sensor_sim] %s !! FAULT INJECTED: producer "
+                       "loop wedged after %ld readings - alive but "
+                       "silent !!\n",
+                       kind, i + 1);
+                fflush(stdout);
+                for (;;)
+                    pause(); /* no writes, no heartbeats, forever */
             }
-            break;
+
+            if (count == 0 || i + 1 < count)
+                sleep_period(hz);
         }
-        rec.t_cycles = ClockCycles();
 
-        if (write(fd, &rec, sizeof(rec)) != sizeof(rec)) {
-            perror("write /dev/vitals");
-            close(fd);
-            return EXIT_FAILURE;
-        }
-        if (i + 1 < count)
-            sleep_period(hz);
+        close(fd);
+        printf("[sensor_sim] %s done (%ld readings)\n", kind, count);
+        return EXIT_SUCCESS;
     }
-
-    close(fd);
-    printf("[sensor_sim] %s done (%ld readings)\n", kind, count);
-    return EXIT_SUCCESS;
 }

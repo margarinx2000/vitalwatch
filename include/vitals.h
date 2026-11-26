@@ -79,4 +79,86 @@ typedef struct {
 /* devctl() command on /dev/vitals: register for new-reading pulses. */
 #define VITALS_DCMD_SUBSCRIBE __DIOT(_DCMD_MISC, 0x56, vital_subscribe_t)
 
+/* ------------------------------------------------------------------ */
+/* Watchdog heartbeat table.                                           */
+/*                                                                     */
+/* watchdogd creates a small shared-memory table (VITALS_HB_NAME);     */
+/* every supervised component bumps its own slot while it is healthy:  */
+/* vitalsd from a 1 s heartbeat thread, alarmd on every reading it     */
+/* evaluates and on its periodic timer, sensor_sim after every         */
+/* reading it writes. watchdogd declares a component STALLED when      */
+/* its slot stops advancing for longer than a per-component bound,     */
+/* and DEAD when the process itself disappears - both within a         */
+/* bounded detection time, both followed by a restart.                 */
+/*                                                                     */
+/* Heartbeats are strictly best-effort: a component that cannot        */
+/* attach the table (no watchdog running) runs unsupervised, exactly   */
+/* as before. watchdogd also drops a pidfile per child                 */
+/* (/dev/shmem/vw-<name>.pid) so fault_inject can find its targets.    */
+/* ------------------------------------------------------------------ */
+
+#include <fcntl.h>
+#include <unistd.h>
+#include <time.h>
+#include <sys/mman.h>
+#include <sys/neutrino.h>
+
+#define VITALS_HB_NAME "/vitals_hb"
+#define VITALS_PIDFILE_FMT "/dev/shmem/vw-%s.pid"
+
+enum {
+    HB_VITALSD = 0,
+    HB_ALARMD = 1,
+    HB_SENSOR_ECG = 2, /* + (sensor - VSENSOR_ECG) for SPO2 / NIBP */
+    HB_NSLOTS = 5
+};
+
+typedef struct {
+    volatile uint64_t beat_count;  /* bumps while the component is healthy */
+    volatile uint64_t beat_cycles; /* ClockCycles() of the latest bump */
+} vital_hb_slot_t;
+
+typedef struct {
+    vital_hb_slot_t slots[HB_NSLOTS];
+} vital_hb_t;
+
+static inline int vital_hb_sensor_slot(uint32_t sensor)
+{
+    return HB_SENSOR_ECG + (int)sensor - (int)VSENSOR_ECG;
+}
+
+/* Attach the heartbeat table, retrying briefly (watchdogd may still be
+ * creating it). Returns NULL when no table appears - caller carries on
+ * unsupervised. */
+static inline vital_hb_t *vital_hb_attach(int retries)
+{
+    int i;
+
+    for (i = 0; i < retries; i++) {
+        int fd = shm_open(VITALS_HB_NAME, O_RDWR, 0);
+        if (fd != -1) {
+            void *p = mmap(NULL, sizeof(vital_hb_t), PROT_READ | PROT_WRITE,
+                           MAP_SHARED, fd, 0);
+            close(fd);
+            if (p != MAP_FAILED)
+                return (vital_hb_t *)p;
+            return NULL;
+        }
+        if (i + 1 < retries) {
+            struct timespec ts = { 0, 250 * 1000 * 1000L };
+            nanosleep(&ts, NULL);
+        }
+    }
+    return NULL;
+}
+
+static inline void vital_hb_beat(vital_hb_t *hb, int slot)
+{
+    if (hb == NULL || slot < 0 || slot >= HB_NSLOTS)
+        return;
+    hb->slots[slot].beat_cycles = ClockCycles();
+    __sync_synchronize();
+    hb->slots[slot].beat_count++;
+}
+
 #endif /* VITALS_H */

@@ -2,7 +2,7 @@
 #
 # Usage (from the SDP environment):
 #   source ~/qnx/qnx800/qnxsdp-env.sh
-#   make            # builds build/x86_64/{vitalsd,sensor_sim,alarmd}
+#   make            # builds build/x86_64/{vitalsd,sensor_sim,alarmd,watchdogd,fault_inject}
 #   make clean
 
 QCC     ?= qcc
@@ -12,7 +12,7 @@ LDFLAGS ?= -V$(VARIANT)
 
 BUILD := build/x86_64
 
-all: $(BUILD)/vitalsd $(BUILD)/sensor_sim $(BUILD)/alarmd
+all: $(BUILD)/vitalsd $(BUILD)/sensor_sim $(BUILD)/alarmd $(BUILD)/watchdogd $(BUILD)/fault_inject
 
 $(BUILD):
 	mkdir -p $(BUILD)
@@ -25,6 +25,12 @@ $(BUILD)/sensor_sim: src/sensor_sim.c include/vitals.h | $(BUILD)
 
 $(BUILD)/alarmd: src/alarmd.c include/vitals.h | $(BUILD)
 	$(QCC) $(CFLAGS) -o $@ src/alarmd.c $(LDFLAGS)
+
+$(BUILD)/watchdogd: src/watchdogd.c include/vitals.h | $(BUILD)
+	$(QCC) $(CFLAGS) -o $@ src/watchdogd.c $(LDFLAGS)
+
+$(BUILD)/fault_inject: src/fault_inject.c include/vitals.h | $(BUILD)
+	$(QCC) $(CFLAGS) -o $@ src/fault_inject.c $(LDFLAGS)
 
 clean:
 	rm -rf build

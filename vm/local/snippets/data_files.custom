@@ -6,3 +6,5 @@
 [uid=0 gid=0 perms=755] vitalwatch/vitalsd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/vitalsd
 [uid=0 gid=0 perms=755] vitalwatch/sensor_sim=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/sensor_sim
 [uid=0 gid=0 perms=755] vitalwatch/alarmd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/alarmd
+[uid=0 gid=0 perms=755] vitalwatch/watchdogd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/watchdogd
+[uid=0 gid=0 perms=755] vitalwatch/fault_inject=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/fault_inject

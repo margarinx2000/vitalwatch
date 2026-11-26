@@ -27,6 +27,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <inttypes.h>
+#include <pthread.h>
 #include <sys/iofunc.h>
 #include <sys/dispatch.h>
 #include <sys/neutrino.h>
@@ -46,6 +47,22 @@ typedef struct {
 
 static vital_ring_t *g_ring; /* NULL if the shm ring could not be created */
 static subscriber_t g_subs[MAX_SUBSCRIBERS];
+
+/* Watchdog heartbeat: a dedicated thread bumps our slot once a second
+ * so watchdogd can tell a live manager from a dead or frozen one (a
+ * SIGSTOP freezes this thread too, which is exactly what the watchdog
+ * needs to see). Best-effort: no table, no thread, no supervision. */
+static void *hb_thread(void *arg)
+{
+    vital_hb_t *hb = (vital_hb_t *)arg;
+
+    for (;;) {
+        struct timespec ts = { 1, 0 };
+        vital_hb_beat(hb, HB_VITALSD);
+        nanosleep(&ts, NULL);
+    }
+    return NULL;
+}
 
 typedef struct {
     int present;
@@ -285,6 +302,19 @@ int main(int argc, char **argv)
                    strerror(errno));
         }
         fflush(stdout);
+    }
+
+    {
+        vital_hb_t *hb = vital_hb_attach(8);
+        if (hb != NULL) {
+            pthread_t tid;
+            if (pthread_create(&tid, NULL, hb_thread, hb) == 0)
+                printf("[vitalsd] watchdog heartbeat on (slot %d)\n",
+                       HB_VITALSD);
+            else
+                printf("[vitalsd] WARNING: heartbeat thread failed\n");
+            fflush(stdout);
+        }
     }
 
     if ((dpp = dispatch_create()) == NULL) {
