@@ -1,14 +1,14 @@
-# VitalWatch — real-time patient-monitor alarm supervisor for QNX 8.0
+# VitalWatch: real-time patient-monitor alarm supervisor for QNX 8.0
 
 **Category: Robotics & Medical** · QNX Global Hackathon 2026
 
 VitalWatch is a pure-C, QNX-native patient-monitoring pipeline. Simulated
-medical sensors (ECG, SpO₂, NIBP) stream readings through a QNX resource
+medical sensors (ECG, SpO2, NIBP) stream readings through a QNX resource
 manager (`/dev/vitals`) using native message passing; every reading is
 timestamped at the sensor so the pipeline's sensor→consumer latency is
 measured, not assumed. On top of this pipeline, VitalWatch adds a
 deadline-aware alarm supervisor and a watchdog that detects dead or
-stalled components within a bounded time and restarts them — the
+stalled components within a bounded time and restarts them, the
 properties a real patient monitor needs and the reason it belongs on
 a real-time microkernel.
 
@@ -16,28 +16,28 @@ a real-time microkernel.
 
 Working today (verified on QNX 8.0 under QEMU, x86_64):
 
-- `vitalsd` — resource manager publishing `/dev/vitals`; keeps the latest
+- `vitalsd`, resource manager publishing `/dev/vitals`; keeps the latest
   reading per sensor, counts readings, measures sensor→manager latency
   from the sender's `ClockCycles()` stamp, echoes every reading to the
   console, and serves a text state snapshot on read
   (`cat /dev/vitals`). Every reading is also mirrored into a
   shared-memory ring (`/dev/shmem/vitals_ring`) for subscribers.
-- `sensor_sim` — sensor simulator (`ecg` 4 Hz, `spo2` 1 Hz, `nibp` 0.2 Hz)
+- `sensor_sim`, sensor simulator (`ecg` 4 Hz, `spo2` 1 Hz, `nibp` 0.2 Hz)
   emitting `vital_reading_t` records (see `include/vitals.h`) with a
   plausible resting-patient signal model, plus out-of-envelope
   scenarios (`tachy`, `brady`, `desat`, `hyper`) that drive the patient
   through the alarm thresholds. A count of 0 runs continuously (how
   the watchdog runs its producers), and the one-shot `hang` scenario
   wedges the producer loop for fault-injection demos.
-- `alarmd` — alarm supervisor. Subscribes to the vitals stream
+- `alarmd`, alarm supervisor. Subscribes to the vitals stream
   (devctl registration + per-reading pulses from `vitalsd`, drains the
-  shared ring), evaluates clinical threshold rules for HR / SpO₂ / NIBP
+  shared ring), evaluates clinical threshold rules for HR / SpO2 / NIBP
   with two-reading confirmation, runs `SCHED_FIFO`, and on a periodic
   timer pulse prints a sensor→alarm latency histogram and flags
   sensors that have gone silent. Verified on target: WARNING →
-  CRITICAL → cleared lifecycle for both HR (tachy scenario) and SpO₂
+  CRITICAL → cleared lifecycle for both HR (tachy scenario) and SpO2
   (desat scenario), mean sensor→alarm latency ~0.35 ms under QEMU TCG.
-- `watchdogd` — pipeline supervisor. Owns the whole pipeline: spawns
+- `watchdogd`, pipeline supervisor. Owns the whole pipeline: spawns
   `vitalsd`, `alarmd` and continuous sensor producers, and watches
   them via a shared-memory heartbeat table (each component bumps its
   slot while healthy) plus `waitpid` death detection on a 500 ms
@@ -48,11 +48,11 @@ Working today (verified on QNX 8.0 under QEMU, x86_64):
   eventually given up on. Verified on target: kill and stall faults
   injected into every component class were detected and recovered,
   and the recovered pipeline raised clinical alarms again.
-- `fault_inject` — demo fault-injection tool (`kill` / `stall` /
+- `fault_inject`, demo fault-injection tool (`kill` / `stall` /
   `resume` a named component, resolved through the watchdog's
   pidfiles). `sensor_sim` also has an in-band one-shot `hang`
   scenario that wedges its own producer loop.
-- `vwdash` — console dashboard. A read-only observer: it drains the
+- `vwdash`, console dashboard. A read-only observer: it drains the
   vitals ring from its own cursor (re-evaluating alarmd's clinical
   rules with the same two-reading confirmation), reads the watchdog
   heartbeat table for component liveness, and counts watchdog
@@ -63,33 +63,33 @@ Working today (verified on QNX 8.0 under QEMU, x86_64):
   CRITICAL state (`HR >150 bpm`) and, after `fault_inject kill
   alarmd`, the restarted alarmd's new pid with restarts=1.
 
-The bring-up is written up as a codelab — see
+The bring-up is written up as a codelab, see
 [CODELAB.md](CODELAB.md), *"Zero to a QNX resource manager under
-QEMU"*. On-target run logs are kept in `docs/evidence/`. Next:
-demo video and the Devpost submission (target 14 Dec 2026).
+QEMU"*. On-target run logs are kept in `docs/evidence/`. The
+demo video is built and verified (6 Dec 2026); next is the
+Devpost submission (target 14 Dec 2026).
 
 ## Evidence of QNX use
 
-- Native resource manager (`resmgr_attach`, `iofunc_*`) at `/dev/vitals`
-  — `src/vitalsd.c`.
+- Native resource manager (`resmgr_attach`, `iofunc_*`) at `/dev/vitals`: `src/vitalsd.c`.
 - Native message passing: sensor `write()` → manager `MsgReceive` via the
   resmgr framework; `ClockCycles()`/`SYSPAGE_ENTRY(qtime)` latency
-  accounting — `src/vitalsd.c`, `src/sensor_sim.c`.
+  accounting, `src/vitalsd.c`, `src/sensor_sim.c`.
 - Publish/subscribe the QNX way: `devctl` subscription registration,
   a shared-memory ring buffer (`shm_open`/`mmap`), and per-reading
-  notification pulses (`MsgSendPulse`) — `src/vitalsd.c`, `src/alarmd.c`.
+  notification pulses (`MsgSendPulse`), `src/vitalsd.c`, `src/alarmd.c`.
 - Real-time scheduling: the supervisor thread runs `SCHED_FIFO`
   (`sched_setscheduler`) and is driven by kernel timer pulses
-  (`timer_create` + `SIGEV_PULSE`) — `src/alarmd.c`.
+  (`timer_create` + `SIGEV_PULSE`), `src/alarmd.c`.
 - Watchdog supervision: shared-memory heartbeat table, process
   spawning (`posix_spawn`), death/stall detection with bounded-time
-  restart, dependency-ordered failover — `src/watchdogd.c`; every
+  restart, dependency-ordered failover, `src/watchdogd.c`; every
   component heartbeats while healthy (`include/vitals.h`).
 - Read-only observability: a second, independent consumer of the
-  ring + heartbeat table renders the live console dashboard —
+  ring + heartbeat table renders the live console dashboard,
   `src/vwdash.c`.
 - Built with the QNX SDP 8.0 toolchain (`qcc -Vgcc_ntox86_64`), baked
-  into a `mkqnximage` QEMU system image — `Makefile`, `vm/`.
+  into a `mkqnximage` QEMU system image, `Makefile`, `vm/`.
 - Measured on target, logs kept in `docs/evidence/` (latency chart in
   `docs/latency-chart.svg`): the full alarm lifecycle, watchdog
   fault-injection recoveries, dashboard frames, and a 6 Dec 2026
@@ -162,28 +162,28 @@ Reproducibility notes (verified from a fresh clone, 6 Dec 2026):
 
 ## Layout
 
-- `CODELAB.md` — "Zero to a QNX resource manager under QEMU"
+- `CODELAB.md`, "Zero to a QNX resource manager under QEMU"
   tutorial (SDP install → image build → resource manager →
   pub/sub, scheduling, watchdog)
-- `include/vitals.h` — shared vitals data model / wire format /
+- `include/vitals.h`, shared vitals data model / wire format /
   subscription interface
-- `src/vitalsd.c` — `/dev/vitals` resource manager
-- `src/sensor_sim.c` — sensor simulator (alarm scenarios, continuous
+- `src/vitalsd.c`, `/dev/vitals` resource manager
+- `src/sensor_sim.c`, sensor simulator (alarm scenarios, continuous
   mode, `hang` fault-injection scenario)
-- `src/alarmd.c` — alarm supervisor (clinical rules, SCHED_FIFO,
+- `src/alarmd.c`, alarm supervisor (clinical rules, SCHED_FIFO,
   timer pulses, latency histogram)
-- `src/watchdogd.c` — pipeline watchdog (heartbeat supervision,
+- `src/watchdogd.c`, pipeline watchdog (heartbeat supervision,
   bounded-time restart, dependency-ordered failover)
-- `src/fault_inject.c` — fault-injection tool for watchdog demos
-- `src/vwdash.c` — console dashboard (ring consumer, heartbeat /
+- `src/fault_inject.c`, fault-injection tool for watchdog demos
+- `src/vwdash.c`, console dashboard (ring consumer, heartbeat /
   pidfile observer, ANSI + plain renderers)
-- `vm/` — `mkqnximage` project (image definition + local snippets)
-- `tools/` — host-side VM launcher, serial-console drivers
+- `vm/`, `mkqnximage` project (image definition + local snippets)
+- `tools/`, host-side VM launcher, serial-console drivers
   (`serial.py` one-shot, `console.py` duplex session console) and
   `latency_chart.py` (log → text/SVG latency + recovery charts)
 
 ## License
 
-MIT — see `LICENSE`. This repository contains only VitalWatch source and
+MIT, see `LICENSE`. This repository contains only VitalWatch source and
 build files; the QNX SDP and QNX runtime are BlackBerry IP under the QNX
 Development License and are **not** included.

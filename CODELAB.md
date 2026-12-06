@@ -2,13 +2,13 @@
 
 *A hands-on codelab: install the QNX SDP 8.0 toolchain, build a bootable
 QNX 8.0 image, boot it headless under QEMU on a Linux host, and write the
-canonical QNX program — a **resource manager** — then grow it with the
+canonical QNX program, a **resource manager**, then grow it with the
 idioms that make QNX worth using: native message passing, pulses,
 `devctl`, shared-memory publish/subscribe, `SCHED_FIFO` priorities,
 kernel timers, and watchdog supervision.*
 
 The running example is **VitalWatch**, the project in this repository: a
-patient-monitor pipeline in which simulated sensors (ECG, SpO₂, NIBP)
+patient-monitor pipeline in which simulated sensors (ECG, SpO2, NIBP)
 stream readings into a resource manager at `/dev/vitals`, an alarm
 supervisor evaluates clinical rules against the stream, and a watchdog
 keeps the whole pipeline alive. By the end of the core lesson (Steps
@@ -26,17 +26,17 @@ install), ~30 minutes for the guided tours.
 **You need:**
 
 - A Linux x86_64 host (this project was built on Ubuntu 24.04) with a
-  few GB of free disk — the SDP install is ~3.6 GB.
+  few GB of free disk, the SDP install is ~3.6 GB.
 - A free **myQNX account** and the free **QNX Everywhere
   non-commercial license** for SDP 8.0 (Step 1). The license is
   personal to the account holder.
-- Host **QEMU** (`qemu-system-x86_64`). No KVM is required — everything
+- Host **QEMU** (`qemu-system-x86_64`). No KVM is required, everything
   here was developed and measured under pure TCG emulation, so a
   modest VM or laptop works fine.
 - This repository.
 
 > **A note on numbers.** Every measurement quoted below is real output
-> captured from this system (logs live in `vm/output/`). Because the
+> captured from this system (logs live in `docs/evidence/`). Because the
 > host had no KVM, the guest ran under QEMU's TCG emulator; on real
 > hardware or with KVM the latencies only get better. Treat the
 > numbers as "even under emulation" evidence, not best-case marketing.
@@ -47,7 +47,7 @@ install), ~30 minutes for the guided tours.
 
 QNX is a **microkernel**: the kernel itself does little more than
 scheduling, interrupt handling, and **message passing**. Everything
-else — filesystems, network stacks, device drivers — is an ordinary
+else, filesystems, network stacks, device drivers, is an ordinary
 process. Those server processes are called **resource managers**:
 a resource manager registers a pathname (say, `/dev/vitals`) in the
 process manager's namespace, and from then on, any process that calls
@@ -60,19 +60,19 @@ Three consequences drive everything in this codelab:
 
 1. **Your "driver" is just a program.** It can be started with `&`,
    killed with `slay`, debugged with a debugger, and restarted by a
-   watchdog — no kernel modules, no reboot.
+   watchdog, no kernel modules, no reboot.
 2. **Message passing is the IPC, and it is synchronous.** A client's
    `write()` blocks until the manager replies. That rendezvous is
    what makes end-to-end latency measurable and meaningful.
 3. **Pulses are the escape hatch.** A pulse is a tiny, non-blocking,
    fixed-size notification (a code + a 32-bit value) delivered to a
-   channel — QNX's equivalent of an interrupt you can send from
+   channel, QNX's equivalent of an interrupt you can send from
    userspace. Step 5 uses pulses to build a publish/subscribe stream
    on top of the manager.
 
 ---
 
-## Step 1 — Get the SDP 8.0 toolchain and license running
+## Step 1: Get the SDP 8.0 toolchain and license running
 
 ### 1a. Account and license (human steps, ~15 minutes)
 
@@ -86,7 +86,7 @@ Three consequences drive everything in this codelab:
 
 The license key itself lives in the Software Center's license store
 on your machine. **Never print it, paste it into a script, or commit
-it** — the commands below authenticate with your myQNX credentials
+it**, the commands below authenticate with your myQNX credentials
 and refer to the key only by its state (`Activated`).
 
 ### 1b. Install the QNX Software Center (headless)
@@ -117,7 +117,7 @@ $CLT -installBaseline qnx800 \
      -myqnx.user you@example.com -myqnx.password '…'
 ```
 
-> ⚠️ **Pitfall — always install with an explicit `-destination` and
+> ⚠️ **Pitfall: always install with an explicit `-destination` and
 > `-profile`.** An early attempt here ran an install command without
 > them; the tool cheerfully logged `Removing installation folder
 > /home/hatch/qnx/qnx800 with profile id null` and deleted the
@@ -125,7 +125,7 @@ $CLT -installBaseline qnx800 \
 > one used for every later package install) is the safe one.
 
 Optionally, add the prebuilt QEMU quick-start image (Route A in
-Step 2) the same way — note the explicit destination/profile again,
+Step 2) the same way, note the explicit destination/profile again,
 plus `-unmanaged`:
 
 ```sh
@@ -152,42 +152,43 @@ is the first thing to check.
 
 ---
 
-## Step 2 — Build a bootable QNX 8.0 image and boot it headless
+## Step 2: Build a bootable QNX 8.0 image and boot it headless
 
 There are two official ways to get a QNX system running under QEMU:
 
-- **Route A — QSTI (Quick Start Target Image):** install the
+- **Route A, QSTI (Quick Start Target Image):** install the
   `com.qnx.qnx800.quickstart.qemu` package (Step 1c), run its
   `unpack_qemu_image.sh`, and boot a ready-made desktop system.
   Fastest first boot; a fixed system you don't control.
-- **Route B — generated image (`mkqnximage`):** describe the system
+- **Route B, generated image (`mkqnximage`):** describe the system
   (architecture, CPU/RAM, hostname, extra files) in a small project
   and let `mkqnximage` assemble an IFS (image filesystem) + disk
   image with *your* binaries baked in. This is the SDP Quick Start's
-  own development loop, and the one this project uses — the rebuild
+  own development loop, and the one this project uses, the rebuild
   cycle is "edit C → `make` → `mkqnximage --build` → reboot guest".
 
 ### 2a. The image project (`vm/`)
 
 The generated project lives in `vm/`. The parts that matter:
 
-- `vm/local/options` — the system description. Ours selects
+- `vm/local/options`, the system description. Ours selects
   `OPT_TYPE='qemu'`, `OPT_ARCH='x86_64'`, `OPT_CPU='2'`,
   `OPT_RAM='1G'`, `OPT_HOSTNAME='vitalwatch'`. (The `mkqnximage`
-  defaults are 8 CPUs / 4 GB — dial them down to what your host can
+  defaults are 8 CPUs / 4 GB, dial them down to what your host can
   actually give an emulator.)
-- `vm/local/snippets/data_files.custom` — files added to the data
+- `vm/local/snippets/data_files.custom`, files added to the data
   partition. This is how the VitalWatch binaries get into the image:
 
   ```make
   # VitalWatch binaries -> /data/vitalwatch/ on the target
   [uid=0 gid=0 dperms=755 type=dir] vitalwatch
-  [uid=0 gid=0 perms=755] vitalwatch/vitalsd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/vitalsd
-  [uid=0 gid=0 perms=755] vitalwatch/sensor_sim=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/sensor_sim
+  [uid=0 gid=0 perms=755] vitalwatch/vitalsd=../build/x86_64/vitalsd
+  [uid=0 gid=0 perms=755] vitalwatch/sensor_sim=../build/x86_64/sensor_sim
   # …alarmd, watchdogd, fault_inject, vwdash follow the same pattern
   ```
 
-  (Adjust the host paths to wherever you cloned the repo.)
+  (Paths are relative to the `vm/` project dir, so a clone at
+  any path bakes its own build.)
 
 ### 2b. Build the image
 
@@ -201,7 +202,7 @@ cd vm && mkqnximage --build=all --noprompt && cd ..
 This produces `vm/output/ifs.bin` (the boot image) and
 `vm/output/disk-qemu` (the disk image).
 
-### 2c. Boot it — headless, serial console, user networking
+### 2c. Boot it: headless, serial console, user networking
 
 `mkqnximage --run` tries to set up **bridge networking**
 (`virbr0`/`br0`), which a container/VM host often can't provide. The
@@ -229,10 +230,10 @@ qemu-system-x86_64 \
 
 Worth knowing: `-kernel` boots the IFS directly (no BIOS boot of the
 disk), SSH is forwarded to host port 22222 if you want it, and the
-guest's console is the socket `/tmp/vw-serial.sock` — no window, no
+guest's console is the socket `/tmp/vw-serial.sock`, no window, no
 VNC, everything scriptable.
 
-> ⚠️ **Pitfall — pin your QEMU in one launcher script.** On this
+> ⚠️ **Pitfall: pin your QEMU in one launcher script.** On this
 > host, the root filesystem did not persist `apt` installs across
 > sessions: `/usr/bin/qemu-system-x86_64` literally vanished between
 > one working session and the next. QEMU 8.2.2 now lives extracted
@@ -252,7 +253,7 @@ tools/serial.py --send "uname -a"
 tools/serial.py --send "pidin info | head -8"
 ```
 
-Real output from this system (`vm/output/boot.log`):
+Real output from this system (`docs/evidence/boot.log`):
 
 ```text
 QNX vitalwatch 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
@@ -264,7 +265,7 @@ Processor2: 686 AMD 686 F6M6S3 1495MHz FPU
 ```
 
 You get a root shell on the serial console (auto-login). `pidin` is
-QNX's process/thread inspector — `pidin info` shows release, free
+QNX's process/thread inspector, `pidin info` shows release, free
 memory and CPUs, exactly the boot proof above.
 
 **Checkpoint:** a QNX 8.0.0 x86_64 system, hostname `vitalwatch`,
@@ -273,14 +274,14 @@ development with a host-side cross-compiler.
 
 ---
 
-## Step 3 — The resource manager: `/dev/vitals`
+## Step 3: The resource manager: `/dev/vitals`
 
 This is the core lesson. We will build `vitalsd`
 (`src/vitalsd.c`): a resource manager that owns the pathname
 `/dev/vitals`. Sensor processes `write()` fixed-size reading records
 to it; the manager keeps the latest reading per sensor, counts
 readings, measures how long each reading was in flight, and serves a
-text snapshot to anyone who `read()`s the device — so `cat
+text snapshot to anyone who `read()`s the device, so `cat
 /dev/vitals` becomes a free status page.
 
 ### 3a. Define the wire format first
@@ -314,10 +315,10 @@ typedef struct {
 Three design choices to notice:
 
 - **Fixed-point values** (`hr_bpm_x10` is bpm × 10). The format stays
-  exact and printable on a bare console — no floating point needed
+  exact and printable on a bare console, no floating point needed
   anywhere in the pipeline.
 - **`VITALS_NA` for "not measured".** An ECG lead doesn't measure
-  SpO₂; rather than three record types, one record carries `-1` in
+  SpO2; rather than three record types, one record carries `-1` in
   the fields a sensor doesn't own.
 - **`t_cycles`, stamped by the sender.** `ClockCycles()` reads the
   CPU's cycle counter. Because the sender stamps the record *before*
@@ -372,7 +373,7 @@ attach your path, then block-and-dispatch forever. From
 That is the entire "driver registration". `resmgr_attach()` puts
 `/dev/vitals` in the namespace; `S_IFCHR | 0666` makes it a
 character device anyone may open. `vitalsd` is single-threaded, so
-its state needs no locks — the dispatch loop serialises everything.
+its state needs no locks, the dispatch loop serialises everything.
 
 ### 3c. Handle writes: messages wearing a `write()` costume
 
@@ -416,7 +417,7 @@ static int io_write(resmgr_context_t *ctp, io_write_t *msg,
 `handle_reading()` validates the magic, updates the per-sensor state,
 and echoes the reading to the manager's console (you'll see that
 output in Step 4). Note what did *not* happen: no ioctl-style
-backdoor, no shared file — the client's `write()` **was** a
+backdoor, no shared file, the client's `write()` **was** a
 `MsgSend` to this process, and the reply that unblocks the client is
 generated by returning from this callback.
 
@@ -454,11 +455,11 @@ yet.
 
 **Checkpoint:** you have written, built, baked, booted and started a
 real QNX resource manager. Everything so far is ~150 lines of
-framework-facing code — the `iofunc_*` defaults did the rest.
+framework-facing code, the `iofunc_*` defaults did the rest.
 
 ---
 
-## Step 4 — A client: `sensor_sim`, and reading the snapshot
+## Step 4: A client: `sensor_sim`, and reading the snapshot
 
 ### 4a. The client is embarrassingly ordinary
 
@@ -482,8 +483,8 @@ with the system is POSIX:
 
 No QNX-specific client API at all: `open`, `write`, `close`. The
 QNX-ness is on the server side and in `ClockCycles()`. Each sensor
-kind emits at a realistic rate — ECG 4 Hz, SpO₂ 1 Hz, NIBP every
-5 s — with values from a small resting-patient model (slow sinusoidal
+kind emits at a realistic rate, ECG 4 Hz, SpO2 1 Hz, NIBP every
+5 s, with values from a small resting-patient model (slow sinusoidal
 drift plus noise, deterministic seed, so demo runs are
 reproducible).
 
@@ -493,7 +494,7 @@ reproducible).
 tools/serial.py --send "/data/vitalwatch/sensor_sim ecg 8"
 ```
 
-Real output (`vm/output/pipeline.log`):
+Real output (`docs/evidence/pipeline.log`):
 
 ```text
 [sensor_sim] ecg -> /dev/vitals, 8 readings at 4.0 Hz
@@ -511,11 +512,11 @@ Real output (`vm/output/pipeline.log`):
 Eight readings, heart rate ≈ 71–74 bpm, each one acknowledged by the
 manager. The pipeline is alive.
 
-### 4c. Latency, measured — not assumed
+### 4c. Latency, measured: not assumed
 
 Look at the `lat=` field: 204–1048 µs. That is the time from the
 sensor stamping `t_cycles` (just before `write()`) to the manager
-processing the record — computed inside `handle_reading()`:
+processing the record, computed inside `handle_reading()`:
 
 ```c
     uint64_t now = ClockCycles();
@@ -532,7 +533,7 @@ processing the record — computed inside `handle_reading()`:
 cycle counts to wall time (the syspage is the kernel-published
 read-only data page every process can read). Under TCG emulation the
 first reading pays cache/warm-up costs (~1 ms); steady state is
-~200–400 µs. This one design decision — *stamp at the source* —
+~200–400 µs. This one design decision, *stamp at the source*,
 turns every later component's latency claims into arithmetic instead
 of opinion.
 
@@ -553,25 +554,25 @@ SpO2 count=3        last_seq=2      hr_x10=736 spo2_x10=978 nibp=-1/-1 lat_us=25
 ```
 
 Per-sensor counts, last sequence numbers, latest values, and the
-last/max latency per sensor — served by the same process that owns
+last/max latency per sensor, served by the same process that owns
 the write path, through the same pathname.
 
-**Checkpoint — end of the core lesson.** You have: a licensed SDP
+**Checkpoint, end of the core lesson.** You have: a licensed SDP
 8.0 toolchain, a self-built QNX 8.0 QEMU image, a resource manager
 owning `/dev/vitals`, a client producing readings over native
 message passing, per-reading latency accounting, and a `cat`-able
 state snapshot. The remaining steps grow this into a supervised,
-alarm-raising pipeline — each is a self-contained "next step" you
+alarm-raising pipeline, each is a self-contained "next step" you
 can stop after.
 
 ---
 
-## Step 5 — Going further: publish/subscribe with devctl, a shared-memory ring, and pulses
+## Step 5: Going further: publish/subscribe with devctl, a shared-memory ring, and pulses
 
 A second consumer changes the design problem. The alarm supervisor
 (`src/alarmd.c`) needs *every* reading, as it happens. It could poll
-`cat /dev/vitals` — losing readings between polls and learning
-nothing about latency — or `vitalsd` could `MsgSend` every reading
+`cat /dev/vitals`, losing readings between polls and learning
+nothing about latency, or `vitalsd` could `MsgSend` every reading
 to every consumer, coupling the manager's write path to its slowest
 subscriber. QNX offers a cleaner idiom, and it is the one VitalWatch
 uses:
@@ -583,7 +584,7 @@ uses:
 3. Per reading, the manager stores the record, advances the ring's
    sequence counter, and **pulses** each subscriber. Subscribers
    wake, drain the ring from their own cursor, and go back to sleep.
-   No polling, no per-reading message traffic — and the sensor's
+   No polling, no per-reading message traffic, and the sensor's
    `t_cycles` stamp survives end to end.
 
 ### 5a. The interface (include/vitals.h)
@@ -645,7 +646,7 @@ The ordering is the lesson: **store the entry, memory-barrier, then
 advance `write_seq`, then pulse.** A subscriber that wakes on the
 pulse can trust every entry below `write_seq` to be complete. A
 failed `MsgSendPulse` means the subscriber died; its slot is freed
-inline — no separate reaper needed.
+inline, no separate reaper needed.
 
 Registration is the `io_devctl()` handler from Step 3b: it reads a
 `vital_subscribe_t` out of the message with `resmgr_msgread()`,
@@ -654,7 +655,7 @@ pulse code/priority it asked for.
 
 ### 5c. Subscriber side: register, then drain on pulse
 
-From `alarmd.c:main()` — create a channel, attach a connection to
+From `alarmd.c:main()`, create a channel, attach a connection to
 yourself, and hand both to the manager:
 
 ```c
@@ -688,14 +689,14 @@ reading pulse means "drain the ring from where you stopped":
         }
 ```
 
-If the consumer is slow, pulses coalesce — but no readings are
+If the consumer is slow, pulses coalesce, but no readings are
 lost, because the *ring*, not the pulse count, is the source of
 truth. The pulse is just a doorbell.
 
 ### 5d. What it buys, in numbers
 
 With `alarmd` subscribed, drive the patient out of the envelope and
-watch the supervisor react (`vm/output/alarm.log`):
+watch the supervisor react (`docs/evidence/alarm.log`):
 
 ```sh
 tools/serial.py --send "/data/vitalwatch/alarmd &"
@@ -707,15 +708,15 @@ tools/serial.py --send "/data/vitalwatch/sensor_sim ecg 24 tachy"
 [alarmd] *** ALARM CRITICAL: HR=162.6 bpm (limit >150 bpm) sensor=ECG seq=13 lat=381us ***
 ```
 
-Across the full verified run (60 readings evaluated, ECG + SpO₂,
-including a desaturation scenario), the sensor→alarm latency —
-sensor's `ClockCycles()` stamp to alarm evaluation — was
+Across the full verified run (60 readings evaluated, ECG + SpO2,
+including a desaturation scenario), the sensor→alarm latency,
+sensor's `ClockCycles()` stamp to alarm evaluation, was
 **mean 348 µs, max 1112 µs**, under TCG emulation. The pulse-driven
 design is why: the supervisor wakes on the reading, not on a timer.
 
 ---
 
-## Step 6 — Going further: real-time scheduling and kernel timers
+## Step 6: Going further: real-time scheduling and kernel timers
 
 An alarm path is only as good as its worst-case scheduling delay.
 `alarmd` therefore promotes itself above the data pipeline:
@@ -729,7 +730,7 @@ An alarm path is only as good as its worst-case scheduling delay.
 ```
 
 `SCHED_FIFO` at priority 50 means: when a reading pulse arrives,
-`alarmd` preempts anything running at a lower priority — including
+`alarmd` preempts anything running at a lower priority, including
 the sensors and the manager. (The watchdog in Step 7 runs at 51:
 the watcher must be able to preempt the watched.)
 
@@ -745,7 +746,7 @@ kernel timer that delivers a pulse instead of a signal:
 ```
 
 One `MsgReceive()` loop now multiplexes two event sources by pulse
-code — readings (code 1) and the 5-second timer (code 2). The timer
+code, readings (code 1) and the 5-second timer (code 2). The timer
 tick drives two housekeeping jobs:
 
 - **Stale-sensor check.** A sensor that goes silent is itself an
@@ -755,7 +756,7 @@ tick drives two housekeeping jobs:
   [alarmd] !! SENSOR STALE: SpO2 silent for 18s (no readings) !!
   ```
 
-- **Latency histogram printout** — the running distribution behind
+- **Latency histogram printout**: the running distribution behind
   Step 5d's mean/max, buckets from 100 µs to ≥10 ms.
 
 One more clinical touch worth stealing: **two-reading
@@ -767,11 +768,11 @@ IEC 60601-1-8-style limits for a resting adult:
 | parameter | WARNING | CRITICAL |
 |---|---|---|
 | HR | <50 or >120 bpm | <40 or >150 bpm |
-| SpO₂ | <94 % | <88 % |
+| SpO2 | <94 % | <88 % |
 | NIBP sys | <90 or >140 mmHg | <70 or >180 mmHg |
 | NIBP dia | <50 or >90 mmHg | <40 or >120 mmHg |
 
-Try the full lifecycle — WARNING → CRITICAL → cleared on recovery:
+Try the full lifecycle, WARNING → CRITICAL → cleared on recovery:
 
 ```sh
 tools/serial.py --send "/data/vitalwatch/sensor_sim spo2 14 desat"
@@ -780,7 +781,7 @@ tools/serial.py --send "/data/vitalwatch/sensor_sim ecg 8"   # HR returns to ran
 
 ---
 
-## Step 7 — Going further: watchdog supervision and fault injection
+## Step 7: Going further: watchdog supervision and fault injection
 
 A pipeline that raises alarms must itself be supervised. `watchdogd`
 (`src/watchdogd.c`) owns the whole pipeline: it creates a
@@ -788,9 +789,9 @@ A pipeline that raises alarms must itself be supervised. `watchdogd`
 continuous sensor producers, and checks every component on a
 500 ms tick.
 
-Every component heartbeats while healthy — `vitalsd` from a 1 s
+Every component heartbeats while healthy, `vitalsd` from a 1 s
 thread, `alarmd` per evaluated reading and per timer pulse,
-`sensor_sim` after every written reading — by bumping its slot in
+`sensor_sim` after every written reading, by bumping its slot in
 the table (`include/vitals.h`):
 
 ```c
@@ -808,16 +809,16 @@ Heartbeats are strictly best-effort: a component that can't attach
 the table (no watchdog running) works exactly as before, just
 unsupervised. The watchdog's rules:
 
-- **DEAD** — the process disappeared (`waitpid` reaps it within one
+- **DEAD**: the process disappeared (`waitpid` reaps it within one
   tick) → restart with its original arguments.
-- **STALLED** — the process lives but its heartbeat froze past its
+- **STALLED**: the process lives but its heartbeat froze past its
   bound (vitalsd 4 s, alarmd 5 s, sensors max(4 s, 3× period)) →
   SIGKILL, then restart. (A `SIGSTOP` freezes the heartbeat thread
-  too — which is precisely what makes stalls detectable this way.)
-- **Cascades** — `vitalsd` is the root: when it restarts, `alarmd`
+  too, which is precisely what makes stalls detectable this way.)
+- **Cascades**: `vitalsd` is the root: when it restarts, `alarmd`
   and the sensors restart after it, in dependency order, so the
   supervisor re-subscribes to the fresh manager.
-- **Backoff** — a child that keeps dying within 2 s of spawn backs
+- **Backoff**: a child that keeps dying within 2 s of spawn backs
   off exponentially and is given up on after 5 fast deaths, so a
   broken binary can't spin the supervisor.
 
@@ -833,7 +834,7 @@ tools/serial.py --send "/data/vitalwatch/fault_inject kill vitalsd"
 tools/serial.py --send "slay watchdogd"   # clean pipeline shutdown
 ```
 
-Measured on target (`vm/output/watchdog.log`, 160.9 s supervised
+Measured on target (`docs/evidence/watchdog.log`, 160.9 s supervised
 run, times are injection → detection → back to service):
 
 | fault | detected | restarted |
@@ -841,7 +842,7 @@ run, times are injection → detection → back to service):
 | `alarmd` SIGKILL | 0.33 s | 0.85 s (incl. re-subscribe) |
 | `vitalsd` SIGKILL | 0.10 s | ~1.3 s (root + all dependents, in order) |
 | ECG SIGSTOP stall | 4.2 s | 4.7 s |
-| SpO₂ in-band `hang` | at the 4.0 s bound | restarted clean |
+| SpO2 in-band `hang` | at the 4.0 s bound | restarted clean |
 
 And the recovered pipeline immediately proved it was really back:
 it went on to raise NIBP WARNING → CRITICAL alarms with
@@ -850,24 +851,24 @@ vitalsd ×1, alarmd ×2, ecg ×2, spo2 ×2 restarts.
 
 ---
 
-## Step 8 — Going further: observability (dashboard, charts, session console)
+## Step 8: Going further: observability (dashboard, charts, session console)
 
 Three smaller tools round out the developer loop; each exists
 because a real session needed it.
 
-- **`vwdash`** (`src/vwdash.c`) — a console dashboard that is just
+- **`vwdash`** (`src/vwdash.c`): a console dashboard that is just
   another *read-only* consumer: it drains the vitals ring from its
   own cursor (re-evaluating the same clinical rules), reads the
   heartbeat table for component liveness, and counts restarts from
   pidfile pid changes. ANSI in-place redraw, or `--plain` frames
-  for log capture. It changes nothing it observes — proof the
+  for log capture. It changes nothing it observes, proof the
   pub/sub design admits new consumers for free.
 
   ```sh
   tools/serial.py --send "/data/vitalwatch/vwdash"
   ```
 
-- **`tools/latency_chart.py`** — a stdlib-only host script that
+- **`tools/latency_chart.py`**: a stdlib-only host script that
   parses the on-target logs (`alarm.log`, `watchdog.log`) into a
   text report plus an SVG chart of the latency histogram and the
   fault→recovery pairings, ready for a write-up:
@@ -876,7 +877,7 @@ because a real session needed it.
   tools/latency_chart.py     # -> vm/output/latency-chart.svg
   ```
 
-- **`tools/console.py`** — a duplex session console: a reader
+- **`tools/console.py`**: a duplex session console: a reader
   thread logs *everything* the guest prints, while commands are fed
   by appending lines to a command file:
 
@@ -885,10 +886,10 @@ because a real session needed it.
   echo '/data/vitalwatch/watchdogd ecg=tachy spo2 nibp &' >> /tmp/vw-cmd
   ```
 
-> ⚠️ **Pitfall — the one-shot serial driver never goes quiet.**
+> ⚠️ **Pitfall: the one-shot serial driver never goes quiet.**
 > `tools/serial.py` extends its read window whenever output arrives
 > (by design, so slow boots aren't truncated). With continuous
-> producers running, output *always* arrives — a `serial.py` call
+> producers running, output *always* arrives, a `serial.py` call
 > never idles out and commands/logging interleave badly. That is
 > why `console.py` exists: for long supervised sessions, use the
 > duplex console; keep `serial.py` for short question/answer
@@ -905,7 +906,7 @@ because a real session needed it.
 | Host QEMU "disappears" | Non-persistent host filesystems can drop package installs between sessions | Pin QEMU + firmware paths in one launcher script (Step 2c) |
 | License key hygiene | The key value shows up in tool output/logs | Keep it in the license store only; never echo, script, or commit it (Step 1a) |
 | `serial.py` in long sessions | Read loop extends on activity; never idles out under continuous output | Use `tools/console.py` duplex sessions (Step 8) |
-| Dashboard-style polling | A consumer that polls on a slow cadence measures its own cadence, not the pipeline | Drain event-driven (pulses) or on a fast cadence; compare `vm/output/dashboard-run1.log` (1 s drain: mean ≈388 ms) vs the 10 ms cadence (mean ≈5.7 ms) vs alarmd's pulse-driven ~0.35 ms |
+| Dashboard-style polling | A consumer that polls on a slow cadence measures its own cadence, not the pipeline | Drain event-driven (pulses) or on a fast cadence; compare `docs/evidence/dashboard-run1.log` (1 s drain: mean ≈388 ms) vs the 10 ms cadence (mean ≈5.7 ms) vs alarmd's pulse-driven ~0.35 ms |
 
 ## Where to go next
 
@@ -914,17 +915,17 @@ because a real session needed it.
   `src/alarmd.c` → `src/watchdogd.c` → `src/vwdash.c`,
   `src/fault_inject.c`.
 - **Port it off QEMU:** the same `mkqnximage` flow targets real
-  boards; nothing in VitalWatch depends on QEMU specifics — the
+  boards; nothing in VitalWatch depends on QEMU specifics, the
   guest could be a Raspberry Pi-class target or an automotive
   board, and only the image options change.
 - **Harden it:** authentication on `/dev/vitals` (resource-manager
   pathname permissions are the start, not the end), a second
   supervisor for alarm-path redundancy, and persistent alarm
-  logging are the natural next milestones — see the README roadmap.
+  logging are the natural next milestones, see the README roadmap.
 
 ## License
 
-VitalWatch — including this codelab — is MIT-licensed (see
+VitalWatch, including this codelab, is MIT-licensed (see
 `LICENSE`). The QNX SDP and the QNX runtime are BlackBerry IP under
 the QNX Development License and are **not** included in this
 repository; install your own SDP (Step 1) to follow along.
