@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="70" y="28" font-family="sans-serif" font-size="17" font-weight="bold">VitalWatch sensor-&gt;alarm latency (QNX 8.0 under QEMU)</text>
+<text x="70" y="50" font-family="sans-serif" font-size="13" fill="#444">n=60 readings, min=246us, mean=348us, max=1112us (alarmd histogram, on-target)</text>
+<rect x="74.0" y="364.0" width="75.8" height="0.0" fill="#2b6cb0"/>
+<text x="111.9" y="359.0" font-family="sans-serif" font-size="12" text-anchor="middle">0</text>
+<text x="111.9" y="382" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333">0-100us</text>
+<rect x="157.8" y="358.7" width="75.8" height="5.3" fill="#2b6cb0"/>
+<text x="195.6" y="353.7" font-family="sans-serif" font-size="12" text-anchor="middle">1</text>
+<text x="195.6" y="382" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333">100-250us</text>
+<rect x="241.5" y="64.0" width="75.8" height="300.0" fill="#2b6cb0"/>
+<text x="279.4" y="59.0" font-family="sans-serif" font-size="12" text-anchor="middle">57</text>
+<text x="279.4" y="382" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333">250-500us</text>
+<rect x="325.2" y="358.7" width="75.8" height="5.3" fill="#2b6cb0"/>
+<text x="363.1" y="353.7" font-family="sans-serif" font-size="12" text-anchor="middle">1</text>
+<text x="363.1" y="382" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333">500-1000us</text>
+<rect x="409.0" y="358.7" width="75.8" height="5.3" fill="#2b6cb0"/>
+<text x="446.9" y="353.7" font-family="sans-serif" font-size="12" text-anchor="middle">1</text>
+<text x="446.9" y="382" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333">1000-2000us</text>
+<rect x="492.8" y="364.0" width="75.8" height="0.0" fill="#2b6cb0"/>
+<text x="530.6" y="359.0" font-family="sans-serif" font-size="12" text-anchor="middle">0</text>
+<text x="530.6" y="382" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333">2000-5000us</text>
+<rect x="576.5" y="364.0" width="75.8" height="0.0" fill="#2b6cb0"/>
+<text x="614.4" y="359.0" font-family="sans-serif" font-size="12" text-anchor="middle">0</text>
+<text x="614.4" y="382" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333">5000-10000us</text>
+<rect x="660.2" y="364.0" width="75.8" height="0.0" fill="#2b6cb0"/>
+<text x="698.1" y="359.0" font-family="sans-serif" font-size="12" text-anchor="middle">0</text>
+<text x="698.1" y="382" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333">>=10000us</text>
+<line x1="70" y1="364" x2="740" y2="364" stroke="#999"/>
+</svg>

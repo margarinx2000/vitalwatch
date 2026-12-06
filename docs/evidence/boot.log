@@ -1,0 +1,13 @@
+
+# uname -a; echo ---; pidin info | head -8; echo ---; ls /; echo ---; echo BOOT_PROOF_OK
+QNX vitalwatch 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+---
+CPU:X86_64 Release:8.0.0  FreeMem:869MB/1023MB BootTime:Nov 26 08:44:01 UTC 2026
+Processes: 18, Threads: 110
+Processor1: 686 AMD 686 F6M6S3 1495MHz FPU 
+Processor2: 686 AMD 686 F6M6S3 1495MHz FPU 
+---
+bin  boot  data  dev  etc  proc  system  tmp  usr  var
+---
+BOOT_PROOF_OK
+# 

@@ -1,0 +1,175 @@
+
+# uname -a
+QNX vitalwatch 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# /data/vitalwatch/vitalsd &
+[1] 618498
+# [vitalsd] vitals ring up at /dev/shmem/vitals_ring (256 entries)
+[vitalsd] /dev/vitals resource manager up (pid 618498)
+/data/vitalwatch/alarmd &
+[2] 622608
+# [alarmd] VitalWatch alarm supervisor (pid 622608, SCHED_FIFO prio 50)
+[vitalsd] subscriber #0 registered (pid 622608, pulse code 1)
+[alarmd] subscribed to /dev/vitals stream (ring + pulse notification)
+[alarmd] supervisor live - rules: HR 40-150 (warn 50-120) bpm, SpO2 >=88 (warn <94) %, NIBP sys 70-180 (warn 90-140), dia 40-120 (warn 50-90) mmHg; confirm=2 readings
+/data/vitalwatch/sensor_sim ecg 10
+[sensor_sim] ecg -> /dev/vitals, 10 readings at 4.0 Hz
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=619us total=1
+[vitalsd] ECG  seq=1      hr=72.2 spo2=-- nibp=--/-- lat=235us total=2
+[vitalsd] ECG  seq=2      hr=71.6 spo2=-- nibp=--/-- lat=212us total=3
+[vitalsd] ECG  seq=3      hr=71.3 spo2=-- nibp=--/-- lat=191us total=4
+[vitalsd] ECG  seq=4      hr=73.1 spo2=-- nibp=--/-- lat=156us total=5
+[vitalsd] ECG  seq=5      hr=71.6 spo2=-- nibp=--/-- lat=179us total=6
+[vitalsd] ECG  seq=6      hr=73.6 spo2=-- nibp=--/-- lat=195us total=7
+[vitalsd] ECG  seq=7      hr=72.2 spo2=-- nibp=--/-- lat=201us total=8
+[vitalsd] ECG  seq=8      hr=74.4 spo2=-- nibp=--/-- lat=259us total=9
+[vitalsd] ECG  seq=9      hr=74.4 spo2=-- nibp=--/-- lat=205us total=10
+[sensor_sim] ecg done (10 readings)
+# [alarmd] sensor->alarm latency: n=10 min=261us mean=413us max=1112us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us         9 ########################################
+[alarmd]   500-1000us        0 
+[alarmd]   1000-2000us       1 ####
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+/data/vitalwatch/sensor_sim spo2 4
+[sensor_sim] spo2 -> /dev/vitals, 4 readings at 1.0 Hz
+[vitalsd] SpO2 seq=0      hr=71.2 spo2=97.2 nibp=--/-- lat=176us total=11
+[vitalsd] SpO2 seq=1      hr=73.2 spo2=97.7 nibp=--/-- lat=219us total=12
+[alarmd] sensor->alarm latency: n=12 min=261us mean=397us max=1112us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        11 ########################################
+[alarmd]   500-1000us        0 
+[alarmd]   1000-2000us       1 ###
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=2      hr=73.6 spo2=97.8 nibp=--/-- lat=176us total=13
+[vitalsd] SpO2 seq=3      hr=73.4 spo2=98.0 nibp=--/-- lat=230us total=14
+[sensor_sim] spo2 done (4 readings)
+# /data/vitalwatch/sensor_sim ecg 24 tachy
+[sensor_sim] ecg -> /dev/vitals, 24 readings at 4.0 Hz, scenario=tachy
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=173us total=15
+[vitalsd] ECG  seq=1      hr=79.0 spo2=-- nibp=--/-- lat=205us total=16
+[vitalsd] ECG  seq=2      hr=85.2 spo2=-- nibp=--/-- lat=192us total=17
+[vitalsd] ECG  seq=3      hr=91.7 spo2=-- nibp=--/-- lat=198us total=18
+[vitalsd] ECG  seq=4      hr=100.3 spo2=-- nibp=--/-- lat=172us total=19
+[vitalsd] ECG  seq=5      hr=105.6 spo2=-- nibp=--/-- lat=210us total=20
+[vitalsd] ECG  seq=6      hr=114.4 spo2=-- nibp=--/-- lat=213us total=21
+[vitalsd] ECG  seq=7      hr=119.8 spo2=-- nibp=--/-- lat=171us total=22
+[vitalsd] ECG  seq=8      hr=128.8 spo2=-- nibp=--/-- lat=240us total=23
+[vitalsd] ECG  seq=9      hr=135.6 spo2=-- nibp=--/-- lat=238us total=24
+[alarmd] *** ALARM WARNING: HR=135.6 bpm (limit >120 bpm) sensor=ECG seq=9 lat=369us ***
+[vitalsd] ECG  seq=10     hr=140.6 spo2=-- nibp=--/-- lat=192us total=25
+[vitalsd] ECG  seq=11     hr=149.2 spo2=-- nibp=--/-- lat=180us total=26
+[vitalsd] ECG  seq=12     hr=154.5 spo2=-- nibp=--/-- lat=175us total=27
+[vitalsd] ECG  seq=13     hr=162.6 spo2=-- nibp=--/-- lat=233us total=28
+[alarmd] *** ALARM CRITICAL: HR=162.6 bpm (limit >150 bpm) sensor=ECG seq=13 lat=381us ***
+[vitalsd] ECG  seq=14     hr=168.0 spo2=-- nibp=--/-- lat=194us total=29
+[vitalsd] ECG  seq=15     hr=169.4 spo2=-- nibp=--/-- lat=228us total=30
+[alarmd] sensor->alarm latency: n=30 min=261us mean=362us max=1112us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        29 ########################################
+[alarmd]   500-1000us        0 
+[alarmd]   1000-2000us       1 #
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=16     hr=168.2 spo2=-- nibp=--/-- lat=185us total=31
+[vitalsd] ECG  seq=17     hr=169.0 spo2=-- nibp=--/-- lat=195us total=32
+[vitalsd] ECG  seq=18     hr=166.5 spo2=-- nibp=--/-- lat=164us total=33
+[vitalsd] ECG  seq=19     hr=169.5 spo2=-- nibp=--/-- lat=169us total=34
+[vitalsd] ECG  seq=20     hr=167.8 spo2=-- nibp=--/-- lat=164us total=35
+[vitalsd] ECG  seq=21     hr=168.6 spo2=-- nibp=--/-- lat=168us total=36
+[vitalsd] ECG  seq=22     hr=167.4 spo2=-- nibp=--/-- lat=178us total=37
+[vitalsd] ECG  seq=23     hr=166.8 spo2=-- nibp=--/-- lat=200us total=38
+[sensor_sim] ecg done (24 readings)
+# /data/vitalwatch/sensor_sim ecg 8
+[sensor_sim] ecg -> /dev/vitals, 8 readings at 4.0 Hz
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=208us total=39
+[alarmd] !! SENSOR STALE: SpO2 silent for 18s (no readings) !!
+[alarmd] sensor->alarm latency: n=39 min=261us mean=348us max=1112us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        38 ########################################
+[alarmd]   500-1000us        0 
+[alarmd]   1000-2000us       1 #
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[alarmd] --- alarm cleared: HR back in range (HR=72.2 bpm) sensor=ECG seq=1 ---
+[vitalsd] ECG  seq=1      hr=72.2 spo2=-- nibp=--/-- lat=181us total=40
+[vitalsd] ECG  seq=2      hr=71.6 spo2=-- nibp=--/-- lat=148us total=41
+[vitalsd] ECG  seq=3      hr=71.3 spo2=-- nibp=--/-- lat=202us total=42
+[vitalsd] ECG  seq=4      hr=73.1 spo2=-- nibp=--/-- lat=242us total=43
+[vitalsd] ECG  seq=5      hr=71.6 spo2=-- nibp=--/-- lat=234us total=44
+[vitalsd] ECG  seq=6      hr=73.6 spo2=-- nibp=--/-- lat=186us total=45
+[vitalsd] ECG  seq=7      hr=72.2 spo2=-- nibp=--/-- lat=236us total=46
+[sensor_sim] ecg done (8 readings)
+# /data/vitalwatch/sensor_sim spo2 14 desat
+[sensor_sim] spo2 -> /dev/vitals, 14 readings at 1.0 Hz, scenario=desat
+[vitalsd] SpO2 seq=0      hr=71.2 spo2=97.4 nibp=--/-- lat=205us total=47
+[vitalsd] SpO2 seq=1      hr=73.2 spo2=96.6 nibp=--/-- lat=187us total=48
+[alarmd] sensor->alarm latency: n=48 min=246us mean=349us max=1112us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         1 
+[alarmd]   250-500us        45 ########################################
+[alarmd]   500-1000us        1 
+[alarmd]   1000-2000us       1 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=2      hr=73.6 spo2=95.4 nibp=--/-- lat=205us total=49
+[vitalsd] SpO2 seq=3      hr=73.4 spo2=94.2 nibp=--/-- lat=252us total=50
+[vitalsd] SpO2 seq=4      hr=74.1 spo2=93.2 nibp=--/-- lat=211us total=51
+[vitalsd] SpO2 seq=5      hr=74.4 spo2=92.1 nibp=--/-- lat=191us total=52
+[alarmd] *** ALARM WARNING: SpO2=92.1 % (limit <94%) sensor=SpO2 seq=5 lat=357us ***
+[vitalsd] SpO2 seq=6      hr=75.4 spo2=90.8 nibp=--/-- lat=209us total=53
+[alarmd] sensor->alarm latency: n=53 min=246us mean=349us max=1112us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         1 
+[alarmd]   250-500us        50 ########################################
+[alarmd]   500-1000us        1 
+[alarmd]   1000-2000us       1 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=7      hr=74.9 spo2=89.6 nibp=--/-- lat=204us total=54
+[vitalsd] SpO2 seq=8      hr=75.1 spo2=88.8 nibp=--/-- lat=268us total=55
+[vitalsd] SpO2 seq=9      hr=77.4 spo2=87.7 nibp=--/-- lat=178us total=56
+[alarmd] *** ALARM CRITICAL: SpO2=86.5 % (limit <88%) sensor=SpO2 seq=10 lat=349us ***
+[vitalsd] SpO2 seq=10     hr=75.9 spo2=86.5 nibp=--/-- lat=216us total=57
+[vitalsd] SpO2 seq=11     hr=77.4 spo2=85.2 nibp=--/-- lat=166us total=58
+[alarmd] !! SENSOR STALE: ECG silent for 18s (no readings) !!
+[alarmd] sensor->alarm latency: n=58 min=246us mean=349us max=1112us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         1 
+[alarmd]   250-500us        55 ########################################
+[alarmd]   500-1000us        1 
+[alarmd]   1000-2000us       1 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=12     hr=75.9 spo2=84.3 nibp=--/-- lat=169us total=59
+[vitalsd] SpO2 seq=13     hr=75.1 spo2=83.8 nibp=--/-- lat=178us total=60
+[sensor_sim] spo2 done (14 readings)
+# cat /dev/vitals
+VitalWatch /dev/vitals snapshot (total readings: 60)
+ECG  count=42       last_seq=7      hr_x10=722 spo2_x10=-1 nibp=-1/-1 lat_us=236 max_lat_us=619
+SpO2 count=18       last_seq=13     hr_x10=751 spo2_x10=838 nibp=-1/-1 lat_us=178 max_lat_us=268
+# slay alarmd
+[alarmd] supervisor stopping - 60 readings evaluated, alarms raised: HR=2 SpO2=2 NIBPsys=0 NIBPdia=0
+[alarmd] sensor->alarm latency: n=60 min=246us mean=348us max=1112us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         1 
+[alarmd]   250-500us        57 ########################################
+[alarmd]   500-1000us        1 
+[alarmd]   1000-2000us       1 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[2] + Done                 /data/vitalwatch/alarmd 
+# 

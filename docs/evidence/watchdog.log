@@ -1,0 +1,1300 @@
+[vitalsd] ECG  seq=297    hr=66.9 spo2=-- nibp=--/-- lat=219us total=373
+[alarmd] sensor->alarm latency: n=372 min=161us mean=578us max=15439us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        20 ##
+[alarmd]   250-500us       278 ########################################
+[alarmd]   500-1000us       33 ####
+[alarmd]   1000-2000us      33 ####
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      2 
+[alarmd]   >=10000us         1 
+[vitalsd] SpO2 seq=75     hr=65.8 spo2=97.9 nibp=--/-- lat=220us total=374
+[vitalsd] ECG  seq=298    hr=65.6 spo2=-- nibp=--/-- lat=123us total=375
+[watchdog] (+  75.56s) status: vitalsd=up(pid 614416, restarts 0) | alarmd=up(pid 614419, restarts 0) | ecg=up(pid 614420, restarts 0) | spo2=up(pid 614421, restarts 0)
+[vitalsd] ECG  seq=299    hr=65.7 spo2=-- nibp=--/-- lat=208us total=376
+[vitalsd] ECG  seq=300    hr=66.2 spo2=-- nibp=--/-- lat=266us total=377
+[vitalsd] ECG  seq=301    hr=64.7 spo2=-- nibp=--/-- lat=194us total=378
+[vitalsd] SpO2 seq=76     hr=67.6 spo2=98.0 nibp=--/-- lat=241us total=379
+[vitalsd] ECG  seq=302    hr=66.4 spo2=-- nibp=--/-- lat=179us total=380
+[vitalsd] ECG  seq=303    hr=65.1 spo2=-- nibp=--/-- lat=204us total=381
+[vitalsd] ECG  seq=304    hr=64.6 spo2=-- nibp=--/-- lat=208us total=382
+[vitalsd] ECG  seq=305    hr=66.1 spo2=-- nibp=--/-- lat=192us total=383
+[vitalsd] SpO2 seq=77     hr=66.1 spo2=98.3 nibp=--/-- lat=235us total=384
+[vitalsd] ECG  seq=306    hr=64.9 spo2=-- nibp=--/-- lat=224us total=385
+[vitalsd] ECG  seq=307    hr=65.8 spo2=-- nibp=--/-- lat=240us total=386
+[vitalsd] ECG  seq=308    hr=66.8 spo2=-- nibp=--/-- lat=203us total=387
+[vitalsd] ECG  seq=309    hr=67.4 spo2=-- nibp=--/-- lat=190us total=388
+[vitalsd] SpO2 seq=78     hr=67.5 spo2=98.2 nibp=--/-- lat=190us total=389
+[vitalsd] ECG  seq=310    hr=65.2 spo2=-- nibp=--/-- lat=112us total=390
+[vitalsd] ECG  seq=311    hr=64.8 spo2=-- nibp=--/-- lat=195us total=391
+[vitalsd] ECG  seq=312    hr=65.3 spo2=-- nibp=--/-- lat=206us total=392
+[vitalsd] ECG  seq=313    hr=65.3 spo2=-- nibp=--/-- lat=199us total=393
+[vitalsd] SpO2 seq=79     hr=66.7 spo2=97.9 nibp=--/-- lat=206us total=394
+[vitalsd] ECG  seq=314    hr=64.7 spo2=-- nibp=--/-- lat=244us total=395
+[vitalsd] ECG  seq=315    hr=64.6 spo2=-- nibp=--/-- lat=376us total=396
+[vitalsd] ECG  seq=316    hr=65.0 spo2=-- nibp=--/-- lat=201us total=397
+[alarmd] sensor->alarm latency: n=396 min=161us mean=593us max=15439us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        22 ##
+[alarmd]   250-500us       295 ########################################
+[alarmd]   500-1000us       35 ####
+[alarmd]   1000-2000us      35 ####
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      3 
+[alarmd]   >=10000us         1 
+[vitalsd] ECG  seq=317    hr=67.8 spo2=-- nibp=--/-- lat=170us total=398
+[vitalsd] SpO2 seq=80     hr=66.4 spo2=98.2 nibp=--/-- lat=202us total=399
+[vitalsd] ECG  seq=318    hr=66.3 spo2=-- nibp=--/-- lat=249us total=400
+[vitalsd] ECG  seq=319    hr=66.7 spo2=-- nibp=--/-- lat=233us total=401
+[vitalsd] ECG  seq=320    hr=67.3 spo2=-- nibp=--/-- lat=222us total=402
+[vitalsd] ECG  seq=321    hr=66.2 spo2=-- nibp=--/-- lat=217us total=403
+[vitalsd] SpO2 seq=81     hr=67.6 spo2=97.9 nibp=--/-- lat=225us total=404
+[vitalsd] ECG  seq=322    hr=65.6 spo2=-- nibp=--/-- lat=209us total=405
+[vitalsd] ECG  seq=323    hr=68.2 spo2=-- nibp=--/-- lat=201us total=406
+[vitalsd] ECG  seq=324    hr=66.3 spo2=-- nibp=--/-- lat=250us total=407
+[vitalsd] ECG  seq=325    hr=67.5 spo2=-- nibp=--/-- lat=991us total=408
+[vitalsd] SpO2 seq=82     hr=67.6 spo2=98.3 nibp=--/-- lat=227us total=409
+[vitalsd] ECG  seq=326    hr=68.4 spo2=-- nibp=--/-- lat=239us total=410
+[vitalsd] ECG  seq=327    hr=65.8 spo2=-- nibp=--/-- lat=208us total=411
+[vitalsd] ECG  seq=328    hr=67.6 spo2=-- nibp=--/-- lat=209us total=412
+[vitalsd] ECG  seq=329    hr=67.9 spo2=-- nibp=--/-- lat=219us total=413
+[vitalsd] SpO2 seq=83     hr=67.0 spo2=97.9 nibp=--/-- lat=157us total=414
+[vitalsd] ECG  seq=330    hr=68.5 spo2=-- nibp=--/-- lat=146us total=415
+[vitalsd] ECG  seq=331    hr=66.7 spo2=-- nibp=--/-- lat=197us total=416
+[vitalsd] ECG  seq=332    hr=68.0 spo2=-- nibp=--/-- lat=197us total=417
+[vitalsd] ECG  seq=333    hr=68.6 spo2=-- nibp=--/-- lat=247us total=418
+[vitalsd] SpO2 seq=84     hr=68.1 spo2=98.0 nibp=--/-- lat=153us total=419
+[vitalsd] ECG  seq=334    hr=68.5 spo2=-- nibp=--/-- lat=152us total=420
+[vitalsd] ECG  seq=335    hr=69.7 spo2=-- nibp=--/-- lat=189us total=421
+[vitalsd] ECG  seq=336    hr=67.6 spo2=-- nibp=--/-- lat=202us total=422
+[alarmd] sensor->alarm latency: n=421 min=161us mean=622us max=15439us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        22 ##
+[alarmd]   250-500us       312 ########################################
+[alarmd]   500-1000us       35 ####
+[alarmd]   1000-2000us      41 #####
+[alarmd]   2000-5000us       6 
+[alarmd]   5000-10000us      3 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=337    hr=69.3 spo2=-- nibp=--/-- lat=157us total=423
+[vitalsd] SpO2 seq=85     hr=69.0 spo2=98.3 nibp=--/-- lat=181us total=424
+[vitalsd] ECG  seq=338    hr=68.2 spo2=-- nibp=--/-- lat=165us total=425
+[vitalsd] ECG  seq=339    hr=67.9 spo2=-- nibp=--/-- lat=198us total=426
+[vitalsd] ECG  seq=340    hr=69.1 spo2=-- nibp=--/-- lat=202us total=427
+[vitalsd] ECG  seq=341    hr=70.9 spo2=-- nibp=--/-- lat=191us total=428
+[vitalsd] SpO2 seq=86     hr=69.7 spo2=98.3 nibp=--/-- lat=148us total=429
+[vitalsd] ECG  seq=342    hr=70.9 spo2=-- nibp=--/-- lat=209us total=430
+[vitalsd] ECG  seq=343    hr=71.5 spo2=-- nibp=--/-- lat=194us total=431
+[vitalsd] ECG  seq=344    hr=69.2 spo2=-- nibp=--/-- lat=203us total=432
+[vitalsd] ECG  seq=345    hr=71.4 spo2=-- nibp=--/-- lat=213us total=433
+[vitalsd] SpO2 seq=87     hr=69.7 spo2=98.3 nibp=--/-- lat=213us total=434
+[vitalsd] ECG  seq=346    hr=71.1 spo2=-- nibp=--/-- lat=198us total=435
+[vitalsd] ECG  seq=347    hr=71.1 spo2=-- nibp=--/-- lat=207us total=436
+[vitalsd] ECG  seq=348    hr=72.5 spo2=-- nibp=--/-- lat=178us total=437
+[vitalsd] ECG  seq=349    hr=71.9 spo2=-- nibp=--/-- lat=193us total=438
+[vitalsd] SpO2 seq=88     hr=71.3 spo2=97.9 nibp=--/-- lat=235us total=439
+[vitalsd] ECG  seq=350    hr=73.1 spo2=-- nibp=--/-- lat=156us total=440
+[vitalsd] ECG  seq=351    hr=71.1 spo2=-- nibp=--/-- lat=210us total=441
+slay watchdogd
+[watchdog] 10:43:43.152 (+  88.99s) watchdog stopping - shutting the pipeline down
+# 
+# [alarmd] supervisor stopping - 440 readings evaluated, alarms raised: HR=0 SpO2=0 NIBPsys=0 NIBPdia=0
+[alarmd] sensor->alarm latency: n=440 min=161us mean=618us max=15439us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        22 ##
+[alarmd]   250-500us       327 ########################################
+[alarmd]   500-1000us       36 ####
+[alarmd]   1000-2000us      44 #####
+[alarmd]   2000-5000us       6 
+[alarmd]   5000-10000us      3 
+[alarmd]   >=10000us         2 
+[watchdog] summary: vitalsd restarts=0 alarmd restarts=0 ecg restarts=0 spo2 restarts=0 - total supervised runtime 89.4s
+echo "===== WATCHDOG DEMO: pipeline start (ecg + spo2=hang) ====="
+===== WATCHDOG DEMO: pipeline start (ecg + spo2=hang) =====
+[1] + Done                 /data/vitalwatch/watchdogd 
+# /data/vitalwatch/watchdogd ecg spo2=hang &
+[1] 643074
+# 
+# [watchdog] 10:43:52.520 (+   0.01s) VitalWatch watchdog up (pid 643074, SCHED_FIFO prio 51) - supervising 4 components, tick 500 ms
+[watchdog] 10:43:52.576 (+   0.06s) started vitalsd -> pid 647184
+[vitalsd] vitals ring up at /dev/shmem/vitals_ring (256 entries)
+[vitalsd] watchdog heartbeat on (slot 0)
+[vitalsd] /dev/vitals resource manager up (pid 647184)
+[watchdog] 10:43:52.718 (+   0.20s) started alarmd -> pid 647187
+[watchdog] 10:43:52.767 (+   0.25s) started sensor ecg -> pid 647188
+[watchdog] 10:43:52.791 (+   0.28s) started sensor spo2 -> pid 647189
+[watchdog] 10:43:52.793 (+   0.28s) pipeline up - fault-inject with: fault_inject kill|stall <vitalsd|alarmd|ecg|spo2|nibp>
+[sensor_sim] ecg -> /dev/vitals, continuous at 4.0 Hz
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=512us total=1
+[alarmd] VitalWatch alarm supervisor (pid 647187, SCHED_FIFO prio 50)
+[vitalsd] subscriber #0 registered (pid 647187, pulse code 1)
+[alarmd] subscribed to /dev/vitals stream (ring + pulse notification)
+[sensor_sim] spo2 -> /dev/vitals, continuous at 1.0 Hz, scenario=hang
+[vitalsd] SpO2 seq=0      hr=71.2 spo2=97.2 nibp=--/-- lat=200us total=2
+[alarmd] watchdog heartbeat on (slot 1)
+[alarmd] supervisor live - rules: HR 40-150 (warn 50-120) bpm, SpO2 >=88 (warn <94) %, NIBP sys 70-180 (warn 90-140), dia 40-120 (warn 50-90) mmHg; confirm=2 readings
+[vitalsd] ECG  seq=1      hr=72.2 spo2=-- nibp=--/-- lat=271us total=3
+[vitalsd] ECG  seq=2      hr=71.6 spo2=-- nibp=--/-- lat=207us total=4
+[vitalsd] ECG  seq=3      hr=71.3 spo2=-- nibp=--/-- lat=199us total=5
+[vitalsd] ECG  seq=4      hr=73.1 spo2=-- nibp=--/-- lat=178us total=6
+[vitalsd] SpO2 seq=1      hr=73.2 spo2=97.7 nibp=--/-- lat=214us total=7
+[vitalsd] ECG  seq=5      hr=71.6 spo2=-- nibp=--/-- lat=180us total=8
+[vitalsd] ECG  seq=6      hr=73.6 spo2=-- nibp=--/-- lat=223us total=9
+[vitalsd] ECG  seq=7      hr=72.2 spo2=-- nibp=--/-- lat=202us total=10
+[vitalsd] ECG  seq=8      hr=74.4 spo2=-- nibp=--/-- lat=272us total=11
+[vitalsd] SpO2 seq=2      hr=73.6 spo2=97.8 nibp=--/-- lat=164us total=12
+[vitalsd] ECG  seq=9      hr=74.4 spo2=-- nibp=--/-- lat=243us total=13
+[vitalsd] ECG  seq=10     hr=72.6 spo2=-- nibp=--/-- lat=237us total=14
+[vitalsd] ECG  seq=11     hr=74.4 spo2=-- nibp=--/-- lat=202us total=15
+[vitalsd] ECG  seq=12     hr=72.9 spo2=-- nibp=--/-- lat=214us total=16
+[vitalsd] SpO2 seq=3      hr=73.4 spo2=98.0 nibp=--/-- lat=207us total=17
+[vitalsd] ECG  seq=13     hr=74.2 spo2=-- nibp=--/-- lat=177us total=18
+[vitalsd] ECG  seq=14     hr=74.8 spo2=-- nibp=--/-- lat=273us total=19
+[vitalsd] ECG  seq=15     hr=76.4 spo2=-- nibp=--/-- lat=235us total=20
+[vitalsd] ECG  seq=16     hr=75.4 spo2=-- nibp=--/-- lat=233us total=21
+[vitalsd] SpO2 seq=4      hr=74.1 spo2=97.6 nibp=--/-- lat=198us total=22
+[vitalsd] ECG  seq=17     hr=76.4 spo2=-- nibp=--/-- lat=161us total=23
+[vitalsd] ECG  seq=18     hr=74.0 spo2=-- nibp=--/-- lat=191us total=24
+[vitalsd] ECG  seq=19     hr=77.2 spo2=-- nibp=--/-- lat=227us total=25
+[vitalsd] ECG  seq=20     hr=75.7 spo2=-- nibp=--/-- lat=213us total=26
+[alarmd] sensor->alarm latency: n=24 min=321us mean=557us max=1335us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        17 ########################################
+[alarmd]   500-1000us        4 #########
+[alarmd]   1000-2000us       3 #######
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=5      hr=74.4 spo2=97.7 nibp=--/-- lat=135us total=27
+[sensor_sim] spo2 !! FAULT INJECTED: producer loop wedged after 6 readings - alive but silent !!
+[vitalsd] ECG  seq=21     hr=76.6 spo2=-- nibp=--/-- lat=151us total=28
+[vitalsd] ECG  seq=22     hr=75.6 spo2=-- nibp=--/-- lat=196us total=29
+[vitalsd] ECG  seq=23     hr=75.1 spo2=-- nibp=--/-- lat=222us total=30
+[vitalsd] ECG  seq=24     hr=78.0 spo2=-- nibp=--/-- lat=1165us total=31
+[vitalsd] ECG  seq=25     hr=77.1 spo2=-- nibp=--/-- lat=216us total=32
+[vitalsd] ECG  seq=26     hr=77.8 spo2=-- nibp=--/-- lat=196us total=33
+[vitalsd] ECG  seq=27     hr=77.3 spo2=-- nibp=--/-- lat=207us total=34
+[vitalsd] ECG  seq=28     hr=77.5 spo2=-- nibp=--/-- lat=218us total=35
+[vitalsd] ECG  seq=29     hr=78.4 spo2=-- nibp=--/-- lat=2674us total=36
+[vitalsd] ECG  seq=30     hr=76.2 spo2=-- nibp=--/-- lat=211us total=37
+[vitalsd] ECG  seq=31     hr=76.7 spo2=-- nibp=--/-- lat=203us total=38
+[vitalsd] ECG  seq=32     hr=76.3 spo2=-- nibp=--/-- lat=222us total=39
+[vitalsd] ECG  seq=33     hr=77.4 spo2=-- nibp=--/-- lat=525us total=40
+[vitalsd] ECG  seq=34     hr=78.6 spo2=-- nibp=--/-- lat=198us total=41
+[vitalsd] ECG  seq=35     hr=76.3 spo2=-- nibp=--/-- lat=201us total=42
+[vitalsd] ECG  seq=36     hr=76.4 spo2=-- nibp=--/-- lat=221us total=43
+[vitalsd] ECG  seq=37     hr=76.6 spo2=-- nibp=--/-- lat=215us total=44
+[watchdog] 10:44:02.348 (+   9.83s) FAULT DETECTED: spo2 (pid 647189) is STALLED - heartbeat frozen for 4.0s (bound 4.0s)
+[vitalsd] ECG  seq=38     hr=77.0 spo2=-- nibp=--/-- lat=255us total=45
+[vitalsd] ECG  seq=39     hr=78.5 spo2=-- nibp=--/-- lat=199us total=46
+[watchdog] 10:44:02.866 (+  10.35s) RESTARTED spo2 -> pid 651285 (restart #1)
+[sensor_sim] spo2: hang already fired this boot - running normally
+[sensor_sim] spo2 -> /dev/vitals, continuous at 1.0 Hz, scenario=hang
+[vitalsd] SpO2 seq=0      hr=71.2 spo2=97.2 nibp=--/-- lat=193us total=47
+[alarmd] sensor->alarm latency: n=45 min=268us mean=666us max=5023us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        31 ########################################
+[alarmd]   500-1000us        6 #######
+[alarmd]   1000-2000us       6 #######
+[alarmd]   2000-5000us       1 #
+[alarmd]   5000-10000us      1 #
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=40     hr=77.3 spo2=-- nibp=--/-- lat=185us total=48
+[vitalsd] ECG  seq=41     hr=77.9 spo2=-- nibp=--/-- lat=217us total=49
+[vitalsd] ECG  seq=42     hr=79.3 spo2=-- nibp=--/-- lat=199us total=50
+[vitalsd] ECG  seq=43     hr=77.0 spo2=-- nibp=--/-- lat=207us total=51
+[vitalsd] SpO2 seq=1      hr=73.2 spo2=97.7 nibp=--/-- lat=183us total=52
+[vitalsd] ECG  seq=44     hr=76.7 spo2=-- nibp=--/-- lat=232us total=53
+[vitalsd] ECG  seq=45     hr=78.1 spo2=-- nibp=--/-- lat=2243us total=54
+[vitalsd] ECG  seq=46     hr=79.1 spo2=-- nibp=--/-- lat=208us total=55
+[vitalsd] ECG  seq=47     hr=76.6 spo2=-- nibp=--/-- lat=188us total=56
+[vitalsd] SpO2 seq=2      hr=73.6 spo2=97.8 nibp=--/-- lat=166us total=57
+[vitalsd] ECG  seq=48     hr=79.0 spo2=-- nibp=--/-- lat=208us total=58
+[vitalsd] ECG  seq=49     hr=77.0 spo2=-- nibp=--/-- lat=241us total=59
+[vitalsd] ECG  seq=50     hr=79.2 spo2=-- nibp=--/-- lat=211us total=60
+[vitalsd] ECG  seq=51     hr=78.0 spo2=-- nibp=--/-- lat=192us total=61
+[vitalsd] SpO2 seq=3      hr=73.4 spo2=98.0 nibp=--/-- lat=185us total=62
+[vitalsd] ECG  seq=52     hr=78.4 spo2=-- nibp=--/-- lat=193us total=63
+[vitalsd] ECG  seq=53     hr=76.8 spo2=-- nibp=--/-- lat=200us total=64
+[vitalsd] ECG  seq=54     hr=78.8 spo2=-- nibp=--/-- lat=219us total=65
+[vitalsd] ECG  seq=55     hr=76.0 spo2=-- nibp=--/-- lat=205us total=66
+[vitalsd] SpO2 seq=4      hr=74.1 spo2=97.6 nibp=--/-- lat=186us total=67
+[vitalsd] ECG  seq=56     hr=77.7 spo2=-- nibp=--/-- lat=227us total=68
+[vitalsd] ECG  seq=57     hr=77.2 spo2=-- nibp=--/-- lat=176us total=69
+[vitalsd] ECG  seq=58     hr=75.7 spo2=-- nibp=--/-- lat=270us total=70
+[watchdog] (+  15.36s) status: vitalsd=up(pid 647184, restarts 0) | alarmd=up(pid 647187, restarts 0) | ecg=up(pid 647188, restarts 0) | spo2=up(pid 651285, restarts 1)
+[vitalsd] ECG  seq=59     hr=75.9 spo2=-- nibp=--/-- lat=176us total=71
+[vitalsd] SpO2 seq=5      hr=74.4 spo2=97.7 nibp=--/-- lat=490us total=72
+[alarmd] sensor->alarm latency: n=70 min=268us mean=744us max=7417us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        47 ########################################
+[alarmd]   500-1000us        9 #######
+[alarmd]   1000-2000us      11 #########
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      2 #
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=60     hr=77.9 spo2=-- nibp=--/-- lat=516us total=73
+[vitalsd] ECG  seq=61     hr=77.5 spo2=-- nibp=--/-- lat=167us total=74
+[vitalsd] ECG  seq=62     hr=77.5 spo2=-- nibp=--/-- lat=193us total=75
+[vitalsd] ECG  seq=63     hr=76.8 spo2=-- nibp=--/-- lat=194us total=76
+[vitalsd] SpO2 seq=6      hr=75.4 spo2=98.2 nibp=--/-- lat=182us total=77
+[vitalsd] ECG  seq=64     hr=77.4 spo2=-- nibp=--/-- lat=228us total=78
+[vitalsd] ECG  seq=65     hr=76.3 spo2=-- nibp=--/-- lat=188us total=79
+[vitalsd] ECG  seq=66     hr=76.9 spo2=-- nibp=--/-- lat=190us total=80
+[vitalsd] ECG  seq=67     hr=75.6 spo2=-- nibp=--/-- lat=153us total=81
+[vitalsd] SpO2 seq=7      hr=74.9 spo2=97.6 nibp=--/-- lat=137us total=82
+[vitalsd] ECG  seq=68     hr=74.6 spo2=-- nibp=--/-- lat=202us total=83
+[vitalsd] ECG  seq=69     hr=74.5 spo2=-- nibp=--/-- lat=237us total=84
+[vitalsd] ECG  seq=70     hr=77.0 spo2=-- nibp=--/-- lat=202us total=85
+[vitalsd] ECG  seq=71     hr=74.7 spo2=-- nibp=--/-- lat=284us total=86
+[vitalsd] SpO2 seq=8      hr=75.1 spo2=98.0 nibp=--/-- lat=133us total=87
+[vitalsd] ECG  seq=72     hr=73.7 spo2=-- nibp=--/-- lat=222us total=88
+[vitalsd] ECG  seq=73     hr=75.9 spo2=-- nibp=--/-- lat=190us total=89
+[vitalsd] ECG  seq=74     hr=74.7 spo2=-- nibp=--/-- lat=191us total=90
+[vitalsd] SpO2 seq=9      hr=77.4 spo2=98.3 nibp=--/-- lat=181us total=91
+[vitalsd] ECG  seq=75     hr=76.0 spo2=-- nibp=--/-- lat=134us total=92
+[vitalsd] ECG  seq=76     hr=74.9 spo2=-- nibp=--/-- lat=198us total=93
+[vitalsd] ECG  seq=77     hr=73.2 spo2=-- nibp=--/-- lat=192us total=94
+[vitalsd] ECG  seq=78     hr=74.7 spo2=-- nibp=--/-- lat=199us total=95
+[vitalsd] SpO2 seq=10     hr=75.9 spo2=98.1 nibp=--/-- lat=197us total=96
+[vitalsd] ECG  seq=79     hr=74.8 spo2=-- nibp=--/-- lat=192us total=97
+[alarmd] sensor->alarm latency: n=95 min=268us mean=672us max=7417us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        68 ########################################
+[alarmd]   500-1000us       12 #######
+[alarmd]   1000-2000us      12 #######
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      2 #
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=80     hr=74.5 spo2=-- nibp=--/-- lat=245us total=98
+[vitalsd] ECG  seq=81     hr=72.1 spo2=-- nibp=--/-- lat=214us total=99
+[vitalsd] ECG  seq=82     hr=71.7 spo2=-- nibp=--/-- lat=192us total=100
+[vitalsd] SpO2 seq=11     hr=77.4 spo2=98.1 nibp=--/-- lat=181us total=101
+[vitalsd] ECG  seq=83     hr=72.4 spo2=-- nibp=--/-- lat=150us total=102
+[vitalsd] ECG  seq=84     hr=73.1 spo2=-- nibp=--/-- lat=218us total=103
+[vitalsd] ECG  seq=85     hr=73.3 spo2=-- nibp=--/-- lat=196us total=104
+[vitalsd] ECG  seq=86     hr=72.9 spo2=-- nibp=--/-- lat=216us total=105
+[vitalsd] SpO2 seq=12     hr=75.9 spo2=98.4 nibp=--/-- lat=210us total=106
+[vitalsd] ECG  seq=87     hr=72.5 spo2=-- nibp=--/-- lat=218us total=107
+[vitalsd] ECG  seq=88     hr=71.6 spo2=-- nibp=--/-- lat=232us total=108
+[vitalsd] ECG  seq=89     hr=72.0 spo2=-- nibp=--/-- lat=192us total=109
+[vitalsd] ECG  seq=90     hr=72.5 spo2=-- nibp=--/-- lat=170us total=110
+[vitalsd] SpO2 seq=13     hr=75.1 spo2=98.4 nibp=--/-- lat=186us total=111
+[vitalsd] ECG  seq=91     hr=70.1 spo2=-- nibp=--/-- lat=202us total=112
+[vitalsd] ECG  seq=92     hr=72.2 spo2=-- nibp=--/-- lat=197us total=113
+[vitalsd] ECG  seq=93     hr=70.1 spo2=-- nibp=--/-- lat=232us total=114
+[vitalsd] ECG  seq=94     hr=69.5 spo2=-- nibp=--/-- lat=183us total=115
+[vitalsd] SpO2 seq=14     hr=76.8 spo2=98.5 nibp=--/-- lat=190us total=116
+[vitalsd] ECG  seq=95     hr=69.1 spo2=-- nibp=--/-- lat=192us total=117
+[vitalsd] ECG  seq=96     hr=69.6 spo2=-- nibp=--/-- lat=202us total=118
+[vitalsd] ECG  seq=97     hr=68.6 spo2=-- nibp=--/-- lat=193us total=119
+[vitalsd] ECG  seq=98     hr=69.6 spo2=-- nibp=--/-- lat=165us total=120
+[vitalsd] SpO2 seq=15     hr=75.0 spo2=98.2 nibp=--/-- lat=125us total=121
+[alarmd] sensor->alarm latency: n=119 min=254us mean=656us max=7417us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        85 ########################################
+[alarmd]   500-1000us       14 ######
+[alarmd]   1000-2000us      17 ########
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      2 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=99     hr=70.3 spo2=-- nibp=--/-- lat=174us total=122
+[vitalsd] ECG  seq=100    hr=70.8 spo2=-- nibp=--/-- lat=205us total=123
+[vitalsd] ECG  seq=101    hr=69.9 spo2=-- nibp=--/-- lat=178us total=124
+[vitalsd] ECG  seq=102    hr=67.9 spo2=-- nibp=--/-- lat=208us total=125
+[vitalsd] SpO2 seq=16     hr=75.6 spo2=97.9 nibp=--/-- lat=161us total=126
+[vitalsd] ECG  seq=103    hr=67.4 spo2=-- nibp=--/-- lat=185us total=127
+[vitalsd] ECG  seq=104    hr=68.9 spo2=-- nibp=--/-- lat=216us total=128
+[vitalsd] ECG  seq=105    hr=69.2 spo2=-- nibp=--/-- lat=200us total=129
+[vitalsd] ECG  seq=106    hr=67.5 spo2=-- nibp=--/-- lat=216us total=130
+[vitalsd] SpO2 seq=17     hr=74.1 spo2=98.2 nibp=--/-- lat=228us total=131
+[vitalsd] ECG  seq=107    hr=67.9 spo2=-- nibp=--/-- lat=177us total=132
+[vitalsd] ECG  seq=108    hr=68.7 spo2=-- nibp=--/-- lat=231us total=133
+[vitalsd] ECG  seq=109    hr=67.4 spo2=-- nibp=--/-- lat=187us total=134
+[vitalsd] ECG  seq=110    hr=68.8 spo2=-- nibp=--/-- lat=261us total=135
+[vitalsd] SpO2 seq=18     hr=75.0 spo2=98.4 nibp=--/-- lat=193us total=136
+[vitalsd] ECG  seq=111    hr=66.2 spo2=-- nibp=--/-- lat=206us total=137
+[vitalsd] ECG  seq=112    hr=66.2 spo2=-- nibp=--/-- lat=229us total=138
+[vitalsd] ECG  seq=113    hr=68.3 spo2=-- nibp=--/-- lat=227us total=139
+[vitalsd] ECG  seq=114    hr=68.3 spo2=-- nibp=--/-- lat=207us total=140
+[vitalsd] SpO2 seq=19     hr=73.0 spo2=98.0 nibp=--/-- lat=210us total=141
+[vitalsd] ECG  seq=115    hr=66.8 spo2=-- nibp=--/-- lat=221us total=142
+[vitalsd] ECG  seq=116    hr=67.0 spo2=-- nibp=--/-- lat=212us total=143
+[vitalsd] ECG  seq=117    hr=66.6 spo2=-- nibp=--/-- lat=203us total=144
+/data/vitalwatch/fault_inject kill alarmd
+[fault_inject] 10:44:22.634 FAULT INJECTED: SIGKILL -> alarmd (pid 647187)
+# 
+# [vitalsd] ECG  seq=118    hr=67.6 spo2=-- nibp=--/-- lat=234us total=145
+[vitalsd] SpO2 seq=20     hr=73.2 spo2=98.2 nibp=--/-- lat=154us total=146
+[watchdog] 10:44:22.968 (+  30.45s) FAULT DETECTED: alarmd (pid 647187) is DEAD - killed by signal 9, after 30.3s uptime
+[watchdog] (+  30.45s) status: vitalsd=up(pid 647184, restarts 0) | alarmd=DOWN(pid -1, restarts 0) | ecg=up(pid 647188, restarts 0) | spo2=up(pid 651285, restarts 1)
+[vitalsd] ECG  seq=119    hr=65.7 spo2=-- nibp=--/-- lat=177us total=147
+[vitalsd] ECG  seq=120    hr=67.7 spo2=-- nibp=--/-- lat=270us total=148
+[watchdog] 10:44:23.486 (+  30.97s) RESTARTED alarmd -> pid 663571 (restart #1)
+[vitalsd] ECG  seq=121    hr=66.7 spo2=-- nibp=--/-- lat=117us total=149
+[alarmd] VitalWatch alarm supervisor (pid 663571, SCHED_FIFO prio 50)
+[vitalsd] subscriber #0 registered (pid 663571, pulse code 1)
+[alarmd] subscribed to /dev/vitals stream (ring + pulse notification)
+[alarmd] watchdog heartbeat on (slot 1)
+[alarmd] supervisor live - rules: HR 40-150 (warn 50-120) bpm, SpO2 >=88 (warn <94) %, NIBP sys 70-180 (warn 90-140), dia 40-120 (warn 50-90) mmHg; confirm=2 readings
+[vitalsd] ECG  seq=122    hr=67.0 spo2=-- nibp=--/-- lat=207us total=150
+[vitalsd] SpO2 seq=21     hr=71.1 spo2=98.5 nibp=--/-- lat=201us total=151
+[vitalsd] ECG  seq=123    hr=65.2 spo2=-- nibp=--/-- lat=197us total=152
+[vitalsd] ECG  seq=124    hr=66.6 spo2=-- nibp=--/-- lat=209us total=153
+[vitalsd] ECG  seq=125    hr=67.4 spo2=-- nibp=--/-- lat=209us total=154
+[vitalsd] ECG  seq=126    hr=67.0 spo2=-- nibp=--/-- lat=216us total=155
+[vitalsd] SpO2 seq=22     hr=72.3 spo2=98.0 nibp=--/-- lat=224us total=156
+[vitalsd] ECG  seq=127    hr=65.3 spo2=-- nibp=--/-- lat=172us total=157
+[vitalsd] ECG  seq=128    hr=66.6 spo2=-- nibp=--/-- lat=195us total=158
+[vitalsd] ECG  seq=129    hr=66.4 spo2=-- nibp=--/-- lat=184us total=159
+[vitalsd] ECG  seq=130    hr=67.2 spo2=-- nibp=--/-- lat=214us total=160
+[vitalsd] SpO2 seq=23     hr=69.5 spo2=98.1 nibp=--/-- lat=230us total=161
+[vitalsd] ECG  seq=131    hr=66.4 spo2=-- nibp=--/-- lat=164us total=162
+[vitalsd] ECG  seq=132    hr=66.0 spo2=-- nibp=--/-- lat=210us total=163
+[vitalsd] ECG  seq=133    hr=67.0 spo2=-- nibp=--/-- lat=208us total=164
+[vitalsd] ECG  seq=134    hr=67.2 spo2=-- nibp=--/-- lat=222us total=165
+[vitalsd] SpO2 seq=24     hr=70.9 spo2=97.9 nibp=--/-- lat=236us total=166
+[vitalsd] ECG  seq=135    hr=65.7 spo2=-- nibp=--/-- lat=207us total=167
+[vitalsd] ECG  seq=136    hr=65.9 spo2=-- nibp=--/-- lat=174us total=168
+[vitalsd] ECG  seq=137    hr=65.3 spo2=-- nibp=--/-- lat=207us total=169
+[vitalsd] ECG  seq=138    hr=66.3 spo2=-- nibp=--/-- lat=199us total=170
+[vitalsd] SpO2 seq=25     hr=70.0 spo2=98.2 nibp=--/-- lat=105us total=171
+[vitalsd] ECG  seq=139    hr=67.1 spo2=-- nibp=--/-- lat=159us total=172
+[vitalsd] ECG  seq=140    hr=67.2 spo2=-- nibp=--/-- lat=280us total=173
+[alarmd] sensor->alarm latency: n=24 min=206us mean=947us max=10967us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         1 ##
+[alarmd]   250-500us        16 ########################################
+[alarmd]   500-1000us        5 ############
+[alarmd]   1000-2000us       0 
+[alarmd]   2000-5000us       1 ##
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         1 ##
+[vitalsd] ECG  seq=141    hr=66.3 spo2=-- nibp=--/-- lat=242us total=174
+[vitalsd] ECG  seq=142    hr=65.5 spo2=-- nibp=--/-- lat=206us total=175
+[vitalsd] SpO2 seq=26     hr=69.8 spo2=98.2 nibp=--/-- lat=199us total=176
+[vitalsd] ECG  seq=143    hr=67.3 spo2=-- nibp=--/-- lat=167us total=177
+[vitalsd] ECG  seq=144    hr=66.4 spo2=-- nibp=--/-- lat=184us total=178
+[vitalsd] ECG  seq=145    hr=67.7 spo2=-- nibp=--/-- lat=187us total=179
+[vitalsd] ECG  seq=146    hr=67.8 spo2=-- nibp=--/-- lat=219us total=180
+[vitalsd] SpO2 seq=27     hr=68.1 spo2=97.9 nibp=--/-- lat=261us total=181
+[vitalsd] ECG  seq=147    hr=67.6 spo2=-- nibp=--/-- lat=180us total=182
+[vitalsd] ECG  seq=148    hr=66.7 spo2=-- nibp=--/-- lat=285us total=183
+[vitalsd] ECG  seq=149    hr=65.8 spo2=-- nibp=--/-- lat=201us total=184
+[vitalsd] ECG  seq=150    hr=67.7 spo2=-- nibp=--/-- lat=447us total=185
+[vitalsd] SpO2 seq=28     hr=67.1 spo2=98.1 nibp=--/-- lat=149us total=186
+[vitalsd] ECG  seq=151    hr=66.8 spo2=-- nibp=--/-- lat=160us total=187
+[vitalsd] ECG  seq=152    hr=67.5 spo2=-- nibp=--/-- lat=194us total=188
+[vitalsd] ECG  seq=153    hr=66.2 spo2=-- nibp=--/-- lat=211us total=189
+[vitalsd] SpO2 seq=29     hr=66.8 spo2=97.7 nibp=--/-- lat=303us total=190
+[vitalsd] ECG  seq=154    hr=68.5 spo2=-- nibp=--/-- lat=911us total=191
+[vitalsd] ECG  seq=155    hr=67.2 spo2=-- nibp=--/-- lat=175us total=192
+[vitalsd] ECG  seq=156    hr=67.3 spo2=-- nibp=--/-- lat=193us total=193
+[vitalsd] ECG  seq=157    hr=68.0 spo2=-- nibp=--/-- lat=205us total=194
+[vitalsd] SpO2 seq=30     hr=66.0 spo2=97.9 nibp=--/-- lat=206us total=195
+[vitalsd] ECG  seq=158    hr=67.6 spo2=-- nibp=--/-- lat=106us total=196
+[vitalsd] ECG  seq=159    hr=70.0 spo2=-- nibp=--/-- lat=185us total=197
+/data/vitalwatch/fault_inject stall ecg
+[fault_inject] 10:44:33.376 FAULT INJECTED: SIGSTOP -> ecg (pid 647188)
+# 
+# [alarmd] sensor->alarm latency: n=48 min=200us mean=786us max=10967us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 ##
+[alarmd]   250-500us        33 ########################################
+[alarmd]   500-1000us        7 ########
+[alarmd]   1000-2000us       3 ###
+[alarmd]   2000-5000us       2 ##
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         1 #
+[vitalsd] SpO2 seq=31     hr=67.6 spo2=97.4 nibp=--/-- lat=204us total=198
+[vitalsd] SpO2 seq=32     hr=67.5 spo2=97.3 nibp=--/-- lat=238us total=199
+[vitalsd] SpO2 seq=33     hr=65.8 spo2=97.4 nibp=--/-- lat=205us total=200
+[vitalsd] SpO2 seq=34     hr=67.0 spo2=97.8 nibp=--/-- lat=226us total=201
+[watchdog] 10:44:37.581 (+  45.07s) FAULT DETECTED: ecg (pid 647188) is STALLED - heartbeat frozen for 4.0s (bound 4.0s)
+[vitalsd] SpO2 seq=35     hr=67.2 spo2=97.7 nibp=--/-- lat=236us total=202
+[watchdog] 10:44:38.095 (+  45.58s) RESTARTED ecg -> pid 675860 (restart #1)
+[watchdog] (+  45.58s) status: vitalsd=up(pid 647184, restarts 0) | alarmd=up(pid 663571, restarts 1) | ecg=up(pid 675860, restarts 1) | spo2=up(pid 651285, restarts 1)
+[sensor_sim] ecg -> /dev/vitals, continuous at 4.0 Hz
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=188us total=203
+[vitalsd] ECG  seq=1      hr=72.2 spo2=-- nibp=--/-- lat=195us total=204
+[alarmd] sensor->alarm latency: n=55 min=200us mean=763us max=10967us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 ##
+[alarmd]   250-500us        37 ########################################
+[alarmd]   500-1000us        9 #########
+[alarmd]   1000-2000us       4 ####
+[alarmd]   2000-5000us       2 ##
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         1 #
+[vitalsd] ECG  seq=2      hr=71.6 spo2=-- nibp=--/-- lat=232us total=205
+[vitalsd] ECG  seq=3      hr=71.3 spo2=-- nibp=--/-- lat=224us total=206
+[vitalsd] SpO2 seq=36     hr=67.4 spo2=97.7 nibp=--/-- lat=291us total=207
+[vitalsd] ECG  seq=4      hr=73.1 spo2=-- nibp=--/-- lat=191us total=208
+[vitalsd] ECG  seq=5      hr=71.6 spo2=-- nibp=--/-- lat=144us total=209
+[vitalsd] ECG  seq=6      hr=73.6 spo2=-- nibp=--/-- lat=155us total=210
+[vitalsd] ECG  seq=7      hr=72.2 spo2=-- nibp=--/-- lat=215us total=211
+[vitalsd] SpO2 seq=37     hr=66.9 spo2=97.1 nibp=--/-- lat=249us total=212
+[vitalsd] ECG  seq=8      hr=74.4 spo2=-- nibp=--/-- lat=205us total=213
+[vitalsd] ECG  seq=9      hr=74.4 spo2=-- nibp=--/-- lat=226us total=214
+[vitalsd] ECG  seq=10     hr=72.6 spo2=-- nibp=--/-- lat=246us total=215
+[vitalsd] ECG  seq=11     hr=74.4 spo2=-- nibp=--/-- lat=209us total=216
+[vitalsd] SpO2 seq=38     hr=68.1 spo2=97.3 nibp=--/-- lat=201us total=217
+[vitalsd] ECG  seq=12     hr=72.9 spo2=-- nibp=--/-- lat=265us total=218
+[vitalsd] ECG  seq=13     hr=74.2 spo2=-- nibp=--/-- lat=204us total=219
+[vitalsd] ECG  seq=14     hr=74.8 spo2=-- nibp=--/-- lat=229us total=220
+[vitalsd] ECG  seq=15     hr=76.4 spo2=-- nibp=--/-- lat=205us total=221
+[vitalsd] SpO2 seq=39     hr=67.4 spo2=96.9 nibp=--/-- lat=181us total=222
+[vitalsd] ECG  seq=16     hr=75.4 spo2=-- nibp=--/-- lat=205us total=223
+[vitalsd] ECG  seq=17     hr=76.4 spo2=-- nibp=--/-- lat=228us total=224
+[vitalsd] ECG  seq=18     hr=74.0 spo2=-- nibp=--/-- lat=227us total=225
+[vitalsd] ECG  seq=19     hr=77.2 spo2=-- nibp=--/-- lat=206us total=226
+[vitalsd] SpO2 seq=40     hr=69.2 spo2=97.5 nibp=--/-- lat=269us total=227
+[vitalsd] ECG  seq=20     hr=75.7 spo2=-- nibp=--/-- lat=231us total=228
+[vitalsd] ECG  seq=21     hr=76.6 spo2=-- nibp=--/-- lat=210us total=229
+[alarmd] sensor->alarm latency: n=80 min=200us mean=710us max=10967us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 #
+[alarmd]   250-500us        56 ########################################
+[alarmd]   500-1000us       10 #######
+[alarmd]   1000-2000us       9 ######
+[alarmd]   2000-5000us       2 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         1 
+[vitalsd] ECG  seq=22     hr=75.6 spo2=-- nibp=--/-- lat=202us total=230
+[vitalsd] ECG  seq=23     hr=75.1 spo2=-- nibp=--/-- lat=211us total=231
+[vitalsd] SpO2 seq=41     hr=69.1 spo2=97.0 nibp=--/-- lat=200us total=232
+[vitalsd] ECG  seq=24     hr=78.0 spo2=-- nibp=--/-- lat=236us total=233
+[vitalsd] ECG  seq=25     hr=77.1 spo2=-- nibp=--/-- lat=204us total=234
+[vitalsd] ECG  seq=26     hr=77.8 spo2=-- nibp=--/-- lat=206us total=235
+[vitalsd] ECG  seq=27     hr=77.3 spo2=-- nibp=--/-- lat=213us total=236
+[vitalsd] SpO2 seq=42     hr=70.8 spo2=96.7 nibp=--/-- lat=197us total=237
+[vitalsd] ECG  seq=28     hr=77.5 spo2=-- nibp=--/-- lat=213us total=238
+[vitalsd] ECG  seq=29     hr=78.4 spo2=-- nibp=--/-- lat=385us total=239
+[vitalsd] ECG  seq=30     hr=76.2 spo2=-- nibp=--/-- lat=188us total=240
+[vitalsd] ECG  seq=31     hr=76.7 spo2=-- nibp=--/-- lat=217us total=241
+[vitalsd] SpO2 seq=43     hr=69.7 spo2=97.0 nibp=--/-- lat=301us total=242
+[vitalsd] ECG  seq=32     hr=76.3 spo2=-- nibp=--/-- lat=241us total=243
+[vitalsd] ECG  seq=33     hr=77.4 spo2=-- nibp=--/-- lat=215us total=244
+[vitalsd] ECG  seq=34     hr=78.6 spo2=-- nibp=--/-- lat=185us total=245
+[vitalsd] ECG  seq=35     hr=76.3 spo2=-- nibp=--/-- lat=200us total=246
+[vitalsd] SpO2 seq=44     hr=72.5 spo2=97.1 nibp=--/-- lat=137us total=247
+[vitalsd] ECG  seq=36     hr=76.4 spo2=-- nibp=--/-- lat=206us total=248
+[vitalsd] ECG  seq=37     hr=76.6 spo2=-- nibp=--/-- lat=261us total=249
+[vitalsd] ECG  seq=38     hr=77.0 spo2=-- nibp=--/-- lat=224us total=250
+[vitalsd] ECG  seq=39     hr=78.5 spo2=-- nibp=--/-- lat=216us total=251
+[vitalsd] SpO2 seq=45     hr=71.9 spo2=96.9 nibp=--/-- lat=198us total=252
+[vitalsd] ECG  seq=40     hr=77.3 spo2=-- nibp=--/-- lat=210us total=253
+[vitalsd] ECG  seq=41     hr=77.9 spo2=-- nibp=--/-- lat=194us total=254
+/data/vitalwatch/fault_inject kill vitalsd
+[fault_inject] 10:44:48.525 FAULT INJECTED: SIGKILL -> vitalsd (pid 647184)
+# 
+# [alarmd] sensor->alarm latency: n=105 min=200us mean=670us max=10967us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 #
+[alarmd]   250-500us        75 ########################################
+[alarmd]   500-1000us       12 ######
+[alarmd]   1000-2000us      13 ######
+[alarmd]   2000-5000us       2 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         1 
+[watchdog] 10:44:48.626 (+  56.11s) FAULT DETECTED: vitalsd (pid 647184) is DEAD - killed by signal 9, after 56.1s uptime
+write /dev/vitals: Bad file descriptor
+write /dev/vitals: Bad file descriptor
+[watchdog] 10:44:49.136 (+  56.62s) RESTARTED vitalsd -> pid 688144 (restart #1)
+[watchdog] 10:44:49.137 (+  56.62s) stopping sensor ecg (dependency restart)
+[watchdog] 10:44:49.139 (+  56.62s) stopping sensor spo2 (dependency restart)
+[watchdog] 10:44:49.139 (+  56.62s) stopping alarmd (dependency restart)
+[alarmd] supervisor stopping - 105 readings evaluated, alarms raised: HR=0 SpO2=0 NIBPsys=0 NIBPdia=0
+[alarmd] sensor->alarm latency: n=105 min=200us mean=670us max=10967us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 #
+[alarmd]   250-500us        75 ########################################
+[alarmd]   500-1000us       12 ######
+[alarmd]   1000-2000us      13 ######
+[alarmd]   2000-5000us       2 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         1 
+[vitalsd] vitals ring up at /dev/shmem/vitals_ring (256 entries)
+[vitalsd] watchdog heartbeat on (slot 0)
+[vitalsd] /dev/vitals resource manager up (pid 688144)
+[watchdog] 10:44:49.254 (+  56.74s) RESTARTED alarmd -> pid 700435 (dependency: vitalsd restarted; restart #2, 0.01s after detection)
+[watchdog] 10:44:49.262 (+  56.75s) RESTARTED ecg -> pid 700436 (dependency: vitalsd restarted; restart #2, 0.01s after detection)
+[watchdog] 10:44:49.292 (+  56.78s) RESTARTED spo2 -> pid 700437 (dependency: vitalsd restarted; restart #2, 0.03s after detection)
+[sensor_sim] ecg -> /dev/vitals, continuous at 4.0 Hz
+[sensor_sim] spo2: hang already fired this boot - running normally
+[alarmd] VitalWatch alarm supervisor (pid 700435, SCHED_FIFO prio 50)
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=486us total=1
+[vitalsd] subscriber #0 registered (pid 700435, pulse code 1)
+[alarmd] subscribed to /dev/vitals stream (ring + pulse notification)
+[sensor_sim] spo2 -> /dev/vitals, continuous at 1.0 Hz, scenario=hang
+[alarmd] watchdog heartbeat on (slot 1)
+[alarmd] supervisor live - rules: HR 40-150 (warn 50-120) bpm, SpO2 >=88 (warn <94) %, NIBP sys 70-180 (warn 90-140), dia 40-120 (warn 50-90) mmHg; confirm=2 readings
+[vitalsd] SpO2 seq=0      hr=71.2 spo2=97.2 nibp=--/-- lat=257us total=2
+[vitalsd] ECG  seq=1      hr=72.2 spo2=-- nibp=--/-- lat=201us total=3
+[vitalsd] ECG  seq=2      hr=71.6 spo2=-- nibp=--/-- lat=157us total=4
+[vitalsd] ECG  seq=3      hr=71.3 spo2=-- nibp=--/-- lat=270us total=5
+[vitalsd] ECG  seq=4      hr=73.1 spo2=-- nibp=--/-- lat=177us total=6
+[vitalsd] SpO2 seq=1      hr=73.2 spo2=97.7 nibp=--/-- lat=729us total=7
+[vitalsd] ECG  seq=5      hr=71.6 spo2=-- nibp=--/-- lat=213us total=8
+[vitalsd] ECG  seq=6      hr=73.6 spo2=-- nibp=--/-- lat=151us total=9
+[vitalsd] ECG  seq=7      hr=72.2 spo2=-- nibp=--/-- lat=207us total=10
+[vitalsd] SpO2 seq=2      hr=73.6 spo2=97.8 nibp=--/-- lat=181us total=11
+[vitalsd] ECG  seq=8      hr=74.4 spo2=-- nibp=--/-- lat=91us total=12
+[vitalsd] ECG  seq=9      hr=74.4 spo2=-- nibp=--/-- lat=209us total=13
+[vitalsd] ECG  seq=10     hr=72.6 spo2=-- nibp=--/-- lat=139us total=14
+[vitalsd] ECG  seq=11     hr=74.4 spo2=-- nibp=--/-- lat=197us total=15
+[vitalsd] SpO2 seq=3      hr=73.4 spo2=98.0 nibp=--/-- lat=205us total=16
+[vitalsd] ECG  seq=12     hr=72.9 spo2=-- nibp=--/-- lat=156us total=17
+[vitalsd] ECG  seq=13     hr=74.2 spo2=-- nibp=--/-- lat=230us total=18
+[vitalsd] ECG  seq=14     hr=74.8 spo2=-- nibp=--/-- lat=185us total=19
+[vitalsd] ECG  seq=15     hr=76.4 spo2=-- nibp=--/-- lat=200us total=20
+[watchdog] (+  60.80s) status: vitalsd=up(pid 688144, restarts 1) | alarmd=up(pid 700435, restarts 2) | ecg=up(pid 700436, restarts 2) | spo2=up(pid 700437, restarts 2)
+[vitalsd] SpO2 seq=4      hr=74.1 spo2=97.6 nibp=--/-- lat=180us total=21
+[vitalsd] ECG  seq=16     hr=75.4 spo2=-- nibp=--/-- lat=176us total=22
+[vitalsd] ECG  seq=17     hr=76.4 spo2=-- nibp=--/-- lat=259us total=23
+[vitalsd] ECG  seq=18     hr=74.0 spo2=-- nibp=--/-- lat=217us total=24
+[vitalsd] ECG  seq=19     hr=77.2 spo2=-- nibp=--/-- lat=207us total=25
+[alarmd] sensor->alarm latency: n=24 min=176us mean=464us max=1246us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         1 ##
+[alarmd]   250-500us        19 ########################################
+[alarmd]   500-1000us        2 ####
+[alarmd]   1000-2000us       2 ####
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=5      hr=74.4 spo2=97.7 nibp=--/-- lat=801us total=26
+[vitalsd] ECG  seq=20     hr=75.7 spo2=-- nibp=--/-- lat=167us total=27
+[vitalsd] ECG  seq=21     hr=76.6 spo2=-- nibp=--/-- lat=214us total=28
+[vitalsd] ECG  seq=22     hr=75.6 spo2=-- nibp=--/-- lat=259us total=29
+[vitalsd] ECG  seq=23     hr=75.1 spo2=-- nibp=--/-- lat=225us total=30
+[vitalsd] SpO2 seq=6      hr=75.4 spo2=98.2 nibp=--/-- lat=205us total=31
+[vitalsd] ECG  seq=24     hr=78.0 spo2=-- nibp=--/-- lat=220us total=32
+[vitalsd] ECG  seq=25     hr=77.1 spo2=-- nibp=--/-- lat=254us total=33
+[vitalsd] ECG  seq=26     hr=77.8 spo2=-- nibp=--/-- lat=143us total=34
+[vitalsd] ECG  seq=27     hr=77.3 spo2=-- nibp=--/-- lat=204us total=35
+[vitalsd] SpO2 seq=7      hr=74.9 spo2=97.6 nibp=--/-- lat=180us total=36
+[vitalsd] ECG  seq=28     hr=77.5 spo2=-- nibp=--/-- lat=194us total=37
+[vitalsd] ECG  seq=29     hr=78.4 spo2=-- nibp=--/-- lat=226us total=38
+[vitalsd] ECG  seq=30     hr=76.2 spo2=-- nibp=--/-- lat=219us total=39
+[vitalsd] ECG  seq=31     hr=76.7 spo2=-- nibp=--/-- lat=358us total=40
+[vitalsd] SpO2 seq=8      hr=75.1 spo2=98.0 nibp=--/-- lat=160us total=41
+[vitalsd] ECG  seq=32     hr=76.3 spo2=-- nibp=--/-- lat=212us total=42
+[vitalsd] ECG  seq=33     hr=77.4 spo2=-- nibp=--/-- lat=211us total=43
+[vitalsd] ECG  seq=34     hr=78.6 spo2=-- nibp=--/-- lat=193us total=44
+[vitalsd] ECG  seq=35     hr=76.3 spo2=-- nibp=--/-- lat=220us total=45
+[vitalsd] SpO2 seq=9      hr=77.4 spo2=98.3 nibp=--/-- lat=124us total=46
+[vitalsd] ECG  seq=36     hr=76.4 spo2=-- nibp=--/-- lat=144us total=47
+[vitalsd] ECG  seq=37     hr=76.6 spo2=-- nibp=--/-- lat=269us total=48
+[vitalsd] ECG  seq=38     hr=77.0 spo2=-- nibp=--/-- lat=218us total=49
+[vitalsd] ECG  seq=39     hr=78.5 spo2=-- nibp=--/-- lat=211us total=50
+[alarmd] sensor->alarm latency: n=49 min=176us mean=492us max=1402us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 ##
+[alarmd]   250-500us        35 ########################################
+[alarmd]   500-1000us        7 ########
+[alarmd]   1000-2000us       5 #####
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=10     hr=75.9 spo2=98.1 nibp=--/-- lat=181us total=51
+[vitalsd] ECG  seq=40     hr=77.3 spo2=-- nibp=--/-- lat=206us total=52
+[vitalsd] ECG  seq=41     hr=77.9 spo2=-- nibp=--/-- lat=326us total=53
+[vitalsd] ECG  seq=42     hr=79.3 spo2=-- nibp=--/-- lat=170us total=54
+[vitalsd] ECG  seq=43     hr=77.0 spo2=-- nibp=--/-- lat=200us total=55
+[vitalsd] SpO2 seq=11     hr=77.4 spo2=98.1 nibp=--/-- lat=174us total=56
+[vitalsd] ECG  seq=44     hr=76.7 spo2=-- nibp=--/-- lat=223us total=57
+[vitalsd] ECG  seq=45     hr=78.1 spo2=-- nibp=--/-- lat=256us total=58
+[vitalsd] ECG  seq=46     hr=79.1 spo2=-- nibp=--/-- lat=215us total=59
+[vitalsd] ECG  seq=47     hr=76.6 spo2=-- nibp=--/-- lat=201us total=60
+[vitalsd] SpO2 seq=12     hr=75.9 spo2=98.4 nibp=--/-- lat=155us total=61
+[vitalsd] ECG  seq=48     hr=79.0 spo2=-- nibp=--/-- lat=182us total=62
+[vitalsd] ECG  seq=49     hr=77.0 spo2=-- nibp=--/-- lat=216us total=63
+[vitalsd] ECG  seq=50     hr=79.2 spo2=-- nibp=--/-- lat=232us total=64
+[vitalsd] ECG  seq=51     hr=78.0 spo2=-- nibp=--/-- lat=203us total=65
+[vitalsd] SpO2 seq=13     hr=75.1 spo2=98.4 nibp=--/-- lat=185us total=66
+[vitalsd] ECG  seq=52     hr=78.4 spo2=-- nibp=--/-- lat=238us total=67
+[vitalsd] ECG  seq=53     hr=76.8 spo2=-- nibp=--/-- lat=251us total=68
+[vitalsd] ECG  seq=54     hr=78.8 spo2=-- nibp=--/-- lat=208us total=69
+[vitalsd] ECG  seq=55     hr=76.0 spo2=-- nibp=--/-- lat=204us total=70
+[vitalsd] SpO2 seq=14     hr=76.8 spo2=98.5 nibp=--/-- lat=148us total=71
+[vitalsd] ECG  seq=56     hr=77.7 spo2=-- nibp=--/-- lat=191us total=72
+[vitalsd] ECG  seq=57     hr=77.2 spo2=-- nibp=--/-- lat=216us total=73
+[vitalsd] ECG  seq=58     hr=75.7 spo2=-- nibp=--/-- lat=229us total=74
+[vitalsd] ECG  seq=59     hr=75.9 spo2=-- nibp=--/-- lat=180us total=75
+[alarmd] sensor->alarm latency: n=74 min=176us mean=506us max=1402us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 #
+[alarmd]   250-500us        52 ########################################
+[alarmd]   500-1000us       11 ########
+[alarmd]   1000-2000us       9 ######
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=15     hr=75.0 spo2=98.2 nibp=--/-- lat=133us total=76
+[vitalsd] ECG  seq=60     hr=77.9 spo2=-- nibp=--/-- lat=199us total=77
+[vitalsd] ECG  seq=61     hr=77.5 spo2=-- nibp=--/-- lat=225us total=78
+[vitalsd] ECG  seq=62     hr=77.5 spo2=-- nibp=--/-- lat=245us total=79
+[vitalsd] ECG  seq=63     hr=76.8 spo2=-- nibp=--/-- lat=191us total=80
+[vitalsd] SpO2 seq=16     hr=75.6 spo2=97.9 nibp=--/-- lat=145us total=81
+[vitalsd] ECG  seq=64     hr=77.4 spo2=-- nibp=--/-- lat=209us total=82
+/data/vitalwatch/sensor_sim ecg 24 tachy
+[sensor_sim] ecg -> /dev/vitals, 24 readings at 4.0 Hz, scenario=tachy
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=213us total=83
+[vitalsd] ECG  seq=65     hr=76.3 spo2=-- nibp=--/-- lat=177us total=84
+[vitalsd] ECG  seq=1      hr=79.0 spo2=-- nibp=--/-- lat=240us total=85
+[vitalsd] ECG  seq=66     hr=76.9 spo2=-- nibp=--/-- lat=208us total=86
+[vitalsd] ECG  seq=2      hr=85.2 spo2=-- nibp=--/-- lat=187us total=87
+[vitalsd] ECG  seq=67     hr=75.6 spo2=-- nibp=--/-- lat=222us total=88
+[vitalsd] ECG  seq=3      hr=91.7 spo2=-- nibp=--/-- lat=194us total=89
+[vitalsd] SpO2 seq=17     hr=74.1 spo2=98.2 nibp=--/-- lat=143us total=90
+[vitalsd] ECG  seq=68     hr=74.6 spo2=-- nibp=--/-- lat=285us total=91
+[vitalsd] ECG  seq=4      hr=100.3 spo2=-- nibp=--/-- lat=222us total=92
+[vitalsd] ECG  seq=69     hr=74.5 spo2=-- nibp=--/-- lat=203us total=93
+[vitalsd] ECG  seq=5      hr=105.6 spo2=-- nibp=--/-- lat=217us total=94
+[vitalsd] ECG  seq=70     hr=77.0 spo2=-- nibp=--/-- lat=293us total=95
+[vitalsd] ECG  seq=6      hr=114.4 spo2=-- nibp=--/-- lat=263us total=96
+[vitalsd] ECG  seq=71     hr=74.7 spo2=-- nibp=--/-- lat=199us total=97
+[vitalsd] SpO2 seq=18     hr=75.0 spo2=98.4 nibp=--/-- lat=21956us total=98
+[vitalsd] ECG  seq=7      hr=119.8 spo2=-- nibp=--/-- lat=2379us total=99
+[vitalsd] ECG  seq=72     hr=73.7 spo2=-- nibp=--/-- lat=271us total=100
+[vitalsd] ECG  seq=8      hr=128.8 spo2=-- nibp=--/-- lat=221us total=101
+[vitalsd] ECG  seq=73     hr=75.9 spo2=-- nibp=--/-- lat=193us total=102
+[vitalsd] ECG  seq=9      hr=135.6 spo2=-- nibp=--/-- lat=158us total=103
+[vitalsd] ECG  seq=74     hr=74.7 spo2=-- nibp=--/-- lat=260us total=104
+[vitalsd] ECG  seq=10     hr=140.6 spo2=-- nibp=--/-- lat=208us total=105
+[vitalsd] ECG  seq=75     hr=76.0 spo2=-- nibp=--/-- lat=217us total=106
+[watchdog] (+  75.86s) status: vitalsd=up(pid 688144, restarts 1) | alarmd=up(pid 700435, restarts 2) | ecg=up(pid 700436, restarts 2) | spo2=up(pid 700437, restarts 2)
+[vitalsd] SpO2 seq=19     hr=73.0 spo2=98.0 nibp=--/-- lat=218us total=107
+[vitalsd] ECG  seq=11     hr=149.2 spo2=-- nibp=--/-- lat=155us total=108
+[vitalsd] ECG  seq=76     hr=74.9 spo2=-- nibp=--/-- lat=193us total=109
+[vitalsd] ECG  seq=12     hr=154.5 spo2=-- nibp=--/-- lat=226us total=110
+[vitalsd] ECG  seq=77     hr=73.2 spo2=-- nibp=--/-- lat=238us total=111
+[vitalsd] ECG  seq=13     hr=162.6 spo2=-- nibp=--/-- lat=220us total=112
+[vitalsd] ECG  seq=78     hr=74.7 spo2=-- nibp=--/-- lat=226us total=113
+[vitalsd] ECG  seq=14     hr=168.0 spo2=-- nibp=--/-- lat=219us total=114
+[vitalsd] ECG  seq=79     hr=74.8 spo2=-- nibp=--/-- lat=202us total=115
+[alarmd] sensor->alarm latency: n=114 min=176us mean=756us max=26085us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 
+[vitalsd] SpO2 seq=20     hr=73.2 spo2=98.2 nibp=--/-- lat=320us total=116
+[vitalsd] ECG  seq=80     hr=74.5 spo2=-- nibp=--/-- lat=168us total=117
+[alarmd]   250-500us        83 ########################################
+[alarmd]   500-1000us       14 ######
+[alarmd]   1000-2000us      12 #####
+[alarmd]   2000-5000us       2 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         1 
+[vitalsd] ECG  seq=15     hr=169.4 spo2=-- nibp=--/-- lat=80us total=118
+[vitalsd] ECG  seq=81     hr=72.1 spo2=-- nibp=--/-- lat=248us total=119
+[vitalsd] ECG  seq=16     hr=168.2 spo2=-- nibp=--/-- lat=117us total=120
+[vitalsd] ECG  seq=82     hr=71.7 spo2=-- nibp=--/-- lat=275us total=121
+[vitalsd] ECG  seq=17     hr=169.0 spo2=-- nibp=--/-- lat=141us total=122
+[vitalsd] ECG  seq=83     hr=72.4 spo2=-- nibp=--/-- lat=247us total=123
+[vitalsd] ECG  seq=18     hr=166.5 spo2=-- nibp=--/-- lat=92us total=124
+[vitalsd] SpO2 seq=21     hr=71.1 spo2=98.5 nibp=--/-- lat=231us total=125
+[vitalsd] ECG  seq=84     hr=73.1 spo2=-- nibp=--/-- lat=102us total=126
+[vitalsd] ECG  seq=19     hr=169.5 spo2=-- nibp=--/-- lat=94us total=127
+[vitalsd] ECG  seq=85     hr=73.3 spo2=-- nibp=--/-- lat=228us total=128
+[vitalsd] ECG  seq=20     hr=167.8 spo2=-- nibp=--/-- lat=445us total=129
+[vitalsd] ECG  seq=86     hr=72.9 spo2=-- nibp=--/-- lat=200us total=130
+[vitalsd] ECG  seq=21     hr=168.6 spo2=-- nibp=--/-- lat=113us total=131
+[vitalsd] ECG  seq=87     hr=72.5 spo2=-- nibp=--/-- lat=198us total=132
+[vitalsd] ECG  seq=22     hr=167.4 spo2=-- nibp=--/-- lat=98us total=133
+[vitalsd] SpO2 seq=22     hr=72.3 spo2=98.0 nibp=--/-- lat=213us total=134
+[vitalsd] ECG  seq=88     hr=71.6 spo2=-- nibp=--/-- lat=150us total=135
+[vitalsd] ECG  seq=23     hr=166.8 spo2=-- nibp=--/-- lat=108us total=136
+[sensor_sim] ecg done (24 readings)
+# 
+# [vitalsd] ECG  seq=89     hr=72.0 spo2=-- nibp=--/-- lat=282us total=137
+[vitalsd] ECG  seq=90     hr=72.5 spo2=-- nibp=--/-- lat=244us total=138
+[vitalsd] ECG  seq=91     hr=70.1 spo2=-- nibp=--/-- lat=167us total=139
+[vitalsd] SpO2 seq=23     hr=69.5 spo2=98.1 nibp=--/-- lat=219us total=140
+[vitalsd] ECG  seq=92     hr=72.2 spo2=-- nibp=--/-- lat=170us total=141
+[vitalsd] ECG  seq=93     hr=70.1 spo2=-- nibp=--/-- lat=192us total=142
+[vitalsd] ECG  seq=94     hr=69.5 spo2=-- nibp=--/-- lat=227us total=143
+[vitalsd] ECG  seq=95     hr=69.1 spo2=-- nibp=--/-- lat=186us total=144
+[vitalsd] SpO2 seq=24     hr=70.9 spo2=97.9 nibp=--/-- lat=198us total=145
+[vitalsd] ECG  seq=96     hr=69.6 spo2=-- nibp=--/-- lat=156us total=146
+[vitalsd] ECG  seq=97     hr=68.6 spo2=-- nibp=--/-- lat=211us total=147
+[vitalsd] ECG  seq=98     hr=69.6 spo2=-- nibp=--/-- lat=210us total=148
+[vitalsd] ECG  seq=99     hr=70.3 spo2=-- nibp=--/-- lat=152us total=149
+[alarmd] sensor->alarm latency: n=148 min=175us mean=1078us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         9 ###
+[alarmd]   250-500us       102 ########################################
+[alarmd]   500-1000us       16 ######
+[alarmd]   1000-2000us      15 #####
+[alarmd]   2000-5000us       4 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] SpO2 seq=25     hr=70.0 spo2=98.2 nibp=--/-- lat=223us total=150
+[vitalsd] ECG  seq=100    hr=70.8 spo2=-- nibp=--/-- lat=225us total=151
+[vitalsd] ECG  seq=101    hr=69.9 spo2=-- nibp=--/-- lat=257us total=152
+[vitalsd] ECG  seq=102    hr=67.9 spo2=-- nibp=--/-- lat=219us total=153
+[vitalsd] ECG  seq=103    hr=67.4 spo2=-- nibp=--/-- lat=162us total=154
+[vitalsd] SpO2 seq=26     hr=69.8 spo2=98.2 nibp=--/-- lat=214us total=155
+[vitalsd] ECG  seq=104    hr=68.9 spo2=-- nibp=--/-- lat=173us total=156
+[vitalsd] ECG  seq=105    hr=69.2 spo2=-- nibp=--/-- lat=208us total=157
+[vitalsd] ECG  seq=106    hr=67.5 spo2=-- nibp=--/-- lat=207us total=158
+[vitalsd] ECG  seq=107    hr=67.9 spo2=-- nibp=--/-- lat=153us total=159
+[vitalsd] SpO2 seq=27     hr=68.1 spo2=97.9 nibp=--/-- lat=299us total=160
+[vitalsd] ECG  seq=108    hr=68.7 spo2=-- nibp=--/-- lat=200us total=161
+[vitalsd] ECG  seq=109    hr=67.4 spo2=-- nibp=--/-- lat=214us total=162
+[vitalsd] ECG  seq=110    hr=68.8 spo2=-- nibp=--/-- lat=225us total=163
+[vitalsd] ECG  seq=111    hr=66.2 spo2=-- nibp=--/-- lat=219us total=164
+[vitalsd] SpO2 seq=28     hr=67.1 spo2=98.1 nibp=--/-- lat=228us total=165
+[vitalsd] ECG  seq=112    hr=66.2 spo2=-- nibp=--/-- lat=196us total=166
+[vitalsd] ECG  seq=113    hr=68.3 spo2=-- nibp=--/-- lat=208us total=167
+[vitalsd] ECG  seq=114    hr=68.3 spo2=-- nibp=--/-- lat=209us total=168
+[vitalsd] ECG  seq=115    hr=66.8 spo2=-- nibp=--/-- lat=212us total=169
+[vitalsd] SpO2 seq=29     hr=66.8 spo2=97.7 nibp=--/-- lat=200us total=170
+[vitalsd] ECG  seq=116    hr=67.0 spo2=-- nibp=--/-- lat=190us total=171
+[vitalsd] ECG  seq=117    hr=66.6 spo2=-- nibp=--/-- lat=252us total=172
+[vitalsd] ECG  seq=118    hr=67.6 spo2=-- nibp=--/-- lat=183us total=173
+[alarmd] sensor->alarm latency: n=172 min=175us mean=988us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         9 ##
+[alarmd]   250-500us       123 ########################################
+[alarmd]   500-1000us       17 #####
+[alarmd]   1000-2000us      17 #####
+[alarmd]   2000-5000us       4 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=119    hr=65.7 spo2=-- nibp=--/-- lat=165us total=174
+[vitalsd] SpO2 seq=30     hr=66.0 spo2=97.9 nibp=--/-- lat=186us total=175
+[vitalsd] ECG  seq=120    hr=67.7 spo2=-- nibp=--/-- lat=184us total=176
+[vitalsd] ECG  seq=121    hr=66.7 spo2=-- nibp=--/-- lat=289us total=177
+[vitalsd] ECG  seq=122    hr=67.0 spo2=-- nibp=--/-- lat=224us total=178
+[vitalsd] ECG  seq=123    hr=65.2 spo2=-- nibp=--/-- lat=208us total=179
+[vitalsd] SpO2 seq=31     hr=67.6 spo2=97.4 nibp=--/-- lat=216us total=180
+[vitalsd] ECG  seq=124    hr=66.6 spo2=-- nibp=--/-- lat=219us total=181
+[vitalsd] ECG  seq=125    hr=67.4 spo2=-- nibp=--/-- lat=204us total=182
+[vitalsd] ECG  seq=126    hr=67.0 spo2=-- nibp=--/-- lat=211us total=183
+[vitalsd] ECG  seq=127    hr=65.3 spo2=-- nibp=--/-- lat=181us total=184
+[vitalsd] SpO2 seq=32     hr=67.5 spo2=97.3 nibp=--/-- lat=212us total=185
+[vitalsd] ECG  seq=128    hr=66.6 spo2=-- nibp=--/-- lat=178us total=186
+[vitalsd] ECG  seq=129    hr=66.4 spo2=-- nibp=--/-- lat=211us total=187
+[vitalsd] ECG  seq=130    hr=67.2 spo2=-- nibp=--/-- lat=231us total=188
+[vitalsd] ECG  seq=131    hr=66.4 spo2=-- nibp=--/-- lat=225us total=189
+[vitalsd] SpO2 seq=33     hr=65.8 spo2=97.4 nibp=--/-- lat=201us total=190
+[vitalsd] ECG  seq=132    hr=66.0 spo2=-- nibp=--/-- lat=188us total=191
+[vitalsd] ECG  seq=133    hr=67.0 spo2=-- nibp=--/-- lat=212us total=192
+[vitalsd] ECG  seq=134    hr=67.2 spo2=-- nibp=--/-- lat=202us total=193
+[vitalsd] ECG  seq=135    hr=65.7 spo2=-- nibp=--/-- lat=263us total=194
+[watchdog] (+  90.93s) status: vitalsd=up(pid 688144, restarts 1) | alarmd=up(pid 700435, restarts 2) | ecg=up(pid 700436, restarts 2) | spo2=up(pid 700437, restarts 2)
+[vitalsd] SpO2 seq=34     hr=67.0 spo2=97.8 nibp=--/-- lat=231us total=195
+[vitalsd] ECG  seq=136    hr=65.9 spo2=-- nibp=--/-- lat=211us total=196
+[vitalsd] ECG  seq=137    hr=65.3 spo2=-- nibp=--/-- lat=238us total=197
+[vitalsd] ECG  seq=138    hr=66.3 spo2=-- nibp=--/-- lat=214us total=198
+[alarmd] sensor->alarm latency: n=197 min=175us mean=931us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         9 ##
+[alarmd]   250-500us       141 ########################################
+[alarmd]   500-1000us       21 #####
+[alarmd]   1000-2000us      20 #####
+[alarmd]   2000-5000us       4 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=139    hr=67.1 spo2=-- nibp=--/-- lat=272us total=199
+[vitalsd] SpO2 seq=35     hr=67.2 spo2=97.7 nibp=--/-- lat=194us total=200
+[vitalsd] ECG  seq=140    hr=67.2 spo2=-- nibp=--/-- lat=217us total=201
+[vitalsd] ECG  seq=141    hr=66.3 spo2=-- nibp=--/-- lat=229us total=202
+[vitalsd] ECG  seq=142    hr=65.5 spo2=-- nibp=--/-- lat=226us total=203
+[vitalsd] ECG  seq=143    hr=67.3 spo2=-- nibp=--/-- lat=198us total=204
+[vitalsd] SpO2 seq=36     hr=67.4 spo2=97.7 nibp=--/-- lat=212us total=205
+[vitalsd] ECG  seq=144    hr=66.4 spo2=-- nibp=--/-- lat=196us total=206
+[vitalsd] ECG  seq=145    hr=67.7 spo2=-- nibp=--/-- lat=244us total=207
+[vitalsd] ECG  seq=146    hr=67.8 spo2=-- nibp=--/-- lat=226us total=208
+[vitalsd] ECG  seq=147    hr=67.6 spo2=-- nibp=--/-- lat=210us total=209
+[vitalsd] SpO2 seq=37     hr=66.9 spo2=97.1 nibp=--/-- lat=205us total=210
+[vitalsd] ECG  seq=148    hr=66.7 spo2=-- nibp=--/-- lat=251us total=211
+[vitalsd] ECG  seq=149    hr=65.8 spo2=-- nibp=--/-- lat=209us total=212
+[vitalsd] ECG  seq=150    hr=67.7 spo2=-- nibp=--/-- lat=227us total=213
+[vitalsd] ECG  seq=151    hr=66.8 spo2=-- nibp=--/-- lat=208us total=214
+[vitalsd] SpO2 seq=38     hr=68.1 spo2=97.3 nibp=--/-- lat=142us total=215
+[vitalsd] ECG  seq=152    hr=67.5 spo2=-- nibp=--/-- lat=223us total=216
+[vitalsd] ECG  seq=153    hr=66.2 spo2=-- nibp=--/-- lat=222us total=217
+[vitalsd] ECG  seq=154    hr=68.5 spo2=-- nibp=--/-- lat=240us total=218
+[vitalsd] ECG  seq=155    hr=67.2 spo2=-- nibp=--/-- lat=228us total=219
+[vitalsd] SpO2 seq=39     hr=67.4 spo2=96.9 nibp=--/-- lat=203us total=220
+[vitalsd] ECG  seq=156    hr=67.3 spo2=-- nibp=--/-- lat=222us total=221
+[vitalsd] ECG  seq=157    hr=68.0 spo2=-- nibp=--/-- lat=222us total=222
+[vitalsd] ECG  seq=158    hr=67.6 spo2=-- nibp=--/-- lat=251us total=223
+[alarmd] sensor->alarm latency: n=222 min=175us mean=888us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         9 ##
+[alarmd]   250-500us       162 ########################################
+[alarmd]   500-1000us       23 #####
+[alarmd]   1000-2000us      21 #####
+[alarmd]   2000-5000us       5 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=159    hr=70.0 spo2=-- nibp=--/-- lat=201us total=224
+[vitalsd] SpO2 seq=40     hr=69.2 spo2=97.5 nibp=--/-- lat=232us total=225
+[vitalsd] ECG  seq=160    hr=67.6 spo2=-- nibp=--/-- lat=201us total=226
+[vitalsd] ECG  seq=161    hr=69.1 spo2=-- nibp=--/-- lat=214us total=227
+[vitalsd] ECG  seq=162    hr=69.6 spo2=-- nibp=--/-- lat=211us total=228
+[vitalsd] ECG  seq=163    hr=68.8 spo2=-- nibp=--/-- lat=232us total=229
+[vitalsd] SpO2 seq=41     hr=69.1 spo2=97.0 nibp=--/-- lat=194us total=230
+[vitalsd] ECG  seq=164    hr=70.2 spo2=-- nibp=--/-- lat=199us total=231
+[vitalsd] ECG  seq=165    hr=71.1 spo2=-- nibp=--/-- lat=211us total=232
+[vitalsd] ECG  seq=166    hr=70.6 spo2=-- nibp=--/-- lat=214us total=233
+[vitalsd] ECG  seq=167    hr=68.7 spo2=-- nibp=--/-- lat=203us total=234
+[vitalsd] SpO2 seq=42     hr=70.8 spo2=96.7 nibp=--/-- lat=214us total=235
+/data/vitalwatch/sensor_sim nibp 12 hyper
+[sensor_sim] nibp -> /dev/vitals, 12 readings at 0.2 Hz, scenario=hyper
+[vitalsd] NIBP seq=0      hr=-- spo2=-- nibp=116/79 lat=198us total=236
+[vitalsd] ECG  seq=168    hr=68.8 spo2=-- nibp=--/-- lat=212us total=237
+[vitalsd] ECG  seq=169    hr=70.6 spo2=-- nibp=--/-- lat=230us total=238
+[vitalsd] ECG  seq=170    hr=70.1 spo2=-- nibp=--/-- lat=222us total=239
+[vitalsd] ECG  seq=171    hr=70.1 spo2=-- nibp=--/-- lat=217us total=240
+[vitalsd] SpO2 seq=43     hr=69.7 spo2=97.0 nibp=--/-- lat=218us total=241
+[vitalsd] ECG  seq=172    hr=71.8 spo2=-- nibp=--/-- lat=214us total=242
+[vitalsd] ECG  seq=173    hr=72.0 spo2=-- nibp=--/-- lat=156us total=243
+[vitalsd] ECG  seq=174    hr=72.9 spo2=-- nibp=--/-- lat=186us total=244
+[vitalsd] ECG  seq=175    hr=71.7 spo2=-- nibp=--/-- lat=116us total=245
+[vitalsd] SpO2 seq=44     hr=72.5 spo2=97.1 nibp=--/-- lat=134us total=246
+[vitalsd] ECG  seq=176    hr=71.2 spo2=-- nibp=--/-- lat=125us total=247
+[vitalsd] ECG  seq=177    hr=72.6 spo2=-- nibp=--/-- lat=124us total=248
+[vitalsd] ECG  seq=178    hr=73.4 spo2=-- nibp=--/-- lat=183us total=249
+[alarmd] sensor->alarm latency: n=248 min=175us mean=839us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        11 ##
+[alarmd]   250-500us       184 ########################################
+[alarmd]   500-1000us       23 #####
+[alarmd]   1000-2000us      23 #####
+[alarmd]   2000-5000us       5 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=179    hr=73.7 spo2=-- nibp=--/-- lat=150us total=250
+[vitalsd] SpO2 seq=45     hr=71.9 spo2=96.9 nibp=--/-- lat=167us total=251
+[vitalsd] ECG  seq=180    hr=73.4 spo2=-- nibp=--/-- lat=148us total=252
+[vitalsd] ECG  seq=181    hr=71.6 spo2=-- nibp=--/-- lat=164us total=253
+[vitalsd] ECG  seq=182    hr=73.8 spo2=-- nibp=--/-- lat=243us total=254
+[vitalsd] ECG  seq=183    hr=74.2 spo2=-- nibp=--/-- lat=168us total=255
+[vitalsd] SpO2 seq=46     hr=72.9 spo2=96.6 nibp=--/-- lat=108us total=256
+[vitalsd] ECG  seq=184    hr=74.1 spo2=-- nibp=--/-- lat=150us total=257
+[vitalsd] ECG  seq=185    hr=73.6 spo2=-- nibp=--/-- lat=132us total=258
+[vitalsd] ECG  seq=186    hr=74.3 spo2=-- nibp=--/-- lat=173us total=259
+[vitalsd] ECG  seq=187    hr=74.1 spo2=-- nibp=--/-- lat=155us total=260
+[vitalsd] SpO2 seq=47     hr=74.4 spo2=96.5 nibp=--/-- lat=121us total=261
+[vitalsd] NIBP seq=1      hr=-- spo2=-- nibp=129/86 lat=206us total=262
+[vitalsd] ECG  seq=188    hr=73.8 spo2=-- nibp=--/-- lat=187us total=263
+[vitalsd] ECG  seq=189    hr=73.2 spo2=-- nibp=--/-- lat=139us total=264
+[vitalsd] ECG  seq=190    hr=73.4 spo2=-- nibp=--/-- lat=202us total=265
+[vitalsd] ECG  seq=191    hr=73.6 spo2=-- nibp=--/-- lat=200us total=266
+[vitalsd] SpO2 seq=48     hr=73.5 spo2=96.8 nibp=--/-- lat=187us total=267
+[vitalsd] ECG  seq=192    hr=74.9 spo2=-- nibp=--/-- lat=199us total=268
+[vitalsd] ECG  seq=193    hr=74.8 spo2=-- nibp=--/-- lat=205us total=269
+[vitalsd] ECG  seq=194    hr=77.1 spo2=-- nibp=--/-- lat=222us total=270
+[watchdog] (+ 105.96s) status: vitalsd=up(pid 688144, restarts 1) | alarmd=up(pid 700435, restarts 2) | ecg=up(pid 700436, restarts 2) | spo2=up(pid 700437, restarts 2)
+[vitalsd] ECG  seq=195    hr=76.4 spo2=-- nibp=--/-- lat=144us total=271
+[vitalsd] SpO2 seq=49     hr=75.4 spo2=96.7 nibp=--/-- lat=169us total=272
+[vitalsd] ECG  seq=196    hr=74.9 spo2=-- nibp=--/-- lat=151us total=273
+[vitalsd] ECG  seq=197    hr=74.9 spo2=-- nibp=--/-- lat=140us total=274
+[vitalsd] ECG  seq=198    hr=75.1 spo2=-- nibp=--/-- lat=180us total=275
+[alarmd] sensor->alarm latency: n=274 min=175us mean=790us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        12 ##
+[alarmd]   250-500us       209 ########################################
+[alarmd]   500-1000us       23 ####
+[alarmd]   1000-2000us      23 ####
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=199    hr=77.3 spo2=-- nibp=--/-- lat=160us total=276
+[vitalsd] SpO2 seq=50     hr=74.2 spo2=96.9 nibp=--/-- lat=136us total=277
+[vitalsd] ECG  seq=200    hr=76.4 spo2=-- nibp=--/-- lat=161us total=278
+[vitalsd] ECG  seq=201    hr=76.4 spo2=-- nibp=--/-- lat=146us total=279
+[vitalsd] ECG  seq=202    hr=77.9 spo2=-- nibp=--/-- lat=190us total=280
+[vitalsd] ECG  seq=203    hr=76.5 spo2=-- nibp=--/-- lat=161us total=281
+[vitalsd] SpO2 seq=51     hr=76.1 spo2=96.5 nibp=--/-- lat=112us total=282
+[vitalsd] ECG  seq=204    hr=77.2 spo2=-- nibp=--/-- lat=225us total=283
+[vitalsd] ECG  seq=205    hr=76.9 spo2=-- nibp=--/-- lat=196us total=284
+[vitalsd] ECG  seq=206    hr=75.8 spo2=-- nibp=--/-- lat=170us total=285
+[vitalsd] ECG  seq=207    hr=77.5 spo2=-- nibp=--/-- lat=166us total=286
+[vitalsd] SpO2 seq=52     hr=76.4 spo2=96.5 nibp=--/-- lat=110us total=287
+[vitalsd] NIBP seq=2      hr=-- spo2=-- nibp=137/91 lat=117us total=288
+[vitalsd] ECG  seq=208    hr=78.2 spo2=-- nibp=--/-- lat=203us total=289
+[vitalsd] ECG  seq=209    hr=77.3 spo2=-- nibp=--/-- lat=194us total=290
+[vitalsd] ECG  seq=210    hr=76.9 spo2=-- nibp=--/-- lat=181us total=291
+[vitalsd] ECG  seq=211    hr=79.1 spo2=-- nibp=--/-- lat=176us total=292
+[vitalsd] SpO2 seq=53     hr=76.6 spo2=96.7 nibp=--/-- lat=120us total=293
+[vitalsd] ECG  seq=212    hr=78.7 spo2=-- nibp=--/-- lat=187us total=294
+[vitalsd] ECG  seq=213    hr=79.0 spo2=-- nibp=--/-- lat=182us total=295
+[vitalsd] ECG  seq=214    hr=77.4 spo2=-- nibp=--/-- lat=435us total=296
+[vitalsd] ECG  seq=215    hr=77.8 spo2=-- nibp=--/-- lat=220us total=297
+[vitalsd] SpO2 seq=54     hr=75.4 spo2=96.6 nibp=--/-- lat=203us total=298
+[vitalsd] ECG  seq=216    hr=77.1 spo2=-- nibp=--/-- lat=197us total=299
+[vitalsd] ECG  seq=217    hr=76.9 spo2=-- nibp=--/-- lat=202us total=300
+[vitalsd] ECG  seq=218    hr=77.9 spo2=-- nibp=--/-- lat=504us total=301
+[alarmd] sensor->alarm latency: n=300 min=175us mean=753us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        16 ##
+[alarmd]   250-500us       229 ########################################
+[alarmd]   500-1000us       25 ####
+[alarmd]   1000-2000us      23 ####
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=219    hr=77.1 spo2=-- nibp=--/-- lat=217us total=302
+[vitalsd] SpO2 seq=55     hr=76.2 spo2=96.6 nibp=--/-- lat=93us total=303
+[vitalsd] ECG  seq=220    hr=77.7 spo2=-- nibp=--/-- lat=207us total=304
+[vitalsd] ECG  seq=221    hr=77.5 spo2=-- nibp=--/-- lat=207us total=305
+[vitalsd] ECG  seq=222    hr=79.0 spo2=-- nibp=--/-- lat=187us total=306
+[vitalsd] ECG  seq=223    hr=78.4 spo2=-- nibp=--/-- lat=157us total=307
+[vitalsd] SpO2 seq=56     hr=75.8 spo2=97.1 nibp=--/-- lat=107us total=308
+[vitalsd] ECG  seq=224    hr=77.1 spo2=-- nibp=--/-- lat=215us total=309
+[vitalsd] ECG  seq=225    hr=76.8 spo2=-- nibp=--/-- lat=190us total=310
+[vitalsd] ECG  seq=226    hr=78.2 spo2=-- nibp=--/-- lat=253us total=311
+[vitalsd] ECG  seq=227    hr=77.6 spo2=-- nibp=--/-- lat=227us total=312
+[vitalsd] SpO2 seq=57     hr=77.0 spo2=97.0 nibp=--/-- lat=217us total=313
+[vitalsd] NIBP seq=3      hr=-- spo2=-- nibp=145/97 lat=185us total=314
+[alarmd] *** ALARM WARNING: NIBPdia=97 mmHg (limit >90 mmHg) sensor=NIBP seq=3 lat=315us ***
+[vitalsd] ECG  seq=228    hr=77.9 spo2=-- nibp=--/-- lat=236us total=315
+[vitalsd] ECG  seq=229    hr=78.4 spo2=-- nibp=--/-- lat=220us total=316
+[vitalsd] ECG  seq=230    hr=77.9 spo2=-- nibp=--/-- lat=237us total=317
+[vitalsd] ECG  seq=231    hr=78.4 spo2=-- nibp=--/-- lat=222us total=318
+[vitalsd] SpO2 seq=58     hr=75.0 spo2=96.9 nibp=--/-- lat=996us total=319
+[vitalsd] ECG  seq=232    hr=78.5 spo2=-- nibp=--/-- lat=282us total=320
+[vitalsd] ECG  seq=233    hr=78.8 spo2=-- nibp=--/-- lat=204us total=321
+[vitalsd] ECG  seq=234    hr=76.7 spo2=-- nibp=--/-- lat=209us total=322
+[vitalsd] SpO2 seq=59     hr=75.2 spo2=97.2 nibp=--/-- lat=174us total=323
+[vitalsd] ECG  seq=235    hr=77.8 spo2=-- nibp=--/-- lat=71us total=324
+[vitalsd] ECG  seq=236    hr=78.3 spo2=-- nibp=--/-- lat=189us total=325
+[vitalsd] ECG  seq=237    hr=76.9 spo2=-- nibp=--/-- lat=145us total=326
+[alarmd] sensor->alarm latency: n=325 min=140us mean=731us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        18 ##
+[alarmd]   250-500us       247 ########################################
+[alarmd]   500-1000us       27 ####
+[alarmd]   1000-2000us      26 ####
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=238    hr=77.7 spo2=-- nibp=--/-- lat=122us total=327
+[vitalsd] SpO2 seq=60     hr=74.0 spo2=96.8 nibp=--/-- lat=150us total=328
+[vitalsd] ECG  seq=239    hr=77.7 spo2=-- nibp=--/-- lat=107us total=329
+[vitalsd] ECG  seq=240    hr=75.3 spo2=-- nibp=--/-- lat=172us total=330
+[vitalsd] ECG  seq=241    hr=76.9 spo2=-- nibp=--/-- lat=164us total=331
+[vitalsd] ECG  seq=242    hr=75.4 spo2=-- nibp=--/-- lat=204us total=332
+[vitalsd] SpO2 seq=61     hr=75.0 spo2=96.9 nibp=--/-- lat=148us total=333
+[vitalsd] ECG  seq=243    hr=75.1 spo2=-- nibp=--/-- lat=78us total=334
+[vitalsd] ECG  seq=244    hr=76.9 spo2=-- nibp=--/-- lat=179us total=335
+[vitalsd] ECG  seq=245    hr=76.7 spo2=-- nibp=--/-- lat=149us total=336
+[vitalsd] ECG  seq=246    hr=75.1 spo2=-- nibp=--/-- lat=158us total=337
+[vitalsd] SpO2 seq=62     hr=72.9 spo2=97.2 nibp=--/-- lat=155us total=338
+[vitalsd] ECG  seq=247    hr=75.7 spo2=-- nibp=--/-- lat=140us total=339
+[vitalsd] NIBP seq=4      hr=-- spo2=-- nibp=155/103 lat=111us total=340
+[alarmd] *** ALARM WARNING: NIBPsys=155 mmHg (limit >140 mmHg) sensor=NIBP seq=4 lat=198us ***
+[vitalsd] ECG  seq=248    hr=74.9 spo2=-- nibp=--/-- lat=231us total=341
+[vitalsd] ECG  seq=249    hr=75.9 spo2=-- nibp=--/-- lat=222us total=342
+[vitalsd] ECG  seq=250    hr=74.2 spo2=-- nibp=--/-- lat=231us total=343
+[vitalsd] SpO2 seq=63     hr=74.7 spo2=97.4 nibp=--/-- lat=232us total=344
+[vitalsd] ECG  seq=251    hr=76.0 spo2=-- nibp=--/-- lat=85us total=345
+[vitalsd] ECG  seq=252    hr=75.6 spo2=-- nibp=--/-- lat=211us total=346
+[vitalsd] ECG  seq=253    hr=74.7 spo2=-- nibp=--/-- lat=148us total=347
+[vitalsd] ECG  seq=254    hr=73.8 spo2=-- nibp=--/-- lat=213us total=348
+[watchdog] (+ 121.00s) status: vitalsd=up(pid 688144, restarts 1) | alarmd=up(pid 700435, restarts 2) | ecg=up(pid 700436, restarts 2) | spo2=up(pid 700437, restarts 2)
+[vitalsd] SpO2 seq=64     hr=73.1 spo2=97.4 nibp=--/-- lat=203us total=349
+[vitalsd] ECG  seq=255    hr=72.9 spo2=-- nibp=--/-- lat=105us total=350
+[vitalsd] ECG  seq=256    hr=72.5 spo2=-- nibp=--/-- lat=167us total=351
+[vitalsd] ECG  seq=257    hr=73.1 spo2=-- nibp=--/-- lat=132us total=352
+[alarmd] sensor->alarm latency: n=351 min=140us mean=700us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        24 ###
+[alarmd]   250-500us       267 ########################################
+[alarmd]   500-1000us       27 ####
+[alarmd]   1000-2000us      26 ###
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=258    hr=74.6 spo2=-- nibp=--/-- lat=135us total=353
+[vitalsd] SpO2 seq=65     hr=71.8 spo2=97.4 nibp=--/-- lat=143us total=354
+[vitalsd] ECG  seq=259    hr=74.1 spo2=-- nibp=--/-- lat=89us total=355
+[vitalsd] ECG  seq=260    hr=74.3 spo2=-- nibp=--/-- lat=184us total=356
+[vitalsd] ECG  seq=261    hr=73.2 spo2=-- nibp=--/-- lat=129us total=357
+[vitalsd] ECG  seq=262    hr=73.6 spo2=-- nibp=--/-- lat=243us total=358
+[vitalsd] SpO2 seq=66     hr=72.2 spo2=97.0 nibp=--/-- lat=144us total=359
+[vitalsd] ECG  seq=263    hr=71.4 spo2=-- nibp=--/-- lat=105us total=360
+[vitalsd] ECG  seq=264    hr=70.4 spo2=-- nibp=--/-- lat=173us total=361
+[vitalsd] ECG  seq=265    hr=70.5 spo2=-- nibp=--/-- lat=159us total=362
+[vitalsd] ECG  seq=266    hr=71.2 spo2=-- nibp=--/-- lat=160us total=363
+[vitalsd] SpO2 seq=67     hr=70.4 spo2=97.4 nibp=--/-- lat=149us total=364
+[vitalsd] NIBP seq=5      hr=-- spo2=-- nibp=162/108 lat=120us total=365
+[vitalsd] ECG  seq=267    hr=71.0 spo2=-- nibp=--/-- lat=76us total=366
+[vitalsd] ECG  seq=268    hr=71.0 spo2=-- nibp=--/-- lat=199us total=367
+[vitalsd] ECG  seq=269    hr=70.7 spo2=-- nibp=--/-- lat=158us total=368
+[vitalsd] ECG  seq=270    hr=70.8 spo2=-- nibp=--/-- lat=212us total=369
+[vitalsd] SpO2 seq=68     hr=69.6 spo2=97.3 nibp=--/-- lat=219us total=370
+[vitalsd] ECG  seq=271    hr=69.9 spo2=-- nibp=--/-- lat=139us total=371
+[vitalsd] ECG  seq=272    hr=69.5 spo2=-- nibp=--/-- lat=249us total=372
+[vitalsd] ECG  seq=273    hr=70.4 spo2=-- nibp=--/-- lat=130us total=373
+[vitalsd] ECG  seq=274    hr=69.7 spo2=-- nibp=--/-- lat=204us total=374
+[vitalsd] SpO2 seq=69     hr=68.6 spo2=97.3 nibp=--/-- lat=190us total=375
+[vitalsd] ECG  seq=275    hr=68.7 spo2=-- nibp=--/-- lat=126us total=376
+[vitalsd] ECG  seq=276    hr=70.6 spo2=-- nibp=--/-- lat=204us total=377
+[vitalsd] ECG  seq=277    hr=69.0 spo2=-- nibp=--/-- lat=165us total=378
+[alarmd] sensor->alarm latency: n=377 min=140us mean=674us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        30 ####
+[alarmd]   250-500us       287 ########################################
+[alarmd]   500-1000us       27 ###
+[alarmd]   1000-2000us      26 ###
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=278    hr=68.8 spo2=-- nibp=--/-- lat=164us total=379
+[vitalsd] SpO2 seq=70     hr=67.5 spo2=97.5 nibp=--/-- lat=164us total=380
+[vitalsd] ECG  seq=279    hr=69.2 spo2=-- nibp=--/-- lat=139us total=381
+[vitalsd] ECG  seq=280    hr=69.8 spo2=-- nibp=--/-- lat=216us total=382
+[vitalsd] ECG  seq=281    hr=69.1 spo2=-- nibp=--/-- lat=148us total=383
+[vitalsd] ECG  seq=282    hr=68.2 spo2=-- nibp=--/-- lat=234us total=384
+[vitalsd] SpO2 seq=71     hr=68.8 spo2=97.4 nibp=--/-- lat=142us total=385
+[vitalsd] ECG  seq=283    hr=68.6 spo2=-- nibp=--/-- lat=114us total=386
+[vitalsd] ECG  seq=284    hr=67.0 spo2=-- nibp=--/-- lat=151us total=387
+[vitalsd] ECG  seq=285    hr=67.7 spo2=-- nibp=--/-- lat=165us total=388
+[vitalsd] ECG  seq=286    hr=68.2 spo2=-- nibp=--/-- lat=204us total=389
+[vitalsd] SpO2 seq=72     hr=67.0 spo2=98.0 nibp=--/-- lat=149us total=390
+[vitalsd] NIBP seq=6      hr=-- spo2=-- nibp=170/113 lat=136us total=391
+[vitalsd] ECG  seq=287    hr=66.7 spo2=-- nibp=--/-- lat=139us total=392
+[vitalsd] ECG  seq=288    hr=67.7 spo2=-- nibp=--/-- lat=271us total=393
+[vitalsd] ECG  seq=289    hr=67.0 spo2=-- nibp=--/-- lat=216us total=394
+[vitalsd] ECG  seq=290    hr=68.5 spo2=-- nibp=--/-- lat=182us total=395
+[vitalsd] SpO2 seq=73     hr=66.0 spo2=97.5 nibp=--/-- lat=207us total=396
+[vitalsd] ECG  seq=291    hr=65.7 spo2=-- nibp=--/-- lat=152us total=397
+[vitalsd] ECG  seq=292    hr=68.4 spo2=-- nibp=--/-- lat=185us total=398
+[vitalsd] ECG  seq=293    hr=66.5 spo2=-- nibp=--/-- lat=190us total=399
+[vitalsd] ECG  seq=294    hr=67.2 spo2=-- nibp=--/-- lat=179us total=400
+[vitalsd] SpO2 seq=74     hr=66.7 spo2=98.1 nibp=--/-- lat=159us total=401
+[vitalsd] ECG  seq=295    hr=67.4 spo2=-- nibp=--/-- lat=133us total=402
+[vitalsd] ECG  seq=296    hr=67.2 spo2=-- nibp=--/-- lat=146us total=403
+[vitalsd] ECG  seq=297    hr=66.9 spo2=-- nibp=--/-- lat=205us total=404
+[alarmd] sensor->alarm latency: n=403 min=140us mean=651us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        32 ####
+[alarmd]   250-500us       311 ########################################
+[alarmd]   500-1000us       27 ###
+[alarmd]   1000-2000us      26 ###
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=298    hr=65.6 spo2=-- nibp=--/-- lat=231us total=405
+[vitalsd] SpO2 seq=75     hr=65.8 spo2=97.9 nibp=--/-- lat=193us total=406
+[vitalsd] ECG  seq=299    hr=65.7 spo2=-- nibp=--/-- lat=132us total=407
+[vitalsd] ECG  seq=300    hr=66.2 spo2=-- nibp=--/-- lat=172us total=408
+[vitalsd] ECG  seq=301    hr=64.7 spo2=-- nibp=--/-- lat=132us total=409
+[vitalsd] ECG  seq=302    hr=66.4 spo2=-- nibp=--/-- lat=178us total=410
+[vitalsd] SpO2 seq=76     hr=67.6 spo2=98.0 nibp=--/-- lat=153us total=411
+[vitalsd] ECG  seq=303    hr=65.1 spo2=-- nibp=--/-- lat=99us total=412
+[vitalsd] ECG  seq=304    hr=64.6 spo2=-- nibp=--/-- lat=229us total=413
+[vitalsd] ECG  seq=305    hr=66.1 spo2=-- nibp=--/-- lat=149us total=414
+[vitalsd] ECG  seq=306    hr=64.9 spo2=-- nibp=--/-- lat=188us total=415
+[vitalsd] SpO2 seq=77     hr=66.1 spo2=98.3 nibp=--/-- lat=143us total=416
+[vitalsd] NIBP seq=7      hr=-- spo2=-- nibp=179/120 lat=109us total=417
+[vitalsd] ECG  seq=307    hr=65.8 spo2=-- nibp=--/-- lat=184us total=418
+[vitalsd] ECG  seq=308    hr=66.8 spo2=-- nibp=--/-- lat=229us total=419
+[vitalsd] ECG  seq=309    hr=67.4 spo2=-- nibp=--/-- lat=201us total=420
+[vitalsd] ECG  seq=310    hr=65.2 spo2=-- nibp=--/-- lat=218us total=421
+[vitalsd] SpO2 seq=78     hr=67.5 spo2=98.2 nibp=--/-- lat=208us total=422
+[vitalsd] ECG  seq=311    hr=64.8 spo2=-- nibp=--/-- lat=158us total=423
+[vitalsd] ECG  seq=312    hr=65.3 spo2=-- nibp=--/-- lat=195us total=424
+[vitalsd] ECG  seq=313    hr=65.3 spo2=-- nibp=--/-- lat=170us total=425
+[vitalsd] ECG  seq=314    hr=64.7 spo2=-- nibp=--/-- lat=174us total=426
+[watchdog] (+ 136.04s) status: vitalsd=up(pid 688144, restarts 1) | alarmd=up(pid 700435, restarts 2) | ecg=up(pid 700436, restarts 2) | spo2=up(pid 700437, restarts 2)
+[vitalsd] SpO2 seq=79     hr=66.7 spo2=97.9 nibp=--/-- lat=141us total=427
+[vitalsd] ECG  seq=315    hr=64.6 spo2=-- nibp=--/-- lat=162us total=428
+[vitalsd] ECG  seq=316    hr=65.0 spo2=-- nibp=--/-- lat=201us total=429
+[vitalsd] ECG  seq=317    hr=67.8 spo2=-- nibp=--/-- lat=187us total=430
+[alarmd] sensor->alarm latency: n=429 min=140us mean=634us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        34 ####
+[alarmd]   250-500us       334 ########################################
+[alarmd]   500-1000us       27 ###
+[alarmd]   1000-2000us      27 ###
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=318    hr=66.3 spo2=-- nibp=--/-- lat=161us total=431
+[vitalsd] SpO2 seq=80     hr=66.4 spo2=98.2 nibp=--/-- lat=137us total=432
+[vitalsd] ECG  seq=319    hr=66.7 spo2=-- nibp=--/-- lat=110us total=433
+[vitalsd] ECG  seq=320    hr=67.3 spo2=-- nibp=--/-- lat=194us total=434
+[vitalsd] ECG  seq=321    hr=66.2 spo2=-- nibp=--/-- lat=155us total=435
+[vitalsd] ECG  seq=322    hr=65.6 spo2=-- nibp=--/-- lat=211us total=436
+[vitalsd] SpO2 seq=81     hr=67.6 spo2=97.9 nibp=--/-- lat=150us total=437
+[vitalsd] ECG  seq=323    hr=68.2 spo2=-- nibp=--/-- lat=162us total=438
+[vitalsd] ECG  seq=324    hr=66.3 spo2=-- nibp=--/-- lat=171us total=439
+[vitalsd] ECG  seq=325    hr=67.5 spo2=-- nibp=--/-- lat=185us total=440
+[vitalsd] ECG  seq=326    hr=68.4 spo2=-- nibp=--/-- lat=180us total=441
+[vitalsd] SpO2 seq=82     hr=67.6 spo2=98.3 nibp=--/-- lat=150us total=442
+[vitalsd] NIBP seq=8      hr=-- spo2=-- nibp=192/127 lat=85us total=443
+[vitalsd] ECG  seq=327    hr=65.8 spo2=-- nibp=--/-- lat=205us total=444
+[vitalsd] ECG  seq=328    hr=67.6 spo2=-- nibp=--/-- lat=203us total=445
+[vitalsd] ECG  seq=329    hr=67.9 spo2=-- nibp=--/-- lat=199us total=446
+[vitalsd] ECG  seq=330    hr=68.5 spo2=-- nibp=--/-- lat=207us total=447
+[vitalsd] SpO2 seq=83     hr=67.0 spo2=97.9 nibp=--/-- lat=166us total=448
+[vitalsd] ECG  seq=331    hr=66.7 spo2=-- nibp=--/-- lat=149us total=449
+[vitalsd] ECG  seq=332    hr=68.0 spo2=-- nibp=--/-- lat=191us total=450
+[vitalsd] ECG  seq=333    hr=68.6 spo2=-- nibp=--/-- lat=177us total=451
+[vitalsd] ECG  seq=334    hr=68.5 spo2=-- nibp=--/-- lat=186us total=452
+[vitalsd] SpO2 seq=84     hr=68.1 spo2=98.0 nibp=--/-- lat=150us total=453
+[vitalsd] ECG  seq=335    hr=69.7 spo2=-- nibp=--/-- lat=201us total=454
+[vitalsd] ECG  seq=336    hr=67.6 spo2=-- nibp=--/-- lat=179us total=455
+[vitalsd] ECG  seq=337    hr=69.3 spo2=-- nibp=--/-- lat=200us total=456
+[alarmd] sensor->alarm latency: n=455 min=140us mean=617us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        36 ####
+[alarmd]   250-500us       358 ########################################
+[alarmd]   500-1000us       27 ###
+[alarmd]   1000-2000us      27 ###
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=338    hr=68.2 spo2=-- nibp=--/-- lat=188us total=457
+[vitalsd] SpO2 seq=85     hr=69.0 spo2=98.3 nibp=--/-- lat=109us total=458
+[vitalsd] ECG  seq=339    hr=67.9 spo2=-- nibp=--/-- lat=169us total=459
+[vitalsd] ECG  seq=340    hr=69.1 spo2=-- nibp=--/-- lat=242us total=460
+[vitalsd] ECG  seq=341    hr=70.9 spo2=-- nibp=--/-- lat=210us total=461
+[vitalsd] ECG  seq=342    hr=70.9 spo2=-- nibp=--/-- lat=160us total=462
+[vitalsd] SpO2 seq=86     hr=69.7 spo2=98.3 nibp=--/-- lat=148us total=463
+[vitalsd] ECG  seq=343    hr=71.5 spo2=-- nibp=--/-- lat=190us total=464
+[vitalsd] ECG  seq=344    hr=69.2 spo2=-- nibp=--/-- lat=168us total=465
+[vitalsd] ECG  seq=345    hr=71.4 spo2=-- nibp=--/-- lat=165us total=466
+[vitalsd] ECG  seq=346    hr=71.1 spo2=-- nibp=--/-- lat=147us total=467
+[vitalsd] SpO2 seq=87     hr=69.7 spo2=98.3 nibp=--/-- lat=148us total=468
+[vitalsd] NIBP seq=9      hr=-- spo2=-- nibp=197/129 lat=103us total=469
+[alarmd] *** ALARM CRITICAL: NIBPsys=197 mmHg (limit >180 mmHg) sensor=NIBP seq=9 lat=198us ***
+[alarmd] *** ALARM CRITICAL: NIBPdia=129 mmHg (limit >120 mmHg) sensor=NIBP seq=9 lat=198us ***
+[vitalsd] ECG  seq=347    hr=71.1 spo2=-- nibp=--/-- lat=214us total=470
+[vitalsd] ECG  seq=348    hr=72.5 spo2=-- nibp=--/-- lat=204us total=471
+[vitalsd] ECG  seq=349    hr=71.9 spo2=-- nibp=--/-- lat=200us total=472
+[vitalsd] ECG  seq=350    hr=73.1 spo2=-- nibp=--/-- lat=204us total=473
+[vitalsd] SpO2 seq=88     hr=71.3 spo2=97.9 nibp=--/-- lat=178us total=474
+[vitalsd] ECG  seq=351    hr=71.1 spo2=-- nibp=--/-- lat=230us total=475
+[vitalsd] ECG  seq=352    hr=72.5 spo2=-- nibp=--/-- lat=196us total=476
+[vitalsd] ECG  seq=353    hr=72.2 spo2=-- nibp=--/-- lat=166us total=477
+[vitalsd] ECG  seq=354    hr=73.1 spo2=-- nibp=--/-- lat=153us total=478
+[vitalsd] SpO2 seq=89     hr=71.5 spo2=98.0 nibp=--/-- lat=109us total=479
+[vitalsd] ECG  seq=355    hr=73.8 spo2=-- nibp=--/-- lat=123us total=480
+[vitalsd] ECG  seq=356    hr=71.6 spo2=-- nibp=--/-- lat=140us total=481
+[vitalsd] ECG  seq=357    hr=74.0 spo2=-- nibp=--/-- lat=146us total=482
+[alarmd] sensor->alarm latency: n=481 min=140us mean=603us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        39 ####
+[alarmd]   250-500us       380 ########################################
+[alarmd]   500-1000us       27 ##
+[alarmd]   1000-2000us      28 ##
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=358    hr=72.9 spo2=-- nibp=--/-- lat=168us total=483
+[vitalsd] SpO2 seq=90     hr=71.9 spo2=98.5 nibp=--/-- lat=143us total=484
+[vitalsd] ECG  seq=359    hr=72.1 spo2=-- nibp=--/-- lat=127us total=485
+[vitalsd] ECG  seq=360    hr=74.9 spo2=-- nibp=--/-- lat=147us total=486
+[vitalsd] ECG  seq=361    hr=74.4 spo2=-- nibp=--/-- lat=178us total=487
+[vitalsd] ECG  seq=362    hr=73.6 spo2=-- nibp=--/-- lat=161us total=488
+[vitalsd] SpO2 seq=91     hr=73.7 spo2=98.0 nibp=--/-- lat=113us total=489
+[vitalsd] ECG  seq=363    hr=72.9 spo2=-- nibp=--/-- lat=135us total=490
+[vitalsd] ECG  seq=364    hr=74.0 spo2=-- nibp=--/-- lat=142us total=491
+[vitalsd] ECG  seq=365    hr=73.3 spo2=-- nibp=--/-- lat=175us total=492
+[vitalsd] ECG  seq=366    hr=76.3 spo2=-- nibp=--/-- lat=146us total=493
+[vitalsd] SpO2 seq=92     hr=74.8 spo2=98.4 nibp=--/-- lat=122us total=494
+[vitalsd] NIBP seq=10     hr=-- spo2=-- nibp=195/128 lat=81us total=495
+[vitalsd] ECG  seq=367    hr=76.4 spo2=-- nibp=--/-- lat=215us total=496
+[vitalsd] ECG  seq=368    hr=73.7 spo2=-- nibp=--/-- lat=139us total=497
+[vitalsd] ECG  seq=369    hr=74.4 spo2=-- nibp=--/-- lat=211us total=498
+[vitalsd] ECG  seq=370    hr=74.2 spo2=-- nibp=--/-- lat=151us total=499
+[vitalsd] SpO2 seq=93     hr=74.1 spo2=98.1 nibp=--/-- lat=152us total=500
+[vitalsd] ECG  seq=371    hr=77.1 spo2=-- nibp=--/-- lat=199us total=501
+[vitalsd] ECG  seq=372    hr=74.6 spo2=-- nibp=--/-- lat=132us total=502
+[vitalsd] ECG  seq=373    hr=75.3 spo2=-- nibp=--/-- lat=140us total=503
+[watchdog] (+ 151.07s) status: vitalsd=up(pid 688144, restarts 1) | alarmd=up(pid 700435, restarts 2) | ecg=up(pid 700436, restarts 2) | spo2=up(pid 700437, restarts 2)
+[vitalsd] ECG  seq=374    hr=75.0 spo2=-- nibp=--/-- lat=122us total=504
+[vitalsd] SpO2 seq=94     hr=75.2 spo2=98.0 nibp=--/-- lat=114us total=505
+[vitalsd] ECG  seq=375    hr=75.5 spo2=-- nibp=--/-- lat=171us total=506
+[vitalsd] ECG  seq=376    hr=77.6 spo2=-- nibp=--/-- lat=121us total=507
+[alarmd] sensor->alarm latency: n=506 min=140us mean=587us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        45 ####
+[alarmd]   250-500us       399 ########################################
+[alarmd]   500-1000us       27 ##
+[alarmd]   1000-2000us      28 ##
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=377    hr=77.1 spo2=-- nibp=--/-- lat=104us total=508
+[vitalsd] ECG  seq=378    hr=76.8 spo2=-- nibp=--/-- lat=130us total=509
+[vitalsd] SpO2 seq=95     hr=76.0 spo2=98.1 nibp=--/-- lat=110us total=510
+[vitalsd] ECG  seq=379    hr=76.9 spo2=-- nibp=--/-- lat=141us total=511
+[vitalsd] ECG  seq=380    hr=76.0 spo2=-- nibp=--/-- lat=123us total=512
+[vitalsd] ECG  seq=381    hr=77.7 spo2=-- nibp=--/-- lat=183us total=513
+[vitalsd] ECG  seq=382    hr=76.5 spo2=-- nibp=--/-- lat=131us total=514
+[vitalsd] SpO2 seq=96     hr=76.0 spo2=97.9 nibp=--/-- lat=124us total=515
+[vitalsd] ECG  seq=383    hr=77.4 spo2=-- nibp=--/-- lat=197us total=516
+[vitalsd] ECG  seq=384    hr=77.0 spo2=-- nibp=--/-- lat=144us total=517
+[vitalsd] ECG  seq=385    hr=79.0 spo2=-- nibp=--/-- lat=158us total=518
+[vitalsd] ECG  seq=386    hr=77.3 spo2=-- nibp=--/-- lat=156us total=519
+[vitalsd] NIBP seq=11     hr=-- spo2=-- nibp=193/127 lat=101us total=520
+[sensor_sim] nibp done (12 readings)
+[vitalsd] SpO2 seq=97     hr=77.1 spo2=98.0 nibp=--/-- lat=361us total=521
+# 
+# [vitalsd] ECG  seq=387    hr=76.9 spo2=-- nibp=--/-- lat=217us total=522
+[vitalsd] ECG  seq=388    hr=79.0 spo2=-- nibp=--/-- lat=185us total=523
+[vitalsd] ECG  seq=389    hr=78.1 spo2=-- nibp=--/-- lat=196us total=524
+[vitalsd] ECG  seq=390    hr=77.2 spo2=-- nibp=--/-- lat=184us total=525
+[vitalsd] SpO2 seq=98     hr=75.2 spo2=97.6 nibp=--/-- lat=106us total=526
+[vitalsd] ECG  seq=391    hr=79.3 spo2=-- nibp=--/-- lat=220us total=527
+[vitalsd] ECG  seq=392    hr=76.4 spo2=-- nibp=--/-- lat=188us total=528
+[vitalsd] ECG  seq=393    hr=78.6 spo2=-- nibp=--/-- lat=140us total=529
+[vitalsd] ECG  seq=394    hr=76.4 spo2=-- nibp=--/-- lat=127us total=530
+[vitalsd] SpO2 seq=99     hr=77.3 spo2=97.8 nibp=--/-- lat=95us total=531
+[vitalsd] ECG  seq=395    hr=77.1 spo2=-- nibp=--/-- lat=190us total=532
+[vitalsd] ECG  seq=396    hr=77.0 spo2=-- nibp=--/-- lat=118us total=533
+[alarmd] sensor->alarm latency: n=532 min=140us mean=573us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        53 #####
+[alarmd]   250-500us       417 ########################################
+[alarmd]   500-1000us       27 ##
+[alarmd]   1000-2000us      28 ##
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[vitalsd] ECG  seq=397    hr=78.1 spo2=-- nibp=--/-- lat=152us total=534
+[vitalsd] ECG  seq=398    hr=77.8 spo2=-- nibp=--/-- lat=125us total=535
+[vitalsd] SpO2 seq=100    hr=77.2 spo2=98.0 nibp=--/-- lat=76us total=536
+[vitalsd] ECG  seq=399    hr=77.3 spo2=-- nibp=--/-- lat=177us total=537
+[vitalsd] ECG  seq=400    hr=79.4 spo2=-- nibp=--/-- lat=131us total=538
+[vitalsd] ECG  seq=401    hr=77.0 spo2=-- nibp=--/-- lat=211us total=539
+[vitalsd] ECG  seq=402    hr=78.6 spo2=-- nibp=--/-- lat=214us total=540
+[vitalsd] SpO2 seq=101    hr=75.6 spo2=97.3 nibp=--/-- lat=109us total=541
+[vitalsd] ECG  seq=403    hr=78.6 spo2=-- nibp=--/-- lat=222us total=542
+[vitalsd] ECG  seq=404    hr=77.8 spo2=-- nibp=--/-- lat=159us total=543
+[vitalsd] ECG  seq=405    hr=77.9 spo2=-- nibp=--/-- lat=337us total=544
+[vitalsd] SpO2 seq=102    hr=75.4 spo2=97.6 nibp=--/-- lat=153us total=545
+[vitalsd] ECG  seq=406    hr=76.7 spo2=-- nibp=--/-- lat=74us total=546
+[vitalsd] ECG  seq=407    hr=76.5 spo2=-- nibp=--/-- lat=205us total=547
+[vitalsd] ECG  seq=408    hr=77.4 spo2=-- nibp=--/-- lat=205us total=548
+[vitalsd] ECG  seq=409    hr=76.3 spo2=-- nibp=--/-- lat=228us total=549
+[vitalsd] SpO2 seq=103    hr=75.7 spo2=97.4 nibp=--/-- lat=165us total=550
+[vitalsd] ECG  seq=410    hr=76.9 spo2=-- nibp=--/-- lat=139us total=551
+[vitalsd] ECG  seq=411    hr=77.7 spo2=-- nibp=--/-- lat=229us total=552
+slay watchdogd
+[watchdog] 10:46:32.975 (+ 160.46s) watchdog stopping - shutting the pipeline down
+# 
+# [alarmd] supervisor stopping - 551 readings evaluated, alarms raised: HR=0 SpO2=0 NIBPsys=2 NIBPdia=2
+[alarmd] sensor->alarm latency: n=551 min=140us mean=566us max=54382us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us        57 #####
+[alarmd]   250-500us       430 ########################################
+[alarmd]   500-1000us       28 ##
+[alarmd]   1000-2000us      29 ##
+[alarmd]   2000-5000us       5 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         2 
+[watchdog] summary: vitalsd restarts=1 alarmd restarts=2 ecg restarts=2 spo2 restarts=2 - total supervised runtime 160.9s

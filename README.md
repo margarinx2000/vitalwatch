@@ -65,7 +65,8 @@ Working today (verified on QNX 8.0 under QEMU, x86_64):
 
 The bring-up is written up as a codelab — see
 [CODELAB.md](CODELAB.md), *"Zero to a QNX resource manager under
-QEMU"*. Roadmap: public repo / Devpost → demo video.
+QEMU"*. On-target run logs are kept in `docs/evidence/`. Next:
+demo video and the Devpost submission (target 14 Dec 2026).
 
 ## Evidence of QNX use
 
@@ -89,6 +90,10 @@ QEMU"*. Roadmap: public repo / Devpost → demo video.
   `src/vwdash.c`.
 - Built with the QNX SDP 8.0 toolchain (`qcc -Vgcc_ntox86_64`), baked
   into a `mkqnximage` QEMU system image — `Makefile`, `vm/`.
+- Measured on target, logs kept in `docs/evidence/` (latency chart in
+  `docs/latency-chart.svg`): the full alarm lifecycle, watchdog
+  fault-injection recoveries, dashboard frames, and a 6 Dec 2026
+  hardening re-run of the whole supervised pipeline.
 
 ## Build & run
 

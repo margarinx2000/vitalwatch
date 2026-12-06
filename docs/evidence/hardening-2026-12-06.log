@@ -1,0 +1,3651 @@
+uname -a
+QNX vitalwatch 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# /data/vitalwatch/watchdogd ecg=tachy spo2 nibp &
+[1] 618498
+# [watchdog] 03:10:10.942 (+   0.01s) VitalWatch watchdog up (pid 618498, SCHED_FIFO prio 51) - supervising 5 components, tick 500 ms
+[watchdog] 03:10:10.965 (+   0.03s) started vitalsd -> pid 622608
+[vitalsd] vitals ring up at /dev/shmem/vitals_ring (256 entries)
+[vitalsd] watchdog heartbeat on (slot 0)
+[vitalsd] /dev/vitals resource manager up (pid 622608)
+[watchdog] 03:10:11.083 (+   0.15s) started alarmd -> pid 622611
+[watchdog] 03:10:11.116 (+   0.18s) started sensor ecg -> pid 622612
+[watchdog] 03:10:11.152 (+   0.22s) started sensor spo2 -> pid 622613
+[sensor_sim] ecg -> /dev/vitals, continuous at 4.0 Hz, scenario=tachy
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=482us total=1
+[sensor_sim] spo2 -> /dev/vitals, continuous at 1.0 Hz
+[vitalsd] SpO2 seq=0      hr=71.2 spo2=97.2 nibp=--/-- lat=204us total=2
+[watchdog] 03:10:11.199 (+   0.26s) started sensor nibp -> pid 622614
+[watchdog] 03:10:11.200 (+   0.26s) pipeline up - fault-inject with: fault_inject kill|stall <vitalsd|alarmd|ecg|spo2|nibp>
+[alarmd] VitalWatch alarm supervisor (pid 622611, SCHED_FIFO prio 50)
+[vitalsd] subscriber #0 registered (pid 622611, pulse code 1)
+[alarmd] subscribed to /dev/vitals stream (ring + pulse notification)
+[alarmd] watchdog heartbeat on (slot 1)
+[alarmd] supervisor live - rules: HR 40-150 (warn 50-120) bpm, SpO2 >=88 (warn <94) %, NIBP sys 70-180 (warn 90-140), dia 40-120 (warn 50-90) mmHg; confirm=2 readings
+[sensor_sim] nibp -> /dev/vitals, continuous at 0.2 Hz
+[vitalsd] NIBP seq=0      hr=-- spo2=-- nibp=119/79 lat=190us total=3
+[vitalsd] ECG  seq=1      hr=79.0 spo2=-- nibp=--/-- lat=245us total=4
+[vitalsd] ECG  seq=2      hr=85.2 spo2=-- nibp=--/-- lat=210us total=5
+[vitalsd] ECG  seq=3      hr=91.7 spo2=-- nibp=--/-- lat=287us total=6
+[vitalsd] ECG  seq=4      hr=100.3 spo2=-- nibp=--/-- lat=216us total=7
+[vitalsd] SpO2 seq=1      hr=73.2 spo2=97.7 nibp=--/-- lat=168us total=8
+[vitalsd] ECG  seq=5      hr=105.6 spo2=-- nibp=--/-- lat=355us total=9
+[vitalsd] ECG  seq=6      hr=114.4 spo2=-- nibp=--/-- lat=274us total=10
+[vitalsd] ECG  seq=7      hr=119.8 spo2=-- nibp=--/-- lat=229us total=11
+[vitalsd] ECG  seq=8      hr=128.8 spo2=-- nibp=--/-- lat=219us total=12
+[vitalsd] SpO2 seq=2      hr=73.6 spo2=97.8 nibp=--/-- lat=230us total=13
+[vitalsd] ECG  seq=9      hr=135.6 spo2=-- nibp=--/-- lat=216us total=14
+[vitalsd] ECG  seq=10     hr=140.6 spo2=-- nibp=--/-- lat=237us total=15
+[alarmd] *** ALARM WARNING: HR=140.6 bpm (limit >120 bpm) sensor=ECG seq=10 lat=410us ***
+[vitalsd] ECG  seq=11     hr=149.2 spo2=-- nibp=--/-- lat=279us total=16
+[vitalsd] ECG  seq=12     hr=154.5 spo2=-- nibp=--/-- lat=231us total=17
+[vitalsd] SpO2 seq=3      hr=73.4 spo2=98.0 nibp=--/-- lat=139us total=18
+[vitalsd] ECG  seq=13     hr=162.6 spo2=-- nibp=--/-- lat=216us total=19
+[vitalsd] ECG  seq=14     hr=168.0 spo2=-- nibp=--/-- lat=212us total=20
+[alarmd] *** ALARM CRITICAL: HR=168.0 bpm (limit >150 bpm) sensor=ECG seq=14 lat=481us ***
+[vitalsd] ECG  seq=15     hr=169.4 spo2=-- nibp=--/-- lat=212us total=21
+[vitalsd] ECG  seq=16     hr=168.2 spo2=-- nibp=--/-- lat=221us total=22
+[vitalsd] SpO2 seq=4      hr=74.1 spo2=97.6 nibp=--/-- lat=135us total=23
+[vitalsd] ECG  seq=17     hr=169.0 spo2=-- nibp=--/-- lat=254us total=24
+[vitalsd] ECG  seq=18     hr=166.5 spo2=-- nibp=--/-- lat=298us total=25
+[vitalsd] ECG  seq=19     hr=169.5 spo2=-- nibp=--/-- lat=267us total=26
+[vitalsd] SpO2 seq=5      hr=74.4 spo2=97.7 nibp=--/-- lat=221us total=27
+[alarmd] sensor->alarm latency: n=25 min=306us mean=500us max=1256us
+[vitalsd] ECG  seq=20     hr=167.8 spo2=-- nibp=--/-- lat=93us total=28
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        18 ########################################
+[alarmd]   500-1000us        6 #############
+[alarmd]   1000-2000us       1 ##
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=1      hr=-- spo2=-- nibp=119/80 lat=217us total=29
+[vitalsd] ECG  seq=21     hr=168.6 spo2=-- nibp=--/-- lat=216us total=30
+[vitalsd] ECG  seq=22     hr=167.4 spo2=-- nibp=--/-- lat=127us total=31
+[vitalsd] ECG  seq=23     hr=166.8 spo2=-- nibp=--/-- lat=217us total=32
+[vitalsd] SpO2 seq=6      hr=75.4 spo2=98.2 nibp=--/-- lat=222us total=33
+[vitalsd] ECG  seq=24     hr=169.5 spo2=-- nibp=--/-- lat=97us total=34
+[vitalsd] ECG  seq=25     hr=168.5 spo2=-- nibp=--/-- lat=219us total=35
+[vitalsd] ECG  seq=26     hr=169.0 spo2=-- nibp=--/-- lat=132us total=36
+[vitalsd] ECG  seq=27     hr=168.4 spo2=-- nibp=--/-- lat=215us total=37
+[vitalsd] SpO2 seq=7      hr=74.9 spo2=97.6 nibp=--/-- lat=220us total=38
+[vitalsd] ECG  seq=28     hr=168.5 spo2=-- nibp=--/-- lat=80us total=39
+[vitalsd] ECG  seq=29     hr=169.3 spo2=-- nibp=--/-- lat=215us total=40
+[vitalsd] ECG  seq=30     hr=167.0 spo2=-- nibp=--/-- lat=142us total=41
+[vitalsd] ECG  seq=31     hr=167.4 spo2=-- nibp=--/-- lat=246us total=42
+[vitalsd] SpO2 seq=8      hr=75.1 spo2=98.0 nibp=--/-- lat=219us total=43
+[vitalsd] ECG  seq=32     hr=166.9 spo2=-- nibp=--/-- lat=153us total=44
+[vitalsd] ECG  seq=33     hr=167.9 spo2=-- nibp=--/-- lat=245us total=45
+[vitalsd] ECG  seq=34     hr=169.0 spo2=-- nibp=--/-- lat=260us total=46
+[vitalsd] ECG  seq=35     hr=166.7 spo2=-- nibp=--/-- lat=276us total=47
+[vitalsd] SpO2 seq=9      hr=77.4 spo2=98.3 nibp=--/-- lat=252us total=48
+[vitalsd] ECG  seq=36     hr=166.7 spo2=-- nibp=--/-- lat=147us total=49
+[vitalsd] ECG  seq=37     hr=166.8 spo2=-- nibp=--/-- lat=214us total=50
+[vitalsd] ECG  seq=38     hr=167.2 spo2=-- nibp=--/-- lat=229us total=51
+[vitalsd] ECG  seq=39     hr=168.6 spo2=-- nibp=--/-- lat=238us total=52
+[alarmd] sensor->alarm latency: n=50 min=166us mean=524us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 ##
+[alarmd]   250-500us        38 ########################################
+[alarmd]   500-1000us        7 #######
+[alarmd]   1000-2000us       2 ##
+[alarmd]   2000-5000us       1 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=10     hr=75.9 spo2=98.1 nibp=--/-- lat=144us total=53
+[vitalsd] ECG  seq=40     hr=167.4 spo2=-- nibp=--/-- lat=163us total=54
+[vitalsd] NIBP seq=2      hr=-- spo2=-- nibp=120/79 lat=112us total=55
+[vitalsd] ECG  seq=41     hr=168.0 spo2=-- nibp=--/-- lat=269us total=56
+[vitalsd] ECG  seq=42     hr=169.4 spo2=-- nibp=--/-- lat=215us total=57
+[vitalsd] ECG  seq=43     hr=167.1 spo2=-- nibp=--/-- lat=187us total=58
+[vitalsd] SpO2 seq=11     hr=77.4 spo2=98.1 nibp=--/-- lat=213us total=59
+[vitalsd] ECG  seq=44     hr=166.8 spo2=-- nibp=--/-- lat=302us total=60
+[vitalsd] ECG  seq=45     hr=168.2 spo2=-- nibp=--/-- lat=216us total=61
+[vitalsd] ECG  seq=46     hr=169.2 spo2=-- nibp=--/-- lat=195us total=62
+[vitalsd] ECG  seq=47     hr=166.7 spo2=-- nibp=--/-- lat=184us total=63
+[vitalsd] SpO2 seq=12     hr=75.9 spo2=98.4 nibp=--/-- lat=218us total=64
+[vitalsd] ECG  seq=48     hr=169.1 spo2=-- nibp=--/-- lat=203us total=65
+[vitalsd] ECG  seq=49     hr=167.1 spo2=-- nibp=--/-- lat=267us total=66
+[vitalsd] ECG  seq=50     hr=169.4 spo2=-- nibp=--/-- lat=205us total=67
+[vitalsd] ECG  seq=51     hr=168.2 spo2=-- nibp=--/-- lat=243us total=68
+[vitalsd] SpO2 seq=13     hr=75.1 spo2=98.4 nibp=--/-- lat=201us total=69
+[vitalsd] ECG  seq=52     hr=168.7 spo2=-- nibp=--/-- lat=185us total=70
+[vitalsd] ECG  seq=53     hr=167.2 spo2=-- nibp=--/-- lat=231us total=71
+[vitalsd] ECG  seq=54     hr=169.2 spo2=-- nibp=--/-- lat=251us total=72
+[vitalsd] ECG  seq=55     hr=166.5 spo2=-- nibp=--/-- lat=197us total=73
+[vitalsd] SpO2 seq=14     hr=76.8 spo2=98.5 nibp=--/-- lat=215us total=74
+[vitalsd] ECG  seq=56     hr=168.3 spo2=-- nibp=--/-- lat=182us total=75
+[vitalsd] ECG  seq=57     hr=167.9 spo2=-- nibp=--/-- lat=212us total=76
+[vitalsd] ECG  seq=58     hr=166.5 spo2=-- nibp=--/-- lat=198us total=77
+[vitalsd] ECG  seq=59     hr=166.8 spo2=-- nibp=--/-- lat=201us total=78
+[alarmd] sensor->alarm latency: n=76 min=166us mean=486us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         3 #
+[alarmd]   250-500us        62 ########################################
+[alarmd]   500-1000us        7 ####
+[alarmd]   1000-2000us       3 #
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=15     hr=75.0 spo2=98.2 nibp=--/-- lat=156us total=79
+[watchdog] (+  15.31s) status: vitalsd=up(pid 622608, restarts 0) | alarmd=up(pid 622611, restarts 0) | ecg=up(pid 622612, restarts 0) | spo2=up(pid 622613, restarts 0) | nibp=up(pid 622614, restarts 0)
+[vitalsd] NIBP seq=3      hr=-- spo2=-- nibp=122/79 lat=163us total=80
+[vitalsd] ECG  seq=60     hr=168.9 spo2=-- nibp=--/-- lat=143us total=81
+[vitalsd] ECG  seq=61     hr=168.6 spo2=-- nibp=--/-- lat=258us total=82
+[vitalsd] ECG  seq=62     hr=168.7 spo2=-- nibp=--/-- lat=229us total=83
+[vitalsd] ECG  seq=63     hr=168.2 spo2=-- nibp=--/-- lat=223us total=84
+[vitalsd] SpO2 seq=16     hr=75.6 spo2=97.9 nibp=--/-- lat=182us total=85
+[vitalsd] ECG  seq=64     hr=168.9 spo2=-- nibp=--/-- lat=210us total=86
+[vitalsd] ECG  seq=65     hr=168.0 spo2=-- nibp=--/-- lat=260us total=87
+[vitalsd] ECG  seq=66     hr=168.7 spo2=-- nibp=--/-- lat=213us total=88
+[vitalsd] ECG  seq=67     hr=167.6 spo2=-- nibp=--/-- lat=241us total=89
+[vitalsd] SpO2 seq=17     hr=74.1 spo2=98.2 nibp=--/-- lat=231us total=90
+[vitalsd] ECG  seq=68     hr=166.7 spo2=-- nibp=--/-- lat=228us total=91
+[vitalsd] ECG  seq=69     hr=166.8 spo2=-- nibp=--/-- lat=208us total=92
+[vitalsd] ECG  seq=70     hr=169.5 spo2=-- nibp=--/-- lat=221us total=93
+[vitalsd] ECG  seq=71     hr=167.3 spo2=-- nibp=--/-- lat=220us total=94
+[vitalsd] SpO2 seq=18     hr=75.0 spo2=98.4 nibp=--/-- lat=204us total=95
+[vitalsd] ECG  seq=72     hr=166.5 spo2=-- nibp=--/-- lat=240us total=96
+[vitalsd] ECG  seq=73     hr=168.9 spo2=-- nibp=--/-- lat=259us total=97
+[vitalsd] ECG  seq=74     hr=167.9 spo2=-- nibp=--/-- lat=215us total=98
+[vitalsd] ECG  seq=75     hr=169.4 spo2=-- nibp=--/-- lat=203us total=99
+[vitalsd] SpO2 seq=19     hr=73.0 spo2=98.0 nibp=--/-- lat=219us total=100
+[vitalsd] ECG  seq=76     hr=168.5 spo2=-- nibp=--/-- lat=180us total=101
+[vitalsd] ECG  seq=77     hr=167.0 spo2=-- nibp=--/-- lat=218us total=102
+[vitalsd] ECG  seq=78     hr=168.7 spo2=-- nibp=--/-- lat=205us total=103
+[vitalsd] ECG  seq=79     hr=169.0 spo2=-- nibp=--/-- lat=220us total=104
+[alarmd] sensor->alarm latency: n=102 min=166us mean=468us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         3 #
+[alarmd]   250-500us        86 ########################################
+[alarmd]   500-1000us        9 ####
+[alarmd]   1000-2000us       3 #
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=20     hr=73.2 spo2=98.2 nibp=--/-- lat=189us total=105
+[vitalsd] NIBP seq=4      hr=-- spo2=-- nibp=120/80 lat=125us total=106
+[vitalsd] ECG  seq=80     hr=168.9 spo2=-- nibp=--/-- lat=195us total=107
+[vitalsd] ECG  seq=81     hr=166.7 spo2=-- nibp=--/-- lat=267us total=108
+[vitalsd] ECG  seq=82     hr=166.5 spo2=-- nibp=--/-- lat=227us total=109
+[vitalsd] ECG  seq=83     hr=167.4 spo2=-- nibp=--/-- lat=234us total=110
+[vitalsd] SpO2 seq=21     hr=71.1 spo2=98.5 nibp=--/-- lat=316us total=111
+[vitalsd] ECG  seq=84     hr=168.3 spo2=-- nibp=--/-- lat=192us total=112
+[vitalsd] ECG  seq=85     hr=168.7 spo2=-- nibp=--/-- lat=222us total=113
+[vitalsd] ECG  seq=86     hr=168.5 spo2=-- nibp=--/-- lat=222us total=114
+[vitalsd] ECG  seq=87     hr=168.3 spo2=-- nibp=--/-- lat=217us total=115
+[vitalsd] SpO2 seq=22     hr=72.3 spo2=98.0 nibp=--/-- lat=217us total=116
+[vitalsd] ECG  seq=88     hr=167.7 spo2=-- nibp=--/-- lat=143us total=117
+[vitalsd] ECG  seq=89     hr=168.3 spo2=-- nibp=--/-- lat=226us total=118
+[vitalsd] ECG  seq=90     hr=169.0 spo2=-- nibp=--/-- lat=242us total=119
+[vitalsd] ECG  seq=91     hr=166.8 spo2=-- nibp=--/-- lat=213us total=120
+[vitalsd] SpO2 seq=23     hr=69.5 spo2=98.1 nibp=--/-- lat=280us total=121
+[vitalsd] ECG  seq=92     hr=169.1 spo2=-- nibp=--/-- lat=250us total=122
+[vitalsd] ECG  seq=93     hr=167.2 spo2=-- nibp=--/-- lat=210us total=123
+[vitalsd] ECG  seq=94     hr=166.8 spo2=-- nibp=--/-- lat=201us total=124
+[vitalsd] ECG  seq=95     hr=166.6 spo2=-- nibp=--/-- lat=234us total=125
+[vitalsd] SpO2 seq=24     hr=70.9 spo2=97.9 nibp=--/-- lat=219us total=126
+[vitalsd] ECG  seq=96     hr=167.3 spo2=-- nibp=--/-- lat=215us total=127
+[vitalsd] ECG  seq=97     hr=166.6 spo2=-- nibp=--/-- lat=227us total=128
+[vitalsd] ECG  seq=98     hr=167.8 spo2=-- nibp=--/-- lat=257us total=129
+[vitalsd] ECG  seq=99     hr=168.7 spo2=-- nibp=--/-- lat=249us total=130
+[alarmd] sensor->alarm latency: n=128 min=166us mean=462us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         3 #
+[alarmd]   250-500us       109 ########################################
+[alarmd]   500-1000us       12 ####
+[alarmd]   1000-2000us       3 #
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=25     hr=70.0 spo2=98.2 nibp=--/-- lat=229us total=131
+[vitalsd] NIBP seq=5      hr=-- spo2=-- nibp=120/79 lat=126us total=132
+[vitalsd] ECG  seq=100    hr=169.4 spo2=-- nibp=--/-- lat=207us total=133
+[vitalsd] ECG  seq=101    hr=168.6 spo2=-- nibp=--/-- lat=224us total=134
+[vitalsd] ECG  seq=102    hr=166.8 spo2=-- nibp=--/-- lat=256us total=135
+[vitalsd] ECG  seq=103    hr=166.5 spo2=-- nibp=--/-- lat=270us total=136
+[vitalsd] SpO2 seq=26     hr=69.8 spo2=98.2 nibp=--/-- lat=215us total=137
+[vitalsd] ECG  seq=104    hr=168.2 spo2=-- nibp=--/-- lat=208us total=138
+[vitalsd] ECG  seq=105    hr=168.7 spo2=-- nibp=--/-- lat=220us total=139
+[vitalsd] ECG  seq=106    hr=167.2 spo2=-- nibp=--/-- lat=213us total=140
+[vitalsd] ECG  seq=107    hr=167.7 spo2=-- nibp=--/-- lat=252us total=141
+[vitalsd] SpO2 seq=27     hr=68.1 spo2=97.9 nibp=--/-- lat=207us total=142
+[vitalsd] ECG  seq=108    hr=168.7 spo2=-- nibp=--/-- lat=240us total=143
+[vitalsd] ECG  seq=109    hr=167.5 spo2=-- nibp=--/-- lat=250us total=144
+[vitalsd] ECG  seq=110    hr=169.1 spo2=-- nibp=--/-- lat=255us total=145
+[vitalsd] ECG  seq=111    hr=166.6 spo2=-- nibp=--/-- lat=214us total=146
+[vitalsd] SpO2 seq=28     hr=67.1 spo2=98.1 nibp=--/-- lat=245us total=147
+[vitalsd] ECG  seq=112    hr=166.8 spo2=-- nibp=--/-- lat=211us total=148
+[vitalsd] ECG  seq=113    hr=169.0 spo2=-- nibp=--/-- lat=265us total=149
+[vitalsd] ECG  seq=114    hr=169.2 spo2=-- nibp=--/-- lat=221us total=150
+[vitalsd] ECG  seq=115    hr=167.8 spo2=-- nibp=--/-- lat=289us total=151
+[vitalsd] SpO2 seq=29     hr=66.8 spo2=97.7 nibp=--/-- lat=219us total=152
+[vitalsd] ECG  seq=116    hr=168.1 spo2=-- nibp=--/-- lat=225us total=153
+[vitalsd] ECG  seq=117    hr=167.8 spo2=-- nibp=--/-- lat=239us total=154
+[vitalsd] ECG  seq=118    hr=168.9 spo2=-- nibp=--/-- lat=214us total=155
+[vitalsd] ECG  seq=119    hr=167.1 spo2=-- nibp=--/-- lat=195us total=156
+[alarmd] sensor->alarm latency: n=154 min=166us mean=459us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         3 
+[alarmd]   250-500us       133 ########################################
+[alarmd]   500-1000us       13 ###
+[alarmd]   1000-2000us       4 #
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=30     hr=66.0 spo2=97.9 nibp=--/-- lat=214us total=157
+[vitalsd] NIBP seq=6      hr=-- spo2=-- nibp=117/78 lat=148us total=158
+[watchdog] (+  30.35s) status: vitalsd=up(pid 622608, restarts 0) | alarmd=up(pid 622611, restarts 0) | ecg=up(pid 622612, restarts 0) | spo2=up(pid 622613, restarts 0) | nibp=up(pid 622614, restarts 0)
+[vitalsd] ECG  seq=120    hr=169.2 spo2=-- nibp=--/-- lat=202us total=159
+[vitalsd] ECG  seq=121    hr=168.3 spo2=-- nibp=--/-- lat=213us total=160
+[vitalsd] ECG  seq=122    hr=168.7 spo2=-- nibp=--/-- lat=222us total=161
+[vitalsd] ECG  seq=123    hr=166.9 spo2=-- nibp=--/-- lat=205us total=162
+[vitalsd] SpO2 seq=31     hr=67.6 spo2=97.4 nibp=--/-- lat=228us total=163
+[vitalsd] ECG  seq=124    hr=168.4 spo2=-- nibp=--/-- lat=228us total=164
+[vitalsd] ECG  seq=125    hr=169.3 spo2=-- nibp=--/-- lat=220us total=165
+[vitalsd] ECG  seq=126    hr=168.9 spo2=-- nibp=--/-- lat=245us total=166
+[vitalsd] ECG  seq=127    hr=167.3 spo2=-- nibp=--/-- lat=232us total=167
+[vitalsd] SpO2 seq=32     hr=67.5 spo2=97.3 nibp=--/-- lat=233us total=168
+[vitalsd] ECG  seq=128    hr=168.6 spo2=-- nibp=--/-- lat=218us total=169
+[vitalsd] ECG  seq=129    hr=168.4 spo2=-- nibp=--/-- lat=243us total=170
+[vitalsd] ECG  seq=130    hr=169.2 spo2=-- nibp=--/-- lat=310us total=171
+[vitalsd] ECG  seq=131    hr=168.4 spo2=-- nibp=--/-- lat=219us total=172
+[vitalsd] SpO2 seq=33     hr=65.8 spo2=97.4 nibp=--/-- lat=221us total=173
+[vitalsd] ECG  seq=132    hr=168.0 spo2=-- nibp=--/-- lat=272us total=174
+[vitalsd] ECG  seq=133    hr=169.0 spo2=-- nibp=--/-- lat=238us total=175
+[vitalsd] ECG  seq=134    hr=169.2 spo2=-- nibp=--/-- lat=285us total=176
+[vitalsd] ECG  seq=135    hr=167.7 spo2=-- nibp=--/-- lat=202us total=177
+[vitalsd] SpO2 seq=34     hr=67.0 spo2=97.8 nibp=--/-- lat=228us total=178
+[vitalsd] ECG  seq=136    hr=167.9 spo2=-- nibp=--/-- lat=280us total=179
+[vitalsd] ECG  seq=137    hr=167.3 spo2=-- nibp=--/-- lat=217us total=180
+[vitalsd] ECG  seq=138    hr=168.2 spo2=-- nibp=--/-- lat=211us total=181
+[vitalsd] ECG  seq=139    hr=169.0 spo2=-- nibp=--/-- lat=215us total=182
+[alarmd] sensor->alarm latency: n=180 min=166us mean=453us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         3 
+[alarmd]   250-500us       158 ########################################
+[alarmd]   500-1000us       14 ###
+[alarmd]   1000-2000us       4 #
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] SpO2 seq=35     hr=67.2 spo2=97.7 nibp=--/-- lat=218us total=183
+[vitalsd] NIBP seq=7      hr=-- spo2=-- nibp=118/80 lat=136us total=184
+[vitalsd] ECG  seq=140    hr=169.0 spo2=-- nibp=--/-- lat=226us total=185
+[vitalsd] ECG  seq=141    hr=168.0 spo2=-- nibp=--/-- lat=218us total=186
+[vitalsd] ECG  seq=142    hr=167.2 spo2=-- nibp=--/-- lat=213us total=187
+[vitalsd] ECG  seq=143    hr=168.9 spo2=-- nibp=--/-- lat=204us total=188
+[vitalsd] SpO2 seq=36     hr=67.4 spo2=97.7 nibp=--/-- lat=201us total=189
+[vitalsd] ECG  seq=144    hr=167.9 spo2=-- nibp=--/-- lat=226us total=190
+[vitalsd] ECG  seq=145    hr=169.1 spo2=-- nibp=--/-- lat=209us total=191
+[vitalsd] ECG  seq=146    hr=169.1 spo2=-- nibp=--/-- lat=234us total=192
+[vitalsd] ECG  seq=147    hr=168.8 spo2=-- nibp=--/-- lat=212us total=193
+[vitalsd] SpO2 seq=37     hr=66.9 spo2=97.1 nibp=--/-- lat=225us total=194
+[vitalsd] ECG  seq=148    hr=167.8 spo2=-- nibp=--/-- lat=228us total=195
+[vitalsd] ECG  seq=149    hr=166.8 spo2=-- nibp=--/-- lat=234us total=196
+[vitalsd] ECG  seq=150    hr=168.5 spo2=-- nibp=--/-- lat=216us total=197
+[vitalsd] ECG  seq=151    hr=167.5 spo2=-- nibp=--/-- lat=207us total=198
+[vitalsd] SpO2 seq=38     hr=68.1 spo2=97.3 nibp=--/-- lat=231us total=199
+[vitalsd] ECG  seq=152    hr=168.1 spo2=-- nibp=--/-- lat=220us total=200
+[vitalsd] ECG  seq=153    hr=166.6 spo2=-- nibp=--/-- lat=199us total=201
+[vitalsd] ECG  seq=154    hr=168.8 spo2=-- nibp=--/-- lat=218us total=202
+[vitalsd] ECG  seq=155    hr=167.3 spo2=-- nibp=--/-- lat=266us total=203
+[vitalsd] SpO2 seq=39     hr=67.4 spo2=96.9 nibp=--/-- lat=222us total=204
+[vitalsd] ECG  seq=156    hr=167.3 spo2=-- nibp=--/-- lat=240us total=205
+[vitalsd] ECG  seq=157    hr=167.8 spo2=-- nibp=--/-- lat=185us total=206
+[vitalsd] ECG  seq=158    hr=167.2 spo2=-- nibp=--/-- lat=241us total=207
+[alarmd] sensor->alarm latency: n=205 min=166us mean=447us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         3 
+[alarmd]   250-500us       182 ########################################
+[alarmd]   500-1000us       15 ###
+[alarmd]   1000-2000us       4 
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=159    hr=169.5 spo2=-- nibp=--/-- lat=224us total=208
+[vitalsd] SpO2 seq=40     hr=69.2 spo2=97.5 nibp=--/-- lat=210us total=209
+[vitalsd] NIBP seq=8      hr=-- spo2=-- nibp=122/81 lat=125us total=210
+[vitalsd] ECG  seq=160    hr=166.9 spo2=-- nibp=--/-- lat=195us total=211
+[vitalsd] ECG  seq=161    hr=168.2 spo2=-- nibp=--/-- lat=152us total=212
+[vitalsd] ECG  seq=162    hr=168.5 spo2=-- nibp=--/-- lat=212us total=213
+[vitalsd] ECG  seq=163    hr=167.5 spo2=-- nibp=--/-- lat=258us total=214
+[vitalsd] SpO2 seq=41     hr=69.1 spo2=97.0 nibp=--/-- lat=171us total=215
+[vitalsd] ECG  seq=164    hr=168.7 spo2=-- nibp=--/-- lat=349us total=216
+[vitalsd] ECG  seq=165    hr=169.4 spo2=-- nibp=--/-- lat=240us total=217
+[vitalsd] ECG  seq=166    hr=168.7 spo2=-- nibp=--/-- lat=215us total=218
+[vitalsd] ECG  seq=167    hr=166.6 spo2=-- nibp=--/-- lat=262us total=219
+[vitalsd] SpO2 seq=42     hr=70.8 spo2=96.7 nibp=--/-- lat=201us total=220
+[vitalsd] ECG  seq=168    hr=166.5 spo2=-- nibp=--/-- lat=224us total=221
+[vitalsd] ECG  seq=169    hr=168.1 spo2=-- nibp=--/-- lat=277us total=222
+[vitalsd] ECG  seq=170    hr=167.4 spo2=-- nibp=--/-- lat=226us total=223
+[vitalsd] ECG  seq=171    hr=167.2 spo2=-- nibp=--/-- lat=218us total=224
+[vitalsd] SpO2 seq=43     hr=69.7 spo2=97.0 nibp=--/-- lat=122us total=225
+[vitalsd] ECG  seq=172    hr=168.7 spo2=-- nibp=--/-- lat=219us total=226
+[vitalsd] ECG  seq=173    hr=168.7 spo2=-- nibp=--/-- lat=242us total=227
+[vitalsd] ECG  seq=174    hr=169.4 spo2=-- nibp=--/-- lat=261us total=228
+[vitalsd] ECG  seq=175    hr=167.9 spo2=-- nibp=--/-- lat=222us total=229
+[vitalsd] SpO2 seq=44     hr=72.5 spo2=97.1 nibp=--/-- lat=180us total=230
+[vitalsd] ECG  seq=176    hr=167.2 spo2=-- nibp=--/-- lat=252us total=231
+[vitalsd] ECG  seq=177    hr=168.4 spo2=-- nibp=--/-- lat=218us total=232
+/data/vitalwatch/vwdash --plain 1000 &
+[2] 622615
+# [vitalsd] ECG  seq=178    hr=169.0 spo2=-- nibp=--/-- lat=151us total=233
+VitalWatch console dashboard          03:10:56   up 00:00:00
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.0 bpm              seq 178     0.0s ago   n=179
+  SpO2   SpO2  97.1 %  pulse   72.5 bpm  seq 44      0.0s ago   n=45
+  NIBP   122/81  mmHg             seq 8       0.0s ago   n=9
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  169.0 bpm   HR >150 bpm
+  SpO2      OK         97.1 %     in range
+  NIBPsys   OK          122 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY: no live readings drained yet
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   46         0.0s ago    0
+  alarmd    UP       622611   239        0.0s ago    0
+  ecg       UP       622612   179        0.0s ago    0
+  spo2      UP       622613   45         0.8s ago    0
+  nibp      UP       622614   9          4.8s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[alarmd] sensor->alarm latency: n=231 min=166us mean=444us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         4 
+[alarmd]   250-500us       204 ########################################
+[alarmd]   500-1000us       18 ###
+[alarmd]   1000-2000us       4 
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=179    hr=169.1 spo2=-- nibp=--/-- lat=181us total=234
+[vitalsd] NIBP seq=9      hr=-- spo2=-- nibp=122/81 lat=929us total=235
+[vitalsd] SpO2 seq=45     hr=71.9 spo2=96.9 nibp=--/-- lat=689us total=236
+[watchdog] (+  45.39s) status: vitalsd=up(pid 622608, restarts 0) | alarmd=up(pid 622611, restarts 0) | ecg=up(pid 622612, restarts 0) | spo2=up(pid 622613, restarts 0) | nibp=up(pid 622614, restarts 0)
+[vitalsd] ECG  seq=180    hr=168.6 spo2=-- nibp=--/-- lat=225us total=237
+[vitalsd] ECG  seq=181    hr=166.6 spo2=-- nibp=--/-- lat=195us total=238
+[vitalsd] ECG  seq=182    hr=168.6 spo2=-- nibp=--/-- lat=189us total=239
+VitalWatch console dashboard          03:10:57   up 00:00:01
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 182     0.1s ago   n=183
+  SpO2   SpO2  96.9 %  pulse   71.9 bpm  seq 45      0.9s ago   n=46
+  NIBP   122/81  mmHg             seq 9       0.9s ago   n=10
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.6 bpm   HR >150 bpm
+  SpO2      OK         96.9 %     in range
+  NIBPsys   OK          122 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=6  last=5899us  mean=2999us  max=5899us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   47         0.1s ago    0
+  alarmd    UP       622611   246        0.1s ago    0
+  ecg       UP       622612   183        0.1s ago    0
+  spo2      UP       622613   46         0.9s ago    0
+  nibp      UP       622614   10         0.9s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=46     hr=72.9 spo2=96.6 nibp=--/-- lat=176us total=240
+[vitalsd] ECG  seq=183    hr=168.8 spo2=-- nibp=--/-- lat=82us total=241
+[vitalsd] ECG  seq=184    hr=168.4 spo2=-- nibp=--/-- lat=205us total=242
+[vitalsd] ECG  seq=185    hr=167.7 spo2=-- nibp=--/-- lat=206us total=243
+[vitalsd] ECG  seq=186    hr=168.2 spo2=-- nibp=--/-- lat=220us total=244
+[vitalsd] SpO2 seq=47     hr=74.4 spo2=96.5 nibp=--/-- lat=135us total=245
+VitalWatch console dashboard          03:10:58   up 00:00:02
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.2 bpm              seq 186     0.2s ago   n=187
+  SpO2   SpO2  96.6 %  pulse   72.9 bpm  seq 46      1.0s ago   n=47
+  NIBP   122/81  mmHg             seq 9       2.0s ago   n=10
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.2 bpm   HR >150 bpm
+  SpO2      OK         96.6 %     in range
+  NIBPsys   OK          122 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=11  last=4996us  mean=3356us  max=6050us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   48         0.3s ago    0
+  alarmd    UP       622611   251        0.2s ago    0
+  ecg       UP       622612   187        0.2s ago    0
+  spo2      UP       622613   47         1.0s ago    0
+  nibp      UP       622614   10         2.0s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=187    hr=167.8 spo2=-- nibp=--/-- lat=131us total=246
+[vitalsd] ECG  seq=188    hr=167.3 spo2=-- nibp=--/-- lat=203us total=247
+[vitalsd] ECG  seq=189    hr=166.5 spo2=-- nibp=--/-- lat=190us total=248
+[vitalsd] ECG  seq=190    hr=166.6 spo2=-- nibp=--/-- lat=224us total=249
+[vitalsd] SpO2 seq=48     hr=73.5 spo2=96.8 nibp=--/-- lat=197us total=250
+[vitalsd] ECG  seq=191    hr=166.6 spo2=-- nibp=--/-- lat=223us total=251
+VitalWatch console dashboard          03:10:59   up 00:00:03
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  166.6 bpm              seq 191     0.1s ago   n=192
+  SpO2   SpO2  96.8 %  pulse   73.5 bpm  seq 48      0.1s ago   n=49
+  NIBP   122/81  mmHg             seq 9       3.1s ago   n=10
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  166.6 bpm   HR >150 bpm
+  SpO2      OK         96.8 %     in range
+  NIBPsys   OK          122 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=18  last=10032us  mean=4987us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   49         0.4s ago    0
+  alarmd    UP       622611   258        0.1s ago    0
+  ecg       UP       622612   192        0.1s ago    0
+  spo2      UP       622613   49         0.1s ago    0
+  nibp      UP       622614   10         3.1s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=192    hr=167.7 spo2=-- nibp=--/-- lat=230us total=252
+[vitalsd] ECG  seq=193    hr=167.4 spo2=-- nibp=--/-- lat=212us total=253
+[vitalsd] ECG  seq=194    hr=169.5 spo2=-- nibp=--/-- lat=285us total=254
+[vitalsd] SpO2 seq=49     hr=75.4 spo2=96.7 nibp=--/-- lat=235us total=255
+[vitalsd] ECG  seq=195    hr=168.7 spo2=-- nibp=--/-- lat=207us total=256
+VitalWatch console dashboard          03:11:00   up 00:00:04
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.7 bpm              seq 195     0.2s ago   n=196
+  SpO2   SpO2  96.7 %  pulse   75.4 bpm  seq 49      0.2s ago   n=50
+  NIBP   122/81  mmHg             seq 9       4.2s ago   n=10
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.7 bpm   HR >150 bpm
+  SpO2      OK         96.7 %     in range
+  NIBPsys   OK          122 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=23  last=7794us  mean=5517us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   50         0.5s ago    0
+  alarmd    UP       622611   263        0.2s ago    0
+  ecg       UP       622612   196        0.2s ago    0
+  spo2      UP       622613   50         0.2s ago    0
+  nibp      UP       622614   10         4.2s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=196    hr=167.0 spo2=-- nibp=--/-- lat=229us total=257
+[vitalsd] ECG  seq=197    hr=166.8 spo2=-- nibp=--/-- lat=196us total=258
+[vitalsd] ECG  seq=198    hr=166.9 spo2=-- nibp=--/-- lat=231us total=259
+[alarmd] sensor->alarm latency: n=257 min=159us mean=447us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         5 
+[alarmd]   250-500us       224 ########################################
+[alarmd]   500-1000us       21 ###
+[alarmd]   1000-2000us       6 #
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=10     hr=-- spo2=-- nibp=124/80 lat=208us total=260
+[vitalsd] SpO2 seq=50     hr=74.2 spo2=96.9 nibp=--/-- lat=106us total=261
+[vitalsd] ECG  seq=199    hr=168.9 spo2=-- nibp=--/-- lat=138us total=262
+[vitalsd] ECG  seq=200    hr=167.9 spo2=-- nibp=--/-- lat=238us total=263
+VitalWatch console dashboard          03:11:01   up 00:00:05
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.9 bpm              seq 200     0.1s ago   n=201
+  SpO2   SpO2  96.9 %  pulse   74.2 bpm  seq 50      0.3s ago   n=51
+  NIBP   124/80  mmHg             seq 10      0.3s ago   n=11
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  167.9 bpm   HR >150 bpm
+  SpO2      OK         96.9 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=30  last=8025us  mean=5571us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   51         0.6s ago    0
+  alarmd    UP       622611   271        0.1s ago    0
+  ecg       UP       622612   201        0.1s ago    0
+  spo2      UP       622613   51         0.3s ago    0
+  nibp      UP       622614   11         0.4s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=201    hr=167.8 spo2=-- nibp=--/-- lat=221us total=264
+[vitalsd] ECG  seq=202    hr=169.1 spo2=-- nibp=--/-- lat=219us total=265
+[vitalsd] SpO2 seq=51     hr=76.1 spo2=96.5 nibp=--/-- lat=182us total=266
+[vitalsd] ECG  seq=203    hr=167.6 spo2=-- nibp=--/-- lat=118us total=267
+[vitalsd] ECG  seq=204    hr=168.2 spo2=-- nibp=--/-- lat=206us total=268
+VitalWatch console dashboard          03:11:02   up 00:00:06
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.2 bpm              seq 204     0.2s ago   n=205
+  SpO2   SpO2  96.5 %  pulse   76.1 bpm  seq 51      0.4s ago   n=52
+  NIBP   124/80  mmHg             seq 10      1.4s ago   n=11
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.2 bpm   HR >150 bpm
+  SpO2      OK         96.5 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=35  last=6773us  mean=5474us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   52         0.7s ago    0
+  alarmd    UP       622611   276        0.2s ago    0
+  ecg       UP       622612   205        0.2s ago    0
+  spo2      UP       622613   52         0.4s ago    0
+  nibp      UP       622614   11         1.5s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=205    hr=167.8 spo2=-- nibp=--/-- lat=258us total=269
+[vitalsd] ECG  seq=206    hr=166.6 spo2=-- nibp=--/-- lat=192us total=270
+[vitalsd] SpO2 seq=52     hr=76.4 spo2=96.5 nibp=--/-- lat=202us total=271
+[vitalsd] ECG  seq=207    hr=168.2 spo2=-- nibp=--/-- lat=214us total=272
+[vitalsd] ECG  seq=208    hr=168.8 spo2=-- nibp=--/-- lat=185us total=273
+[vitalsd] ECG  seq=209    hr=167.8 spo2=-- nibp=--/-- lat=202us total=274
+VitalWatch console dashboard          03:11:03   up 00:00:07
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.8 bpm              seq 209     0.0s ago   n=210
+  SpO2   SpO2  96.5 %  pulse   76.4 bpm  seq 52      0.6s ago   n=53
+  NIBP   124/80  mmHg             seq 10      2.6s ago   n=11
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  167.8 bpm   HR >150 bpm
+  SpO2      OK         96.5 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=41  last=10061us  mean=5718us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   53         0.8s ago    0
+  alarmd    UP       622611   282        0.0s ago    0
+  ecg       UP       622612   210        0.0s ago    0
+  spo2      UP       622613   53         0.6s ago    0
+  nibp      UP       622614   11         2.6s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=210    hr=167.3 spo2=-- nibp=--/-- lat=220us total=275
+[vitalsd] SpO2 seq=53     hr=76.6 spo2=96.7 nibp=--/-- lat=208us total=276
+[vitalsd] ECG  seq=211    hr=169.5 spo2=-- nibp=--/-- lat=190us total=277
+[vitalsd] ECG  seq=212    hr=169.0 spo2=-- nibp=--/-- lat=241us total=278
+[vitalsd] ECG  seq=213    hr=169.2 spo2=-- nibp=--/-- lat=153us total=279
+VitalWatch console dashboard          03:11:04   up 00:00:08
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.2 bpm              seq 213     0.1s ago   n=214
+  SpO2   SpO2  96.7 %  pulse   76.6 bpm  seq 53      0.7s ago   n=54
+  NIBP   124/80  mmHg             seq 10      3.7s ago   n=11
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  169.2 bpm   HR >150 bpm
+  SpO2      OK         96.7 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=46  last=5045us  mean=5484us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   54         0.9s ago    0
+  alarmd    UP       622611   287        0.1s ago    0
+  ecg       UP       622612   214        0.1s ago    0
+  spo2      UP       622613   54         0.7s ago    0
+  nibp      UP       622614   11         3.7s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=214    hr=167.6 spo2=-- nibp=--/-- lat=202us total=280
+[vitalsd] SpO2 seq=54     hr=75.4 spo2=96.6 nibp=--/-- lat=211us total=281
+[vitalsd] ECG  seq=215    hr=167.9 spo2=-- nibp=--/-- lat=120us total=282
+[vitalsd] ECG  seq=216    hr=167.2 spo2=-- nibp=--/-- lat=219us total=283
+[vitalsd] ECG  seq=217    hr=167.0 spo2=-- nibp=--/-- lat=304us total=284
+VitalWatch console dashboard          03:11:06   up 00:00:10
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.0 bpm              seq 217     0.2s ago   n=218
+  SpO2   SpO2  96.6 %  pulse   75.4 bpm  seq 54      0.8s ago   n=55
+  NIBP   124/80  mmHg             seq 10      4.8s ago   n=11
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  167.0 bpm   HR >150 bpm
+  SpO2      OK         96.6 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=51  last=7091us  mean=5546us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   56         0.0s ago    0
+  alarmd    UP       622611   292        0.2s ago    0
+  ecg       UP       622612   218        0.2s ago    0
+  spo2      UP       622613   55         0.8s ago    0
+  nibp      UP       622614   11         4.8s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=218    hr=168.0 spo2=-- nibp=--/-- lat=183us total=285
+[alarmd] sensor->alarm latency: n=283 min=159us mean=440us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         7 #
+[alarmd]   250-500us       247 ########################################
+[alarmd]   500-1000us       22 ###
+[alarmd]   1000-2000us       6 
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=11     hr=-- spo2=-- nibp=121/80 lat=252us total=286
+[vitalsd] SpO2 seq=55     hr=76.2 spo2=96.6 nibp=--/-- lat=131us total=287
+[vitalsd] ECG  seq=219    hr=167.2 spo2=-- nibp=--/-- lat=133us total=288
+[vitalsd] ECG  seq=220    hr=167.8 spo2=-- nibp=--/-- lat=216us total=289
+[vitalsd] ECG  seq=221    hr=167.6 spo2=-- nibp=--/-- lat=160us total=290
+[vitalsd] ECG  seq=222    hr=169.1 spo2=-- nibp=--/-- lat=188us total=291
+VitalWatch console dashboard          03:11:07   up 00:00:11
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.1 bpm              seq 222     0.1s ago   n=223
+  SpO2   SpO2  96.6 %  pulse   76.2 bpm  seq 55      0.9s ago   n=56
+  NIBP   121/80  mmHg             seq 11      0.9s ago   n=12
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  169.1 bpm   HR >150 bpm
+  SpO2      OK         96.6 %     in range
+  NIBPsys   OK          121 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=58  last=11040us  mean=5688us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   57         0.1s ago    0
+  alarmd    UP       622611   300        0.1s ago    0
+  ecg       UP       622612   223        0.1s ago    0
+  spo2      UP       622613   56         0.9s ago    0
+  nibp      UP       622614   12         0.9s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=56     hr=75.8 spo2=97.1 nibp=--/-- lat=206us total=292
+[vitalsd] ECG  seq=223    hr=168.5 spo2=-- nibp=--/-- lat=230us total=293
+[vitalsd] ECG  seq=224    hr=167.2 spo2=-- nibp=--/-- lat=185us total=294
+[vitalsd] ECG  seq=225    hr=166.9 spo2=-- nibp=--/-- lat=183us total=295
+[vitalsd] ECG  seq=226    hr=168.4 spo2=-- nibp=--/-- lat=182us total=296
+VitalWatch console dashboard          03:11:08   up 00:00:12
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.4 bpm              seq 226     0.2s ago   n=227
+  SpO2   SpO2  97.1 %  pulse   75.8 bpm  seq 56      1.0s ago   n=57
+  NIBP   121/80  mmHg             seq 11      2.0s ago   n=12
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.4 bpm   HR >150 bpm
+  SpO2      OK         97.1 %     in range
+  NIBPsys   OK          121 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=63  last=9943us  mean=5819us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   58         0.2s ago    0
+  alarmd    UP       622611   305        0.2s ago    0
+  ecg       UP       622612   227        0.2s ago    0
+  spo2      UP       622613   57         1.0s ago    0
+  nibp      UP       622614   12         2.0s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=57     hr=77.0 spo2=97.0 nibp=--/-- lat=200us total=297
+[vitalsd] ECG  seq=227    hr=167.8 spo2=-- nibp=--/-- lat=166us total=298
+[vitalsd] ECG  seq=228    hr=168.2 spo2=-- nibp=--/-- lat=359us total=299
+[vitalsd] ECG  seq=229    hr=168.8 spo2=-- nibp=--/-- lat=164us total=300
+[vitalsd] ECG  seq=230    hr=168.3 spo2=-- nibp=--/-- lat=171us total=301
+[vitalsd] SpO2 seq=58     hr=75.0 spo2=96.9 nibp=--/-- lat=188us total=302
+[vitalsd] ECG  seq=231    hr=168.9 spo2=-- nibp=--/-- lat=192us total=303
+VitalWatch console dashboard          03:11:09   up 00:00:13
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.9 bpm              seq 231     0.0s ago   n=232
+  SpO2   SpO2  96.9 %  pulse   75.0 bpm  seq 58      0.1s ago   n=59
+  NIBP   121/80  mmHg             seq 11      3.1s ago   n=12
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.9 bpm   HR >150 bpm
+  SpO2      OK         96.9 %     in range
+  NIBPsys   OK          121 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=70  last=9890us  mean=5947us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   59         0.3s ago    0
+  alarmd    UP       622611   312        0.0s ago    0
+  ecg       UP       622612   232        0.0s ago    0
+  spo2      UP       622613   59         0.1s ago    0
+  nibp      UP       622614   12         3.1s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=232    hr=169.1 spo2=-- nibp=--/-- lat=202us total=304
+[vitalsd] ECG  seq=233    hr=169.5 spo2=-- nibp=--/-- lat=173us total=305
+[vitalsd] ECG  seq=234    hr=167.5 spo2=-- nibp=--/-- lat=161us total=306
+[vitalsd] SpO2 seq=59     hr=75.2 spo2=97.2 nibp=--/-- lat=182us total=307
+[vitalsd] ECG  seq=235    hr=168.7 spo2=-- nibp=--/-- lat=168us total=308
+VitalWatch console dashboard          03:11:10   up 00:00:14
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.7 bpm              seq 235     0.1s ago   n=236
+  SpO2   SpO2  97.2 %  pulse   75.2 bpm  seq 59      0.2s ago   n=60
+  NIBP   121/80  mmHg             seq 11      4.2s ago   n=12
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.7 bpm   HR >150 bpm
+  SpO2      OK         97.2 %     in range
+  NIBPsys   OK          121 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=75  last=9040us  mean=5961us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   60         0.5s ago    0
+  alarmd    UP       622611   317        0.1s ago    0
+  ecg       UP       622612   236        0.1s ago    0
+  spo2      UP       622613   60         0.2s ago    0
+  nibp      UP       622614   12         4.2s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=236    hr=169.3 spo2=-- nibp=--/-- lat=205us total=309
+[vitalsd] ECG  seq=237    hr=168.0 spo2=-- nibp=--/-- lat=253us total=310
+[vitalsd] ECG  seq=238    hr=169.0 spo2=-- nibp=--/-- lat=195us total=311
+[alarmd] sensor->alarm latency: n=309 min=159us mean=434us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         7 #
+[alarmd]   250-500us       272 ########################################
+[alarmd]   500-1000us       23 ###
+[alarmd]   1000-2000us       6 
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=12     hr=-- spo2=-- nibp=124/79 lat=197us total=312
+[vitalsd] SpO2 seq=60     hr=74.0 spo2=96.8 nibp=--/-- lat=184us total=313
+[watchdog] (+  60.43s) status: vitalsd=up(pid 622608, restarts 0) | alarmd=up(pid 622611, restarts 0) | ecg=up(pid 622612, restarts 0) | spo2=up(pid 622613, restarts 0) | nibp=up(pid 622614, restarts 0)
+[vitalsd] ECG  seq=239    hr=169.1 spo2=-- nibp=--/-- lat=224us total=314
+VitalWatch console dashboard          03:11:11   up 00:00:15
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.1 bpm              seq 239     0.2s ago   n=240
+  SpO2   SpO2  96.8 %  pulse   74.0 bpm  seq 60      0.3s ago   n=61
+  NIBP   124/79  mmHg             seq 12      0.3s ago   n=13
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  169.1 bpm   HR >150 bpm
+  SpO2      OK         96.8 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           79 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=81  last=9933us  mean=6151us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   61         0.6s ago    0
+  alarmd    UP       622611   324        0.2s ago    0
+  ecg       UP       622612   240        0.2s ago    0
+  spo2      UP       622613   61         0.3s ago    0
+  nibp      UP       622614   13         0.3s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=240    hr=166.8 spo2=-- nibp=--/-- lat=199us total=315
+[vitalsd] ECG  seq=241    hr=168.6 spo2=-- nibp=--/-- lat=187us total=316
+[vitalsd] ECG  seq=242    hr=167.2 spo2=-- nibp=--/-- lat=194us total=317
+[vitalsd] SpO2 seq=61     hr=75.0 spo2=96.9 nibp=--/-- lat=191us total=318
+[vitalsd] ECG  seq=243    hr=167.1 spo2=-- nibp=--/-- lat=185us total=319
+[vitalsd] ECG  seq=244    hr=169.0 spo2=-- nibp=--/-- lat=252us total=320
+VitalWatch console dashboard          03:11:12   up 00:00:16
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.0 bpm              seq 244     0.0s ago   n=245
+  SpO2   SpO2  96.9 %  pulse   75.0 bpm  seq 61      0.4s ago   n=62
+  NIBP   124/79  mmHg             seq 12      1.4s ago   n=13
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  169.0 bpm   HR >150 bpm
+  SpO2      OK         96.9 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           79 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=87  last=7332us  mean=6115us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   62         0.7s ago    0
+  alarmd    UP       622611   330        0.1s ago    0
+  ecg       UP       622612   245        0.1s ago    0
+  spo2      UP       622613   62         0.4s ago    0
+  nibp      UP       622614   13         1.4s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=245    hr=169.0 spo2=-- nibp=--/-- lat=196us total=321
+[vitalsd] ECG  seq=246    hr=167.6 spo2=-- nibp=--/-- lat=241us total=322
+[vitalsd] SpO2 seq=62     hr=72.9 spo2=97.2 nibp=--/-- lat=183us total=323
+[vitalsd] ECG  seq=247    hr=168.3 spo2=-- nibp=--/-- lat=200us total=324
+[vitalsd] ECG  seq=248    hr=167.7 spo2=-- nibp=--/-- lat=300us total=325
+VitalWatch console dashboard          03:11:13   up 00:00:17
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.7 bpm              seq 248     0.1s ago   n=249
+  SpO2   SpO2  97.2 %  pulse   72.9 bpm  seq 62      0.5s ago   n=63
+  NIBP   124/79  mmHg             seq 12      2.5s ago   n=13
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  167.7 bpm   HR >150 bpm
+  SpO2      OK         97.2 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           79 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=92  last=2865us  mean=5938us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   63         0.8s ago    0
+  alarmd    UP       622611   335        0.1s ago    0
+  ecg       UP       622612   249        0.1s ago    0
+  spo2      UP       622613   63         0.5s ago    0
+  nibp      UP       622614   13         2.5s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=249    hr=168.9 spo2=-- nibp=--/-- lat=178us total=326
+[vitalsd] ECG  seq=250    hr=167.4 spo2=-- nibp=--/-- lat=201us total=327
+[vitalsd] SpO2 seq=63     hr=74.7 spo2=97.4 nibp=--/-- lat=175us total=328
+[vitalsd] ECG  seq=251    hr=169.4 spo2=-- nibp=--/-- lat=194us total=329
+[vitalsd] ECG  seq=252    hr=169.2 spo2=-- nibp=--/-- lat=204us total=330
+[vitalsd] ECG  seq=253    hr=168.5 spo2=-- nibp=--/-- lat=116us total=331
+VitalWatch console dashboard          03:11:14   up 00:00:18
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.2 bpm              seq 252     0.2s ago   n=253
+  SpO2   SpO2  97.4 %  pulse   74.7 bpm  seq 63      0.6s ago   n=64
+  NIBP   124/79  mmHg             seq 12      3.6s ago   n=13
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  169.2 bpm   HR >150 bpm
+  SpO2      OK         97.4 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           79 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=97  last=6780us  mean=5889us  max=13004us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   64         0.9s ago    0
+  alarmd    UP       622611   341        0.0s ago    0
+  ecg       UP       622612   254        0.0s ago    0
+  spo2      UP       622613   64         0.6s ago    0
+  nibp      UP       622614   13         3.6s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=254    hr=167.8 spo2=-- nibp=--/-- lat=186us total=332
+[vitalsd] SpO2 seq=64     hr=73.1 spo2=97.4 nibp=--/-- lat=199us total=333
+[vitalsd] ECG  seq=255    hr=167.1 spo2=-- nibp=--/-- lat=252us total=334
+[vitalsd] ECG  seq=256    hr=166.9 spo2=-- nibp=--/-- lat=184us total=335
+[vitalsd] ECG  seq=257    hr=167.7 spo2=-- nibp=--/-- lat=191us total=336
+VitalWatch console dashboard          03:11:16   up 00:00:19
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.7 bpm              seq 257     0.1s ago   n=258
+  SpO2   SpO2  97.4 %  pulse   73.1 bpm  seq 64      0.7s ago   n=65
+  NIBP   124/79  mmHg             seq 12      4.7s ago   n=13
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  167.7 bpm   HR >150 bpm
+  SpO2      OK         97.4 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           79 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=103  last=1871us  mean=5919us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   65         1.0s ago    0
+  alarmd    UP       622611   346        0.1s ago    0
+  ecg       UP       622612   258        0.1s ago    0
+  spo2      UP       622613   65         0.7s ago    0
+  nibp      UP       622614   13         4.8s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=258    hr=169.4 spo2=-- nibp=--/-- lat=190us total=337
+[alarmd] sensor->alarm latency: n=335 min=159us mean=430us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         7 
+[alarmd]   250-500us       296 ########################################
+[alarmd]   500-1000us       25 ###
+[alarmd]   1000-2000us       6 
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=13     hr=-- spo2=-- nibp=123/82 lat=185us total=338
+[vitalsd] SpO2 seq=65     hr=71.8 spo2=97.4 nibp=--/-- lat=165us total=339
+[vitalsd] ECG  seq=259    hr=169.1 spo2=-- nibp=--/-- lat=190us total=340
+[vitalsd] ECG  seq=260    hr=169.5 spo2=-- nibp=--/-- lat=253us total=341
+[vitalsd] ECG  seq=261    hr=168.6 spo2=-- nibp=--/-- lat=232us total=342
+VitalWatch console dashboard          03:11:17   up 00:00:21
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 261     0.2s ago   n=262
+  SpO2   SpO2  97.4 %  pulse   71.8 bpm  seq 65      0.8s ago   n=66
+  NIBP   123/82  mmHg             seq 13      0.8s ago   n=14
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.6 bpm   HR >150 bpm
+  SpO2      OK         97.4 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           82 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=109  last=2939us  mean=5858us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   67         0.1s ago    0
+  alarmd    UP       622611   353        0.2s ago    0
+  ecg       UP       622612   262        0.2s ago    0
+  spo2      UP       622613   66         0.8s ago    0
+  nibp      UP       622614   14         0.9s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=262    hr=169.2 spo2=-- nibp=--/-- lat=162us total=343
+[vitalsd] SpO2 seq=66     hr=72.2 spo2=97.0 nibp=--/-- lat=183us total=344
+[vitalsd] ECG  seq=263    hr=167.3 spo2=-- nibp=--/-- lat=175us total=345
+[vitalsd] ECG  seq=264    hr=166.5 spo2=-- nibp=--/-- lat=229us total=346
+[vitalsd] ECG  seq=265    hr=166.8 spo2=-- nibp=--/-- lat=180us total=347
+[vitalsd] ECG  seq=266    hr=167.7 spo2=-- nibp=--/-- lat=190us total=348
+VitalWatch console dashboard          03:11:18   up 00:00:22
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.7 bpm              seq 266     0.0s ago   n=267
+  SpO2   SpO2  97.0 %  pulse   72.2 bpm  seq 66      0.9s ago   n=67
+  NIBP   123/82  mmHg             seq 13      2.0s ago   n=14
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  167.7 bpm   HR >150 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           82 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=115  last=1996us  mean=5887us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   68         0.2s ago    0
+  alarmd    UP       622611   359        0.0s ago    0
+  ecg       UP       622612   267        0.0s ago    0
+  spo2      UP       622613   67         0.9s ago    0
+  nibp      UP       622614   14         2.0s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=67     hr=70.4 spo2=97.4 nibp=--/-- lat=207us total=349
+[vitalsd] ECG  seq=267    hr=167.7 spo2=-- nibp=--/-- lat=196us total=350
+[vitalsd] ECG  seq=268    hr=167.9 spo2=-- nibp=--/-- lat=191us total=351
+[vitalsd] ECG  seq=269    hr=167.8 spo2=-- nibp=--/-- lat=179us total=352
+[vitalsd] ECG  seq=270    hr=168.1 spo2=-- nibp=--/-- lat=223us total=353
+[vitalsd] SpO2 seq=68     hr=69.6 spo2=97.3 nibp=--/-- lat=163us total=354
+VitalWatch console dashboard          03:11:19   up 00:00:23
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.1 bpm              seq 270     0.1s ago   n=271
+  SpO2   SpO2  97.3 %  pulse   69.6 bpm  seq 68      0.0s ago   n=69
+  NIBP   123/82  mmHg             seq 13      3.1s ago   n=14
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   69.6 bpm   HR <50 bpm
+  SpO2      OK         97.3 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           82 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=121  last=8085us  mean=6049us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   69         0.3s ago    0
+  alarmd    UP       622611   365        0.0s ago    0
+  ecg       UP       622612   271        0.1s ago    0
+  spo2      UP       622613   69         0.0s ago    0
+  nibp      UP       622614   14         3.1s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=271    hr=167.5 spo2=-- nibp=--/-- lat=182us total=355
+[vitalsd] ECG  seq=272    hr=167.3 spo2=-- nibp=--/-- lat=238us total=356
+[vitalsd] ECG  seq=273    hr=168.4 spo2=-- nibp=--/-- lat=193us total=357
+[vitalsd] ECG  seq=274    hr=167.9 spo2=-- nibp=--/-- lat=194us total=358
+[vitalsd] SpO2 seq=69     hr=68.6 spo2=97.3 nibp=--/-- lat=168us total=359
+[vitalsd] ECG  seq=275    hr=167.1 spo2=-- nibp=--/-- lat=183us total=360
+VitalWatch console dashboard          03:11:20   up 00:00:24
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.1 bpm              seq 275     0.0s ago   n=276
+  SpO2   SpO2  97.3 %  pulse   68.6 bpm  seq 69      0.1s ago   n=70
+  NIBP   123/82  mmHg             seq 13      4.2s ago   n=14
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  167.1 bpm   HR >150 bpm
+  SpO2      OK         97.3 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           82 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=127  last=5086us  mean=6075us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   70         0.4s ago    0
+  alarmd    UP       622611   371        0.0s ago    0
+  ecg       UP       622612   276        0.0s ago    0
+  spo2      UP       622613   70         0.2s ago    0
+  nibp      UP       622614   14         4.2s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=276    hr=169.2 spo2=-- nibp=--/-- lat=276us total=361
+[vitalsd] ECG  seq=277    hr=167.8 spo2=-- nibp=--/-- lat=251us total=362
+[alarmd] sensor->alarm latency: n=360 min=159us mean=430us max=3561us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         7 
+[alarmd]   250-500us       319 ########################################
+[alarmd]   500-1000us       26 ###
+[alarmd]   1000-2000us       7 
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=278    hr=167.7 spo2=-- nibp=--/-- lat=190us total=363
+[vitalsd] NIBP seq=14     hr=-- spo2=-- nibp=124/79 lat=253us total=364
+[vitalsd] SpO2 seq=70     hr=67.5 spo2=97.5 nibp=--/-- lat=141us total=365
+[vitalsd] ECG  seq=279    hr=168.3 spo2=-- nibp=--/-- lat=183us total=366
+VitalWatch console dashboard          03:11:21   up 00:00:25
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.3 bpm              seq 279     0.1s ago   n=280
+  SpO2   SpO2  97.5 %  pulse   67.5 bpm  seq 70      0.3s ago   n=71
+  NIBP   124/79  mmHg             seq 14      0.3s ago   n=15
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.3 bpm   HR >150 bpm
+  SpO2      OK         97.5 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           79 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=133  last=2978us  mean=6090us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   71         0.5s ago    0
+  alarmd    UP       622611   378        0.1s ago    0
+  ecg       UP       622612   280        0.1s ago    0
+  spo2      UP       622613   71         0.3s ago    0
+  nibp      UP       622614   15         0.3s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=280    hr=169.1 spo2=-- nibp=--/-- lat=191us total=367
+[vitalsd] ECG  seq=281    hr=168.6 spo2=-- nibp=--/-- lat=176us total=368
+[vitalsd] ECG  seq=282    hr=167.9 spo2=-- nibp=--/-- lat=216us total=369
+[vitalsd] SpO2 seq=71     hr=68.8 spo2=97.4 nibp=--/-- lat=229us total=370
+[vitalsd] ECG  seq=283    hr=168.4 spo2=-- nibp=--/-- lat=183us total=371
+VitalWatch console dashboard          03:11:22   up 00:00:26
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.4 bpm              seq 283     0.2s ago   n=284
+  SpO2   SpO2  97.4 %  pulse   68.8 bpm  seq 71      0.4s ago   n=72
+  NIBP   124/79  mmHg             seq 14      1.4s ago   n=15
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.4 bpm   HR >150 bpm
+  SpO2      OK         97.4 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           79 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=138  last=1856us  mean=6083us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   72         0.6s ago    0
+  alarmd    UP       622611   383        0.2s ago    0
+  ecg       UP       622612   284        0.2s ago    0
+  spo2      UP       622613   72         0.4s ago    0
+  nibp      UP       622614   15         1.4s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=284    hr=167.0 spo2=-- nibp=--/-- lat=155us total=372
+[vitalsd] ECG  seq=285    hr=167.9 spo2=-- nibp=--/-- lat=186us total=373
+[vitalsd] ECG  seq=286    hr=168.5 spo2=-- nibp=--/-- lat=203us total=374
+/data/vitalwatch/fault_inject kill alarmd
+[vitalsd] SpO2 seq=72     hr=67.0 spo2=98.0 nibp=--/-- lat=159us total=375
+[fault_inject] 03:11:23.372 FAULT INJECTED: SIGKILL -> alarmd (pid 622611)
+# [watchdog] 03:11:23.393 (+  72.46s) FAULT DETECTED: alarmd (pid 622611) is DEAD - killed by signal 9, after 72.3s uptime
+[vitalsd] ECG  seq=287    hr=167.2 spo2=-- nibp=--/-- lat=227us total=376
+[vitalsd] ECG  seq=288    hr=168.3 spo2=-- nibp=--/-- lat=176us total=377
+VitalWatch console dashboard          03:11:23   up 00:00:27
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.3 bpm              seq 288     0.1s ago   n=289
+  SpO2   SpO2  98.0 %  pulse   67.0 bpm  seq 72      0.5s ago   n=73
+  NIBP   124/79  mmHg             seq 14      2.5s ago   n=15
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.3 bpm   HR >150 bpm
+  SpO2      OK         98.0 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           79 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=144  last=4893us  mean=6094us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   73         0.8s ago    0
+  alarmd    UP       622611   387        0.5s ago    0
+  ecg       UP       622612   289        0.1s ago    0
+  spo2      UP       622613   73         0.5s ago    0
+  nibp      UP       622614   15         2.5s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[watchdog] 03:11:23.904 (+  72.97s) RESTARTED alarmd -> pid 638995 (restart #1)
+[alarmd] VitalWatch alarm supervisor (pid 638995, SCHED_FIFO prio 50)
+[vitalsd] subscriber #0 registered (pid 638995, pulse code 1)
+[alarmd] subscribed to /dev/vitals stream (ring + pulse notification)
+[alarmd] watchdog heartbeat on (slot 1)
+[alarmd] supervisor live - rules: HR 40-150 (warn 50-120) bpm, SpO2 >=88 (warn <94) %, NIBP sys 70-180 (warn 90-140), dia 40-120 (warn 50-90) mmHg; confirm=2 readings
+[vitalsd] ECG  seq=289    hr=167.7 spo2=-- nibp=--/-- lat=178us total=378
+[vitalsd] ECG  seq=290    hr=169.4 spo2=-- nibp=--/-- lat=191us total=379
+[alarmd] *** ALARM CRITICAL: HR=169.4 bpm (limit >150 bpm) sensor=ECG seq=290 lat=384us ***
+[vitalsd] SpO2 seq=73     hr=66.0 spo2=97.5 nibp=--/-- lat=184us total=380
+[vitalsd] ECG  seq=291    hr=166.7 spo2=-- nibp=--/-- lat=206us total=381
+[vitalsd] ECG  seq=292    hr=169.5 spo2=-- nibp=--/-- lat=194us total=382
+VitalWatch console dashboard          03:11:24   up 00:00:28
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.5 bpm              seq 292     0.2s ago   n=293
+  SpO2   SpO2  97.5 %  pulse   66.0 bpm  seq 73      0.6s ago   n=74
+  NIBP   124/79  mmHg             seq 14      3.6s ago   n=15
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  169.5 bpm   HR >150 bpm
+  SpO2      OK         97.5 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           79 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=149  last=6984us  mean=6043us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   74         0.9s ago    0
+  alarmd    UP       638995   392        0.2s ago    1
+  ecg       UP       622612   293        0.2s ago    0
+  spo2      UP       622613   74         0.6s ago    0
+  nibp      UP       622614   15         3.6s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=293    hr=167.7 spo2=-- nibp=--/-- lat=197us total=383
+[vitalsd] ECG  seq=294    hr=168.5 spo2=-- nibp=--/-- lat=222us total=384
+[vitalsd] SpO2 seq=74     hr=66.7 spo2=98.1 nibp=--/-- lat=183us total=385
+[vitalsd] ECG  seq=295    hr=168.8 spo2=-- nibp=--/-- lat=206us total=386
+[vitalsd] ECG  seq=296    hr=168.7 spo2=-- nibp=--/-- lat=223us total=387
+[vitalsd] ECG  seq=297    hr=168.5 spo2=-- nibp=--/-- lat=186us total=388
+VitalWatch console dashboard          03:11:26   up 00:00:29
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.5 bpm              seq 297     0.0s ago   n=298
+  SpO2   SpO2  98.1 %  pulse   66.7 bpm  seq 74      0.7s ago   n=75
+  NIBP   124/79  mmHg             seq 14      4.7s ago   n=15
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.5 bpm   HR >150 bpm
+  SpO2      OK         98.1 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           79 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=155  last=7952us  mean=6046us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   75         1.0s ago    0
+  alarmd    UP       638995   398        0.0s ago    1
+  ecg       UP       622612   298        0.0s ago    0
+  spo2      UP       622613   75         0.7s ago    0
+  nibp      UP       622614   15         4.7s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=298    hr=167.3 spo2=-- nibp=--/-- lat=193us total=389
+[vitalsd] NIBP seq=15     hr=-- spo2=-- nibp=123/81 lat=167us total=390
+[vitalsd] SpO2 seq=75     hr=65.8 spo2=97.9 nibp=--/-- lat=213us total=391
+[watchdog] (+  75.47s) status: vitalsd=up(pid 622608, restarts 0) | alarmd=up(pid 638995, restarts 1) | ecg=up(pid 622612, restarts 0) | spo2=up(pid 622613, restarts 0) | nibp=up(pid 622614, restarts 0)
+[vitalsd] ECG  seq=299    hr=167.5 spo2=-- nibp=--/-- lat=221us total=392
+[vitalsd] ECG  seq=300    hr=168.0 spo2=-- nibp=--/-- lat=195us total=393
+[vitalsd] ECG  seq=301    hr=166.6 spo2=-- nibp=--/-- lat=190us total=394
+VitalWatch console dashboard          03:11:27   up 00:00:31
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  166.6 bpm              seq 301     0.1s ago   n=302
+  SpO2   SpO2  97.9 %  pulse   65.8 bpm  seq 75      0.8s ago   n=76
+  NIBP   123/81  mmHg             seq 15      0.8s ago   n=16
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  166.6 bpm   HR >150 bpm
+  SpO2      OK         97.9 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=161  last=5995us  mean=5999us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   77         0.1s ago    0
+  alarmd    UP       638995   404        0.1s ago    1
+  ecg       UP       622612   302        0.1s ago    0
+  spo2      UP       622613   76         0.8s ago    0
+  nibp      UP       622614   16         0.8s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=302    hr=168.3 spo2=-- nibp=--/-- lat=189us total=395
+[vitalsd] SpO2 seq=76     hr=67.6 spo2=98.0 nibp=--/-- lat=200us total=396
+[vitalsd] ECG  seq=303    hr=167.1 spo2=-- nibp=--/-- lat=238us total=397
+[vitalsd] ECG  seq=304    hr=166.6 spo2=-- nibp=--/-- lat=197us total=398
+[vitalsd] ECG  seq=305    hr=168.1 spo2=-- nibp=--/-- lat=214us total=399
+VitalWatch console dashboard          03:11:28   up 00:00:32
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.1 bpm              seq 305     0.2s ago   n=306
+  SpO2   SpO2  98.0 %  pulse   67.6 bpm  seq 76      0.9s ago   n=77
+  NIBP   123/81  mmHg             seq 15      2.0s ago   n=16
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.1 bpm   HR >150 bpm
+  SpO2      OK         98.0 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=166  last=8163us  mean=6036us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   78         0.2s ago    0
+  alarmd    UP       638995   409        0.2s ago    1
+  ecg       UP       622612   306        0.2s ago    0
+  spo2      UP       622613   77         0.9s ago    0
+  nibp      UP       622614   16         2.0s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=306    hr=166.9 spo2=-- nibp=--/-- lat=167us total=400
+[vitalsd] SpO2 seq=77     hr=66.1 spo2=98.3 nibp=--/-- lat=202us total=401
+[vitalsd] ECG  seq=307    hr=167.8 spo2=-- nibp=--/-- lat=182us total=402
+[vitalsd] ECG  seq=308    hr=168.8 spo2=-- nibp=--/-- lat=205us total=403
+[alarmd] sensor->alarm latency: n=26 min=315us mean=387us max=563us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        24 ########################################
+[alarmd]   500-1000us        2 ###
+[alarmd]   1000-2000us       0 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=309    hr=169.4 spo2=-- nibp=--/-- lat=191us total=404
+[vitalsd] ECG  seq=310    hr=167.2 spo2=-- nibp=--/-- lat=247us total=405
+[vitalsd] SpO2 seq=78     hr=67.5 spo2=98.2 nibp=--/-- lat=271us total=406
+VitalWatch console dashboard          03:11:29   up 00:00:33
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.2 bpm              seq 310     0.0s ago   n=311
+  SpO2   SpO2  98.2 %  pulse   67.5 bpm  seq 78      0.0s ago   n=79
+  NIBP   123/81  mmHg             seq 15      3.1s ago   n=16
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   67.5 bpm   HR <50 bpm
+  SpO2      OK         98.2 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=173  last=2997us  mean=6002us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   79         0.3s ago    0
+  alarmd    UP       638995   417        0.0s ago    1
+  ecg       UP       622612   311        0.1s ago    0
+  spo2      UP       622613   79         0.0s ago    0
+  nibp      UP       622614   16         3.1s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=311    hr=166.8 spo2=-- nibp=--/-- lat=189us total=407
+[vitalsd] ECG  seq=312    hr=167.3 spo2=-- nibp=--/-- lat=232us total=408
+[vitalsd] ECG  seq=313    hr=167.2 spo2=-- nibp=--/-- lat=189us total=409
+[vitalsd] ECG  seq=314    hr=166.6 spo2=-- nibp=--/-- lat=198us total=410
+[vitalsd] SpO2 seq=79     hr=66.7 spo2=97.9 nibp=--/-- lat=191us total=411
+VitalWatch console dashboard          03:11:30   up 00:00:34
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  166.6 bpm              seq 314     0.1s ago   n=315
+  SpO2   SpO2  97.9 %  pulse   66.7 bpm  seq 79      0.1s ago   n=80
+  NIBP   123/81  mmHg             seq 15      4.2s ago   n=16
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   66.7 bpm   HR <50 bpm
+  SpO2      OK         97.9 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=178  last=7862us  mean=6000us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   80         0.4s ago    0
+  alarmd    UP       638995   422        0.1s ago    1
+  ecg       UP       622612   315        0.2s ago    0
+  spo2      UP       622613   80         0.1s ago    0
+  nibp      UP       622614   16         4.2s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=315    hr=166.5 spo2=-- nibp=--/-- lat=238us total=412
+[vitalsd] ECG  seq=316    hr=166.8 spo2=-- nibp=--/-- lat=188us total=413
+[vitalsd] ECG  seq=317    hr=169.5 spo2=-- nibp=--/-- lat=279us total=414
+[vitalsd] NIBP seq=16     hr=-- spo2=-- nibp=123/81 lat=202us total=415
+[vitalsd] ECG  seq=318    hr=168.0 spo2=-- nibp=--/-- lat=142us total=416
+[vitalsd] SpO2 seq=80     hr=66.4 spo2=98.2 nibp=--/-- lat=192us total=417
+VitalWatch console dashboard          03:11:31   up 00:00:35
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.0 bpm              seq 318     0.2s ago   n=319
+  SpO2   SpO2  98.2 %  pulse   66.4 bpm  seq 80      0.2s ago   n=81
+  NIBP   123/81  mmHg             seq 16      0.3s ago   n=17
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   66.4 bpm   HR <50 bpm
+  SpO2      OK         98.2 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=184  last=1940us  mean=5926us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   81         0.5s ago    0
+  alarmd    UP       638995   428        0.2s ago    1
+  ecg       UP       622612   319        0.3s ago    0
+  spo2      UP       622613   81         0.2s ago    0
+  [vitalsd] ECG  seq=319    hr=168.3 spo2=-- nibp=--/-- lat=120us total=418
+nibp      UP       622614   17         0.3s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=320    hr=168.8 spo2=-- nibp=--/-- lat=192us total=419
+[vitalsd] ECG  seq=321    hr=167.6 spo2=-- nibp=--/-- lat=203us total=420
+[vitalsd] ECG  seq=322    hr=166.9 spo2=-- nibp=--/-- lat=187us total=421
+[vitalsd] SpO2 seq=81     hr=67.6 spo2=97.9 nibp=--/-- lat=151us total=422
+[vitalsd] ECG  seq=323    hr=169.4 spo2=-- nibp=--/-- lat=194us total=423
+VitalWatch console dashboard          03:11:32   up 00:00:36
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.4 bpm              seq 323     0.1s ago   n=324
+  SpO2   SpO2  97.9 %  pulse   67.6 bpm  seq 81      0.3s ago   n=82
+  NIBP   123/81  mmHg             seq 16      1.4s ago   n=17
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  169.4 bpm   HR >150 bpm
+  SpO2      OK         97.9 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=190  last=9987us  mean=6024us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   82         0.6s ago    0
+  alarmd    UP       638995   434        0.1s ago    1
+  ecg       UP       622612   324        0.1s ago    0
+  spo2      UP       622613   82         0.3s ago    0
+  nibp      UP       622614   17         1.4s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=324    hr=167.4 spo2=-- nibp=--/-- lat=194us total=424
+[vitalsd] ECG  seq=325    hr=168.5 spo2=-- nibp=--/-- lat=295us total=425
+[vitalsd] ECG  seq=326    hr=169.2 spo2=-- nibp=--/-- lat=235us total=426
+[vitalsd] SpO2 seq=82     hr=67.6 spo2=98.3 nibp=--/-- lat=192us total=427
+[vitalsd] ECG  seq=327    hr=166.5 spo2=-- nibp=--/-- lat=163us total=428
+VitalWatch console dashboard          03:11:33   up 00:00:37
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  166.5 bpm              seq 327     0.2s ago   n=328
+  SpO2   SpO2  98.3 %  pulse   67.6 bpm  seq 82      0.4s ago   n=83
+  NIBP   123/81  mmHg             seq 16      2.5s ago   n=17
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  166.5 bpm   HR >150 bpm
+  SpO2      OK         98.3 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=195  last=9107us  mean=6058us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   83         0.7s ago    0
+  alarmd    UP       638995   439        0.2s ago    1
+  ecg       UP       622612   328        0.2s ago    0
+  spo2      UP       622613   83         0.4s ago    0
+  nibp      UP       622614   17         2.5s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=328    hr=168.2 spo2=-- nibp=--/-- lat=193us total=429
+[alarmd] sensor->alarm latency: n=52 min=270us mean=392us max=755us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        49 ########################################
+[alarmd]   500-1000us        3 ##
+[alarmd]   1000-2000us       0 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=329    hr=168.3 spo2=-- nibp=--/-- lat=178us total=430
+[vitalsd] ECG  seq=330    hr=168.8 spo2=-- nibp=--/-- lat=209us total=431
+[vitalsd] SpO2 seq=83     hr=67.0 spo2=97.9 nibp=--/-- lat=139us total=432
+[vitalsd] ECG  seq=331    hr=166.8 spo2=-- nibp=--/-- lat=181us total=433
+[vitalsd] ECG  seq=332    hr=168.0 spo2=-- nibp=--/-- lat=184us total=434
+VitalWatch console dashboard          03:11:34   up 00:00:38
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.0 bpm              seq 332     0.0s ago   n=333
+  SpO2   SpO2  97.9 %  pulse   67.0 bpm  seq 83      0.5s ago   n=84
+  NIBP   123/81  mmHg             seq 16      3.6s ago   n=17
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.0 bpm   HR >150 bpm
+  SpO2      OK         97.9 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=201  last=7954us  mean=6076us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   84         0.8s ago    0
+  alarmd    UP       638995   446        0.0s ago    1
+  ecg       UP       622612   333        0.0s ago    0
+  spo2      UP       622613   84         0.5s ago    0
+  nibp      UP       622614   17         3.6s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=333    hr=168.4 spo2=-- nibp=--/-- lat=203us total=435
+[vitalsd] ECG  seq=334    hr=168.1 spo2=-- nibp=--/-- lat=193us total=436
+[vitalsd] SpO2 seq=84     hr=68.1 spo2=98.0 nibp=--/-- lat=134us total=437
+[vitalsd] ECG  seq=335    hr=169.1 spo2=-- nibp=--/-- lat=242us total=438
+[vitalsd] ECG  seq=336    hr=166.9 spo2=-- nibp=--/-- lat=211us total=439
+VitalWatch console dashboard          03:11:36   up 00:00:39
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  166.9 bpm              seq 336     0.1s ago   n=337
+  SpO2   SpO2  98.0 %  pulse   68.1 bpm  seq 84      0.6s ago   n=85
+  NIBP   123/81  mmHg             seq 16      4.7s ago   n=17
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  166.9 bpm   HR >150 bpm
+  SpO2      OK         98.0 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=206  last=1964us  mean=6095us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   85         0.9s ago    0
+  alarmd    UP       638995   451        0.1s ago    1
+  ecg       UP       622612   337        0.1s ago    0
+  spo2      UP       622613   85         0.6s ago    0
+  nibp      UP       622614   17         4.7s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=337    hr=168.4 spo2=-- nibp=--/-- lat=188us total=440
+[vitalsd] NIBP seq=17     hr=-- spo2=-- nibp=123/80 lat=195us total=441
+[vitalsd] ECG  seq=338    hr=167.1 spo2=-- nibp=--/-- lat=175us total=442
+[vitalsd] SpO2 seq=85     hr=69.0 spo2=98.3 nibp=--/-- lat=136us total=443
+[vitalsd] ECG  seq=339    hr=166.6 spo2=-- nibp=--/-- lat=153us total=444
+[vitalsd] ECG  seq=340    hr=167.6 spo2=-- nibp=--/-- lat=243us total=445
+[vitalsd] ECG  seq=341    hr=169.2 spo2=-- nibp=--/-- lat=165us total=446
+VitalWatch console dashboard          03:11:37   up 00:00:41
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.6 bpm              seq 340     0.2s ago   n=341
+  SpO2   SpO2  98.3 %  pulse   69.0 bpm  seq 85      0.8s ago   n=86
+  NIBP   123/80  mmHg             seq 17      0.8s ago   n=18
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  167.6 bpm   HR >150 bpm
+  SpO2      OK         98.3 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=212  last=9881us  mean=6142us  max=19967us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   87         0.0s ago    0
+  alarmd    UP       638995   458        0.0s ago    1
+  ecg       UP       622612   342        0.0s ago    0
+  spo2      UP       622613   86         0.8s ago    0
+  nibp      UP       622614   18         0.8s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=86     hr=69.7 spo2=98.3 nibp=--/-- lat=346us total=447
+[vitalsd] ECG  seq=342    hr=169.0 spo2=-- nibp=--/-- lat=1281us total=448
+[vitalsd] ECG  seq=343    hr=169.4 spo2=-- nibp=--/-- lat=159us total=449
+[vitalsd] ECG  seq=344    hr=166.9 spo2=-- nibp=--/-- lat=223us total=450
+[vitalsd] ECG  seq=345    hr=168.9 spo2=-- nibp=--/-- lat=188us total=451
+VitalWatch console dashboard          03:11:38   up 00:00:42
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.9 bpm              seq 345     0.1s ago   n=346
+  SpO2   SpO2  98.3 %  pulse   69.7 bpm  seq 86      0.9s ago   n=87
+  NIBP   123/80  mmHg             seq 17      1.9s ago   n=18
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.9 bpm   HR >150 bpm
+  SpO2      OK         98.3 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=218  last=1042us  mean=6257us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   88         0.1s ago    0
+  alarmd    UP       638995   463        0.1s ago    1
+  ecg       UP       622612   346        0.1s ago    0
+  spo2      UP       622613   87         0.9s ago    0
+  nibp      UP       622614   18         1.9s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=87     hr=69.7 spo2=98.3 nibp=--/-- lat=208us total=452
+[vitalsd] ECG  seq=346    hr=168.4 spo2=-- nibp=--/-- lat=154us total=453
+[vitalsd] ECG  seq=347    hr=168.2 spo2=-- nibp=--/-- lat=190us total=454
+[vitalsd] ECG  seq=348    hr=169.4 spo2=-- nibp=--/-- lat=207us total=455
+[alarmd] sensor->alarm latency: n=78 min=262us mean=395us max=1372us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         0 
+[alarmd]   250-500us        73 ########################################
+[alarmd]   500-1000us        4 ##
+[alarmd]   1000-2000us       1 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=349    hr=168.6 spo2=-- nibp=--/-- lat=221us total=456
+VitalWatch console dashboard          03:11:39   up 00:00:43
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 349     0.2s ago   n=350
+  SpO2   SpO2  98.3 %  pulse   69.7 bpm  seq 87      1.0s ago   n=88
+  NIBP   123/80  mmHg             seq 17      3.0s ago   n=18
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.6 bpm   HR >150 bpm
+  SpO2      OK         98.3 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=223  last=11034us  mean=6306us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   89         0.3s ago    0
+  alarmd    UP       638995   469        0.2s ago    1
+  ecg       UP       622612   350        0.2s ago    0
+  spo2      UP       622613   88         1.0s ago    0
+  nibp      UP       622614   18         3.0s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+/data/vitalwatch/fault_inject stall ecg
+[vitalsd] SpO2 seq=88     hr=71.3 spo2=97.9 nibp=--/-- lat=118us total=457
+[vitalsd] ECG  seq=350    hr=169.5 spo2=-- nibp=--/-- lat=126us total=458
+[fault_inject] 03:11:39.408 FAULT INJECTED: SIGSTOP -> ecg (pid 622612)
+# [vitalsd] SpO2 seq=89     hr=71.5 spo2=98.0 nibp=--/-- lat=192us total=459
+VitalWatch console dashboard          03:11:40   up 00:00:44
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.5 bpm              seq 350     1.0s ago   n=351
+  SpO2   SpO2  98.0 %  pulse   71.5 bpm  seq 89      0.1s ago   n=90
+  NIBP   123/80  mmHg             seq 17      4.1s ago   n=18
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   71.5 bpm   HR <50 bpm
+  SpO2      OK         98.0 %     in range
+  NIBPsys   OK          123 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=226  last=8981us  mean=6333us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   90         0.4s ago    0
+  alarmd    UP       638995   472        0.1s ago    1
+  ecg       UP       622612   351        1.1s ago    0
+  spo2      UP       622613   90         0.1s ago    0
+  nibp      UP       622614   18         4.1s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] NIBP seq=18     hr=-- spo2=-- nibp=120/80 lat=212us total=460
+[vitalsd] SpO2 seq=90     hr=71.9 spo2=98.5 nibp=--/-- lat=220us total=461
+[alarmd] --- alarm cleared: HR back in range (HR=71.9 bpm) sensor=SpO2 seq=90 ---
+[watchdog] (+  90.51s) status: vitalsd=up(pid 622608, restarts 0) | alarmd=up(pid 638995, restarts 1) | ecg=up(pid 622612, restarts 0) | spo2=up(pid 622613, restarts 0) | nibp=up(pid 622614, restarts 0)
+VitalWatch console dashboard          03:11:41   up 00:00:45
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.5 bpm              seq 350     2.2s ago   n=351
+  SpO2   SpO2  98.5 %  pulse   71.9 bpm  seq 90      0.2s ago   n=91
+  NIBP   120/80  mmHg             seq 18      0.2s ago   n=19
+
+ ALARM STATE: OK
+  HR        OK         71.9 bpm   in range
+  SpO2      OK         98.5 %     in range
+  NIBPsys   OK          120 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=228  last=3814us  mean=6333us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   91         0.5s ago    0
+  alarmd    UP       638995   474        0.2s ago    1
+  ecg       UP       622612   351        2.2s ago    0
+  spo2      UP       622613   91         0.2s ago    0
+  nibp      UP       622614   19         0.2s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=91     hr=73.7 spo2=98.0 nibp=--/-- lat=197us total=462
+VitalWatch console dashboard          03:11:42   up 00:00:46
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.5 bpm              seq 350     3.3s ago   n=351
+  SpO2   SpO2  98.0 %  pulse   73.7 bpm  seq 91      0.3s ago   n=92
+  NIBP   120/80  mmHg             seq 18      1.3s ago   n=19
+
+ ALARM STATE: OK
+  HR        OK         73.7 bpm   in range
+  SpO2      OK         98.0 %     in range
+  NIBPsys   OK          120 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=229  last=7985us  mean=6341us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   92         0.6s ago    0
+  alarmd    UP       638995   475        0.3s ago    1
+  ecg       UP       622612   351        3.3s ago    0
+  spo2      UP       622613   92         0.3s ago    0
+  nibp      UP       622614   19         1.3s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=92     hr=74.8 spo2=98.4 nibp=--/-- lat=209us total=463
+[watchdog] 03:11:43.450 (+  92.51s) FAULT DETECTED: ecg (pid 622612) is STALLED - heartbeat frozen for 4.0s (bound 4.0s)
+VitalWatch console dashboard          03:11:43   up 00:00:47
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.5 bpm              seq 350     4.4s ago   n=351
+  SpO2   SpO2  98.4 %  pulse   74.8 bpm  seq 92      0.4s ago   n=93
+  NIBP   120/80  mmHg             seq 18      2.5s ago   n=19
+
+ ALARM STATE: OK
+  HR        OK         74.8 bpm   in range
+  SpO2      OK         98.4 %     in range
+  NIBPsys   OK          120 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=230  last=5017us  mean=6335us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   93         0.7s ago    0
+  alarmd    UP       638995   476        0.4s ago    1
+  ecg       STALE    622612   351        4.4s ago    0
+  spo2      UP       622613   93         0.4s ago    0
+  nibp      UP       622614   19         2.5s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[alarmd] sensor->alarm latency: n=86 min=230us mean=395us max=1372us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         1 
+[alarmd]   250-500us        79 ########################################
+[alarmd]   500-1000us        5 ##
+[alarmd]   1000-2000us       1 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[watchdog] 03:11:43.964 (+  93.03s) RESTARTED ecg -> pid 651284 (restart #1)
+[sensor_sim] ecg -> /dev/vitals, continuous at 4.0 Hz, scenario=tachy
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=252us total=464
+[vitalsd] ECG  seq=1      hr=79.0 spo2=-- nibp=--/-- lat=221us total=465
+[vitalsd] SpO2 seq=93     hr=74.1 spo2=98.1 nibp=--/-- lat=179us total=466
+[vitalsd] ECG  seq=2      hr=85.2 spo2=-- nibp=--/-- lat=202us total=467
+[vitalsd] ECG  seq=3      hr=91.7 spo2=-- nibp=--/-- lat=152us total=468
+VitalWatch console dashboard          03:11:44   up 00:00:48
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR   91.7 bpm              seq 3       0.1s ago   n=355
+  SpO2   SpO2  98.1 %  pulse   74.1 bpm  seq 93      0.5s ago   n=94
+  NIBP   120/80  mmHg             seq 18      3.6s ago   n=19
+
+ ALARM STATE: OK
+  HR        OK         91.7 bpm   in range
+  SpO2      OK         98.1 %     in range
+  NIBPsys   OK          120 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=235  last=9065us  mean=6363us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   94         0.8s ago    0
+  alarmd    UP       638995   482        0.1s ago    1
+  ecg       UP       651284   355        0.1s ago    1
+  spo2      UP       622613   94         0.5s ago    0
+  nibp      UP       622614   19         3.6s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=4      hr=100.3 spo2=-- nibp=--/-- lat=156us total=469
+[vitalsd] ECG  seq=5      hr=105.6 spo2=-- nibp=--/-- lat=213us total=470
+[vitalsd] SpO2 seq=94     hr=75.2 spo2=98.0 nibp=--/-- lat=209us total=471
+[vitalsd] ECG  seq=6      hr=114.4 spo2=-- nibp=--/-- lat=221us total=472
+[vitalsd] ECG  seq=7      hr=119.8 spo2=-- nibp=--/-- lat=156us total=473
+VitalWatch console dashboard          03:11:45   up 00:00:49
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  119.8 bpm              seq 7       0.2s ago   n=359
+  SpO2   SpO2  98.0 %  pulse   75.2 bpm  seq 94      0.6s ago   n=95
+  NIBP   120/80  mmHg             seq 18      4.7s ago   n=19
+
+ ALARM STATE: OK
+  HR        OK        119.8 bpm   in range
+  SpO2      OK         98.0 %     in range
+  NIBPsys   OK          120 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=240  last=1970us  mean=6364us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   95         0.9s ago    0
+  alarmd    UP       638995   487        0.2s ago    1
+  ecg       UP       651284   359        0.2s ago    1
+  spo2      UP       622613   95         0.6s ago    0
+  nibp      UP       622614   19         4.7s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=8      hr=128.8 spo2=-- nibp=--/-- lat=197us total=474
+[vitalsd] ECG  seq=9      hr=135.6 spo2=-- nibp=--/-- lat=195us total=475
+[alarmd] *** ALARM WARNING: HR=135.6 bpm (limit >120 bpm) sensor=ECG seq=9 lat=435us ***
+[vitalsd] NIBP seq=19     hr=-- spo2=-- nibp=124/81 lat=183us total=476
+[vitalsd] SpO2 seq=95     hr=76.0 spo2=98.1 nibp=--/-- lat=196us total=477
+[vitalsd] ECG  seq=10     hr=140.6 spo2=-- nibp=--/-- lat=213us total=478
+[vitalsd] ECG  seq=11     hr=149.2 spo2=-- nibp=--/-- lat=239us total=479
+[vitalsd] ECG  seq=12     hr=154.5 spo2=-- nibp=--/-- lat=192us total=480
+VitalWatch console dashboard          03:11:47   up 00:00:51
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  154.5 bpm              seq 12      0.1s ago   n=364
+  SpO2   SpO2  98.1 %  pulse   76.0 bpm  seq 95      0.7s ago   n=96
+  NIBP   124/81  mmHg             seq 19      0.8s ago   n=20
+
+ ALARM STATE: WARNING   (HR >150 bpm)
+  HR        WARNING   154.5 bpm   HR >150 bpm
+  SpO2      OK         98.1 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=247  last=3679us  mean=6360us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   97         0.0s ago    0
+  alarmd    UP       638995   494        0.1s ago    1
+  ecg       UP       651284   364        0.1s ago    1
+  spo2      UP       622613   96         0.7s ago    0
+  nibp      UP       622614   20         0.8s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=13     hr=162.6 spo2=-- nibp=--/-- lat=238us total=481
+[alarmd] *** ALARM CRITICAL: HR=162.6 bpm (limit >150 bpm) sensor=ECG seq=13 lat=422us ***
+[vitalsd] SpO2 seq=96     hr=76.0 spo2=97.9 nibp=--/-- lat=195us total=482
+[vitalsd] ECG  seq=14     hr=168.0 spo2=-- nibp=--/-- lat=186us total=483
+[vitalsd] ECG  seq=15     hr=169.4 spo2=-- nibp=--/-- lat=204us total=484
+[vitalsd] ECG  seq=16     hr=168.2 spo2=-- nibp=--/-- lat=185us total=485
+VitalWatch console dashboard          03:11:48   up 00:00:52
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.2 bpm              seq 16      0.2s ago   n=368
+  SpO2   SpO2  97.9 %  pulse   76.0 bpm  seq 96      0.8s ago   n=97
+  NIBP   124/81  mmHg             seq 19      1.9s ago   n=20
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.2 bpm   HR >150 bpm
+  SpO2      OK         97.9 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=252  last=3927us  mean=6300us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   98         0.1s ago    0
+  alarmd    UP       638995   499        0.2s ago    1
+  ecg       UP       651284   368        0.2s ago    1
+  spo2      UP       622613   97         0.8s ago    0
+  nibp      UP       622614   20         1.9s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=17     hr=169.0 spo2=-- nibp=--/-- lat=223us total=486
+[vitalsd] SpO2 seq=97     hr=77.1 spo2=98.0 nibp=--/-- lat=227us total=487
+[vitalsd] ECG  seq=18     hr=166.5 spo2=-- nibp=--/-- lat=228us total=488
+[vitalsd] ECG  seq=19     hr=169.5 spo2=-- nibp=--/-- lat=184us total=489
+[alarmd] sensor->alarm latency: n=112 min=230us mean=397us max=1372us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         1 
+[alarmd]   250-500us       104 ########################################
+[alarmd]   500-1000us        6 ##
+[alarmd]   1000-2000us       1 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=20     hr=167.8 spo2=-- nibp=--/-- lat=200us total=490
+[vitalsd] ECG  seq=21     hr=168.6 spo2=-- nibp=--/-- lat=209us total=491
+VitalWatch console dashboard          03:11:49   up 00:00:53
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 21      0.0s ago   n=373
+  SpO2   SpO2  98.0 %  pulse   77.1 bpm  seq 97      0.9s ago   n=98
+  NIBP   124/81  mmHg             seq 19      3.0s ago   n=20
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.6 bpm   HR >150 bpm
+  SpO2      OK         98.0 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=258  last=5857us  mean=6241us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   99         0.2s ago    0
+  alarmd    UP       638995   506        0.0s ago    1
+  ecg       UP       651284   373        0.0s ago    1
+  spo2      UP       622613   98         0.9s ago    0
+  nibp      UP       622614   20         3.0s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=98     hr=75.2 spo2=97.6 nibp=--/-- lat=192us total=492
+[vitalsd] ECG  seq=22     hr=167.4 spo2=-- nibp=--/-- lat=233us total=493
+[vitalsd] ECG  seq=23     hr=166.8 spo2=-- nibp=--/-- lat=195us total=494
+[vitalsd] ECG  seq=24     hr=169.5 spo2=-- nibp=--/-- lat=232us total=495
+[vitalsd] ECG  seq=25     hr=168.5 spo2=-- nibp=--/-- lat=194us total=496
+[vitalsd] SpO2 seq=99     hr=77.3 spo2=97.8 nibp=--/-- lat=205us total=497
+VitalWatch console dashboard          03:11:50   up 00:00:54
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.5 bpm              seq 25      0.1s ago   n=377
+  SpO2   SpO2  97.8 %  pulse   77.3 bpm  seq 99      0.0s ago   n=100
+  NIBP   124/81  mmHg             seq 19      4.1s ago   n=20
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   77.3 bpm   HR <50 bpm
+  SpO2      OK         97.8 %     in range
+  NIBPsys   OK          124 mmHg  in range
+  NIBPdia   OK           81 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=264  last=5873us  mean=6185us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   100        0.3s ago    0
+  alarmd    UP       638995   512        0.0s ago    1
+  ecg       UP       651284   377        0.1s ago    1
+  spo2      UP       622613   100        0.0s ago    0
+  nibp      UP       622614   20         4.1s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=26     hr=169.0 spo2=-- nibp=--/-- lat=189us total=498
+[vitalsd] ECG  seq=27     hr=168.4 spo2=-- nibp=--/-- lat=199us total=499
+[vitalsd] ECG  seq=28     hr=168.5 spo2=-- nibp=--/-- lat=195us total=500
+[vitalsd] ECG  seq=29     hr=169.3 spo2=-- nibp=--/-- lat=190us total=501
+[vitalsd] NIBP seq=20     hr=-- spo2=-- nibp=121/80 lat=117us total=502
+[vitalsd] SpO2 seq=100    hr=77.2 spo2=98.0 nibp=--/-- lat=203us total=503
+VitalWatch console dashboard          03:11:51   up 00:00:55
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.3 bpm              seq 29      0.2s ago   n=381
+  SpO2   SpO2  98.0 %  pulse   77.2 bpm  seq 100     0.1s ago   n=101
+  NIBP   121/80  mmHg             seq 20      0.2s ago   n=21
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   77.2 bpm   HR <50 bpm
+  SpO2      OK         98.0 %     in range
+  NIBPsys   OK          121 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=270  last=3787us  mean=6161us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   101        0.4s ago    0
+  alarmd    UP       638995   518        0.1s ago    1
+  ecg       UP       651284   381        0.2s ago    1
+  spo2      UP       622613   101        0.1s ago    0
+  nibp      UP       622614   21         0.2s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=30     hr=167.0 spo2=-- nibp=--/-- lat=205us total=504
+[vitalsd] ECG  seq=31     hr=167.4 spo2=-- nibp=--/-- lat=210us total=505
+[vitalsd] ECG  seq=32     hr=166.9 spo2=-- nibp=--/-- lat=184us total=506
+[vitalsd] ECG  seq=33     hr=167.9 spo2=-- nibp=--/-- lat=200us total=507
+[vitalsd] SpO2 seq=101    hr=75.6 spo2=97.3 nibp=--/-- lat=193us total=508
+[vitalsd] ECG  seq=34     hr=169.0 spo2=-- nibp=--/-- lat=195us total=509
+VitalWatch console dashboard          03:11:52   up 00:00:56
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  169.0 bpm              seq 34      0.1s ago   n=386
+  SpO2   SpO2  97.3 %  pulse   75.6 bpm  seq 101     0.2s ago   n=102
+  NIBP   121/80  mmHg             seq 20      1.3s ago   n=21
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  169.0 bpm   HR >150 bpm
+  SpO2      OK         97.3 %     in range
+  NIBPsys   OK          121 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=276  last=8060us  mean=6166us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   102        0.5s ago    0
+  alarmd    UP       638995   524        0.1s ago    1
+  ecg       UP       651284   386        0.1s ago    1
+  spo2      UP       622613   102        0.2s ago    0
+  nibp      UP       622614   21         1.3s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=35     hr=166.7 spo2=-- nibp=--/-- lat=195us total=510
+[vitalsd] ECG  seq=36     hr=166.7 spo2=-- nibp=--/-- lat=194us total=511
+[vitalsd] ECG  seq=37     hr=166.8 spo2=-- nibp=--/-- lat=197us total=512
+[vitalsd] SpO2 seq=102    hr=75.4 spo2=97.6 nibp=--/-- lat=264us total=513
+[vitalsd] ECG  seq=38     hr=167.2 spo2=-- nibp=--/-- lat=296us total=514
+VitalWatch console dashboard          03:11:53   up 00:00:57
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.2 bpm              seq 38      0.2s ago   n=390
+  SpO2   SpO2  97.6 %  pulse   75.4 bpm  seq 102     0.3s ago   n=103
+  NIBP   121/80  mmHg             seq 20      2.4s ago   n=21
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  167.2 bpm   HR >150 bpm
+  SpO2      OK         97.6 %     in range
+  NIBPsys   OK          121 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=281  last=8108us  mean=6155us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   103        0.6s ago    0
+  alarmd    UP       638995   529        0.2s ago    1
+  ecg       UP       651284   390        0.2s ago    1
+  spo2      UP       622613   103        0.3s ago    0
+  nibp      UP       622614   21         2.4s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=39     hr=168.6 spo2=-- nibp=--/-- lat=191us total=515
+[alarmd] sensor->alarm latency: n=138 min=230us mean=396us max=1372us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 
+[alarmd]   250-500us       127 ########################################
+[alarmd]   500-1000us        8 ##
+[alarmd]   1000-2000us       1 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=40     hr=167.4 spo2=-- nibp=--/-- lat=195us total=516
+[vitalsd] ECG  seq=41     hr=168.0 spo2=-- nibp=--/-- lat=195us total=517
+[vitalsd] SpO2 seq=103    hr=75.7 spo2=97.4 nibp=--/-- lat=209us total=518
+[vitalsd] ECG  seq=42     hr=169.4 spo2=-- nibp=--/-- lat=207us total=519
+[vitalsd] ECG  seq=43     hr=167.1 spo2=-- nibp=--/-- lat=199us total=520
+VitalWatch console dashboard          03:11:54   up 00:00:58
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  167.1 bpm              seq 43      0.0s ago   n=395
+  SpO2   SpO2  97.4 %  pulse   75.7 bpm  seq 103     0.4s ago   n=104
+  NIBP   121/80  mmHg             seq 20      3.5s ago   n=21
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  167.1 bpm   HR >150 bpm
+  SpO2      OK         97.4 %     in range
+  NIBPsys   OK          121 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=287  last=1104us  mean=6138us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   104        0.8s ago    0
+  alarmd    UP       638995   536        0.0s ago    1
+  ecg       UP       651284   395        0.0s ago    1
+  spo2      UP       622613   104        0.4s ago    0
+  nibp      UP       622614   21         3.5s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=44     hr=166.8 spo2=-- nibp=--/-- lat=201us total=521
+[vitalsd] ECG  seq=45     hr=168.2 spo2=-- nibp=--/-- lat=244us total=522
+[vitalsd] SpO2 seq=104    hr=74.8 spo2=97.2 nibp=--/-- lat=190us total=523
+[vitalsd] ECG  seq=46     hr=169.2 spo2=-- nibp=--/-- lat=223us total=524
+[vitalsd] ECG  seq=47     hr=166.7 spo2=-- nibp=--/-- lat=198us total=525
+VitalWatch console dashboard          03:11:55   up 00:00:59
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  166.7 bpm              seq 47      0.1s ago   n=399
+  SpO2   SpO2  97.2 %  pulse   74.8 bpm  seq 104     0.6s ago   n=105
+  NIBP   121/80  mmHg             seq 20      4.6s ago   n=21
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  166.7 bpm   HR >150 bpm
+  SpO2      OK         97.2 %     in range
+  NIBPsys   OK          121 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=292  last=2692us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   105        0.9s ago    0
+  alarmd    UP       638995   541        0.1s ago    1
+  ecg       UP       651284   399        0.1s ago    1
+  spo2      UP       622613   105        0.6s ago    0
+  nibp      UP       622614   21         4.7s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=48     hr=169.1 spo2=-- nibp=--/-- lat=195us total=526
+[vitalsd] NIBP seq=21     hr=-- spo2=-- nibp=126/80 lat=200us total=527
+[vitalsd] ECG  seq=49     hr=167.1 spo2=-- nibp=--/-- lat=156us total=528
+[vitalsd] SpO2 seq=105    hr=74.4 spo2=97.8 nibp=--/-- lat=215us total=529
+[watchdog] (+ 105.56s) status: vitalsd=up(pid 622608, restarts 0) | alarmd=up(pid 638995, restarts 1) | ecg=up(pid 651284, restarts 1) | spo2=up(pid 622613, restarts 0) | nibp=up(pid 622614, restarts 0)
+[vitalsd] ECG  seq=50     hr=169.4 spo2=-- nibp=--/-- lat=196us total=530
+[vitalsd] ECG  seq=51     hr=168.2 spo2=-- nibp=--/-- lat=243us total=531
+VitalWatch console dashboard          03:11:57   up 00:01:01
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.2 bpm              seq 51      0.2s ago   n=403
+  SpO2   SpO2  97.8 %  pulse   74.4 bpm  seq 105     0.7s ago   n=106
+  NIBP   126/80  mmHg             seq 21      0.8s ago   n=22
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.2 bpm   HR >150 bpm
+  SpO2      OK         97.8 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=298  last=5865us  mean=6133us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   106        1.0s ago    0
+  alarmd    UP       638995   547        0.2s ago    1
+  ecg       UP       651284   403        0.2s ago    1
+  spo2      UP       622613   106        0.7s ago    0
+  nibp      UP       622614   22         0.8s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=52     hr=168.7 spo2=-- nibp=--/-- lat=221us total=532
+[vitalsd] ECG  seq=53     hr=167.2 spo2=-- nibp=--/-- lat=297us total=533
+[vitalsd] SpO2 seq=106    hr=73.8 spo2=97.7 nibp=--/-- lat=179us total=534
+[vitalsd] ECG  seq=54     hr=169.2 spo2=-- nibp=--/-- lat=175us total=535
+[vitalsd] ECG  seq=55     hr=166.5 spo2=-- nibp=--/-- lat=200us total=536
+[vitalsd] ECG  seq=56     hr=168.3 spo2=-- nibp=--/-- lat=178us total=537
+VitalWatch console dashboard          03:11:58   up 00:01:02
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.3 bpm              seq 56      0.1s ago   n=408
+  SpO2   SpO2  97.7 %  pulse   73.8 bpm  seq 106     0.8s ago   n=107
+  NIBP   126/80  mmHg             seq 21      1.9s ago   n=22
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.3 bpm   HR >150 bpm
+  SpO2      OK         97.7 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=304  last=7044us  mean=6114us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   108        0.1s ago    0
+  alarmd    UP       638995   553        0.1s ago    1
+  ecg       UP       651284   408        0.1s ago    1
+  spo2      UP       622613   107        0.8s ago    0
+  nibp      UP       622614   22         1.9s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=57     hr=167.9 spo2=-- nibp=--/-- lat=195us total=538
+[vitalsd] SpO2 seq=107    hr=72.3 spo2=97.3 nibp=--/-- lat=184us total=539
+[vitalsd] ECG  seq=58     hr=166.5 spo2=-- nibp=--/-- lat=194us total=540
+[vitalsd] ECG  seq=59     hr=166.8 spo2=-- nibp=--/-- lat=195us total=541
+[alarmd] sensor->alarm latency: n=164 min=230us mean=403us max=1650us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 
+[alarmd]   250-500us       151 ########################################
+[alarmd]   500-1000us        9 ##
+[alarmd]   1000-2000us       2 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=60     hr=168.9 spo2=-- nibp=--/-- lat=185us total=542
+VitalWatch console dashboard          03:11:59   up 00:01:03
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.9 bpm              seq 60      0.2s ago   n=412
+  SpO2   SpO2  97.3 %  pulse   72.3 bpm  seq 107     0.9s ago   n=108
+  NIBP   126/80  mmHg             seq 21      3.0s ago   n=22
+
+ ALARM STATE: CRITICAL   (HR >150 bpm)
+  HR        CRITICAL  168.9 bpm   HR >150 bpm
+  SpO2      OK         97.3 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=309  last=8148us  mean=6103us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       622608   109        0.2s ago    0
+  alarmd    UP       638995   559        0.2s ago    1
+  ecg       UP       651284   412        0.2s ago    1
+  spo2      UP       622613   108        0.9s ago    0
+  nibp      UP       622614   22         3.0s ago    0
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=61     hr=168.6 spo2=-- nibp=--/-- lat=249us total=543
+[vitalsd] SpO2 seq=108    hr=73.6 spo2=97.0 nibp=--/-- lat=250us total=544
+/data/vitalwatch/fault_inject kill vitalsd
+[fault_inject] 03:11:59.476 FAULT INJECTED: SIGKILL -> vitalsd (pid 622608)
+# [watchdog] 03:11:59.501 (+ 108.56s) FAULT DETECTED: vitalsd (pid 622608) is DEAD - killed by signal 9, after 108.5s uptime
+write /dev/vitals: Bad file descriptor
+[watchdog] 03:12:00.012 (+ 109.07s) RESTARTED vitalsd -> pid 663568 (restart #1)
+[watchdog] 03:12:00.013 (+ 109.08s) stopping sensor ecg (dependency restart)
+[watchdog] 03:12:00.015 (+ 109.08s) stopping sensor spo2 (dependency restart)
+[watchdog] 03:12:00.118 (+ 109.18s) stopping sensor nibp (dependency restart)
+[vitalsd] vitals ring up at /dev/shmem/vitals_ring (256 entries)
+[vitalsd] watchdog heartbeat on (slot 0)
+[vitalsd] /dev/vitals resource manager up (pid 663568)
+[watchdog] 03:12:00.221 (+ 109.28s) stopping alarmd (dependency restart)
+[alarmd] supervisor stopping - 167 readings evaluated, alarms raised: HR=3 SpO2=0 NIBPsys=0 NIBPdia=0
+[alarmd] sensor->alarm latency: n=167 min=230us mean=403us max=1650us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         2 
+[alarmd]   250-500us       154 ########################################
+[alarmd]   500-1000us        9 ##
+[alarmd]   1000-2000us       2 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[watchdog] 03:12:00.338 (+ 109.40s) RESTARTED alarmd -> pid 679955 (dependency: vitalsd restarted; restart #2, 0.01s after detection)
+[watchdog] 03:12:00.347 (+ 109.41s) RESTARTED ecg -> pid 679956 (dependency: vitalsd restarted; restart #2, 0.01s after detection)
+[watchdog] 03:12:00.362 (+ 109.42s) RESTARTED spo2 -> pid 679957 (dependency: vitalsd restarted; restart #1, 0.01s after detection)
+[watchdog] 03:12:00.380 (+ 109.45s) RESTARTED nibp -> pid 679958 (dependency: vitalsd restarted; restart #1, 0.01s after detection)
+[sensor_sim] ecg -> /dev/vitals, continuous at 4.0 Hz, scenario=tachy
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=496us total=1
+[sensor_sim] spo2 -> /dev/vitals, continuous at 1.0 Hz
+[vitalsd] SpO2 seq=0      hr=71.2 spo2=97.2 nibp=--/-- lat=170us total=2
+[alarmd] VitalWatch alarm supervisor (pid 679955, SCHED_FIFO prio 50)
+[vitalsd] subscriber #0 registered (pid 679955, pulse code 1)
+[alarmd] subscribed to /dev/vitals stream (ring + pulse notification)
+[sensor_sim] nibp -> /dev/vitals, continuous at 0.2 Hz
+[alarmd] watchdog heartbeat on (slot 1)
+[alarmd] supervisor live - rules: HR 40-150 (warn 50-120) bpm, SpO2 >=88 (warn <94) %, NIBP sys 70-180 (warn 90-140), dia 40-120 (warn 50-90) mmHg; confirm=2 readings
+[vitalsd] NIBP seq=0      hr=-- spo2=-- nibp=119/79 lat=183us total=3
+VitalWatch console dashboard          03:12:00   up 00:01:04
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      1.2s ago   n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     1.2s ago   n=109
+  NIBP   126/80  mmHg             seq 21      4.3s ago   n=22
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   110        0.4s ago    1
+  alarmd    UP       679955   562        0.1s ago    2
+  ecg       UP       679956   414        0.2s ago    2
+  spo2      UP       679957   110        0.2s ago    1
+  nibp      UP       679958   23         0.1s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=1      hr=79.0 spo2=-- nibp=--/-- lat=179us total=4
+[vitalsd] ECG  seq=2      hr=85.2 spo2=-- nibp=--/-- lat=155us total=5
+[vitalsd] ECG  seq=3      hr=91.7 spo2=-- nibp=--/-- lat=182us total=6
+[vitalsd] ECG  seq=4      hr=100.3 spo2=-- nibp=--/-- lat=145us total=7
+[vitalsd] SpO2 seq=1      hr=73.2 spo2=97.7 nibp=--/-- lat=108us total=8
+[vitalsd] ECG  seq=5      hr=105.6 spo2=-- nibp=--/-- lat=191us total=9
+VitalWatch console dashboard          03:12:01   up 00:01:05
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      2.3s ago   n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     2.3s ago   n=109
+  NIBP   126/80  mmHg             seq 21      5.4s ago   n=22
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   111        0.6s ago    1
+  alarmd    UP       679955   568        0.0s ago    2
+  ecg       UP       679956   419        0.0s ago    2
+  spo2      UP       679957   111        0.3s ago    1
+  nibp      UP       679958   23         1.2s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=6      hr=114.4 spo2=-- nibp=--/-- lat=190us total=10
+[vitalsd] ECG  seq=7      hr=119.8 spo2=-- nibp=--/-- lat=384us total=11
+[vitalsd] ECG  seq=8      hr=128.8 spo2=-- nibp=--/-- lat=206us total=12
+[vitalsd] SpO2 seq=2      hr=73.6 spo2=97.8 nibp=--/-- lat=129us total=13
+[vitalsd] ECG  seq=9      hr=135.6 spo2=-- nibp=--/-- lat=206us total=14
+VitalWatch console dashboard          03:12:02   up 00:01:06
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      3.4s ago   n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     3.4s ago   n=109
+  NIBP   126/80  mmHg             seq 21      6.5s ago   n=22
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   112        0.7s ago    1
+  alarmd    UP       679955   573        0.1s ago    2
+  ecg       UP       679956   423        0.1s ago    2
+  spo2      UP       679957   112        0.4s ago    1
+  nibp      UP       679958   23         2.3s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=10     hr=140.6 spo2=-- nibp=--/-- lat=143us total=15
+[alarmd] *** ALARM WARNING: HR=140.6 bpm (limit >120 bpm) sensor=ECG seq=10 lat=418us ***
+[vitalsd] ECG  seq=11     hr=149.2 spo2=-- nibp=--/-- lat=189us total=16
+[vitalsd] SpO2 seq=3      hr=73.4 spo2=98.0 nibp=--/-- lat=180us total=17
+[vitalsd] ECG  seq=12     hr=154.5 spo2=-- nibp=--/-- lat=70us total=18
+[vitalsd] ECG  seq=13     hr=162.6 spo2=-- nibp=--/-- lat=211us total=19
+[alarmd] *** ALARM CRITICAL: HR=162.6 bpm (limit >150 bpm) sensor=ECG seq=13 lat=391us ***
+VitalWatch console dashboard          03:12:03   up 00:01:07
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      4.5s ago   n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     4.5s ago   n=109
+  NIBP   126/80  mmHg             seq 21      7.6s ago   n=22
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   113        0.8s ago    1
+  alarmd    UP       679955   578        0.2s ago    2
+  ecg       UP       679956   427        0.2s ago    2
+  spo2      UP       679957   113        0.5s ago    1
+  nibp      UP       679958   23         3.4s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=14     hr=168.0 spo2=-- nibp=--/-- lat=224us total=20
+[vitalsd] ECG  seq=15     hr=169.4 spo2=-- nibp=--/-- lat=198us total=21
+[vitalsd] SpO2 seq=4      hr=74.1 spo2=97.6 nibp=--/-- lat=176us total=22
+[vitalsd] ECG  seq=16     hr=168.2 spo2=-- nibp=--/-- lat=112us total=23
+[vitalsd] ECG  seq=17     hr=169.0 spo2=-- nibp=--/-- lat=200us total=24
+[vitalsd] ECG  seq=18     hr=166.5 spo2=-- nibp=--/-- lat=176us total=25
+VitalWatch console dashboard          03:12:05   up 00:01:08
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      5.6s ago   n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     5.6s ago   n=109
+  NIBP   126/80  mmHg             seq 21      8.7s ago   n=22
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   114        0.9s ago    1
+  alarmd    UP       679955   584        0.1s ago    2
+  ecg       UP       679956   432        0.1s ago    2
+  spo2      UP       679957   114        0.6s ago    1
+  nibp      UP       679958   23         4.6s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=19     hr=169.5 spo2=-- nibp=--/-- lat=201us total=26
+[vitalsd] SpO2 seq=5      hr=74.4 spo2=97.7 nibp=--/-- lat=199us total=27
+[vitalsd] ECG  seq=20     hr=167.8 spo2=-- nibp=--/-- lat=117us total=28
+[alarmd] sensor->alarm latency: n=26 min=163us mean=357us max=592us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         4 #######
+[vitalsd] NIBP seq=1      hr=-- spo2=-- nibp=119/80 lat=110us total=29
+[alarmd]   250-500us        21 ########################################
+[alarmd]   500-1000us        1 #
+[alarmd]   1000-2000us       0 
+[alarmd]   2000-5000us       0 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] ECG  seq=21     hr=168.6 spo2=-- nibp=--/-- lat=195us total=30
+[vitalsd] ECG  seq=22     hr=167.4 spo2=-- nibp=--/-- lat=205us total=31
+VitalWatch console dashboard          03:12:06   up 00:01:10
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      6.7s ago   n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     6.7s ago   n=109
+  NIBP   126/80  mmHg             seq 21      9.8s ago   n=22
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   115        1.0s ago    1
+  alarmd    UP       679955   591        0.2s ago    2
+  ecg       UP       679956   436        0.2s ago    2
+  spo2      UP       679957   115        0.7s ago    1
+  nibp      UP       679958   24         0.7s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=23     hr=166.8 spo2=-- nibp=--/-- lat=187us total=32
+[vitalsd] SpO2 seq=6      hr=75.4 spo2=98.2 nibp=--/-- lat=262us total=33
+[vitalsd] ECG  seq=24     hr=169.5 spo2=-- nibp=--/-- lat=212us total=34
+[vitalsd] ECG  seq=25     hr=168.5 spo2=-- nibp=--/-- lat=193us total=35
+[vitalsd] ECG  seq=26     hr=169.0 spo2=-- nibp=--/-- lat=182us total=36
+[vitalsd] ECG  seq=27     hr=168.4 spo2=-- nibp=--/-- lat=250us total=37
+VitalWatch console dashboard          03:12:07   up 00:01:11
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      7.9s ago   n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     7.8s ago   n=109
+  NIBP   126/80  mmHg             seq 21      10.9s ago  n=22
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   117        0.1s ago    1
+  alarmd    UP       679955   597        0.0s ago    2
+  ecg       UP       679956   441        0.0s ago    2
+  spo2      UP       679957   116        0.8s ago    1
+  nibp      UP       679958   24         1.8s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=7      hr=74.9 spo2=97.6 nibp=--/-- lat=148us total=38
+[vitalsd] ECG  seq=28     hr=168.5 spo2=-- nibp=--/-- lat=192us total=39
+[vitalsd] ECG  seq=29     hr=169.3 spo2=-- nibp=--/-- lat=206us total=40
+[vitalsd] ECG  seq=30     hr=167.0 spo2=-- nibp=--/-- lat=197us total=41
+[vitalsd] ECG  seq=31     hr=167.4 spo2=-- nibp=--/-- lat=206us total=42
+VitalWatch console dashboard          03:12:08   up 00:01:12
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      9.0s ago   n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     8.9s ago   n=109
+  NIBP   126/80  mmHg             seq 21      12.0s ago  n=22
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   118        0.2s ago    1
+  alarmd    UP       679955   602        0.1s ago    2
+  ecg       UP       679956   445        0.1s ago    2
+  spo2      UP       679957   117        0.9s ago    1
+  nibp      UP       679958   24         2.9s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=8      hr=75.1 spo2=98.0 nibp=--/-- lat=156us total=43
+[vitalsd] ECG  seq=32     hr=166.9 spo2=-- nibp=--/-- lat=146us total=44
+[vitalsd] ECG  seq=33     hr=167.9 spo2=-- nibp=--/-- lat=189us total=45
+[vitalsd] ECG  seq=34     hr=169.0 spo2=-- nibp=--/-- lat=178us total=46
+[vitalsd] ECG  seq=35     hr=166.7 spo2=-- nibp=--/-- lat=195us total=47
+[vitalsd] SpO2 seq=9      hr=77.4 spo2=98.3 nibp=--/-- lat=132us total=48
+VitalWatch console dashboard          03:12:09   up 00:01:13
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      10.1s ago  n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     10.0s ago  n=109
+  NIBP   126/80  mmHg             seq 21      13.1s ago  n=22
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   119        0.3s ago    1
+  alarmd    UP       679955   608        0.0s ago    2
+  ecg       UP       679956   449        0.2s ago    2
+  spo2      UP       679957   119        0.0s ago    1
+  nibp      UP       679958   24         4.0s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=36     hr=166.7 spo2=-- nibp=--/-- lat=164us total=49
+[vitalsd] ECG  seq=37     hr=166.8 spo2=-- nibp=--/-- lat=207us total=50
+[vitalsd] ECG  seq=38     hr=167.2 spo2=-- nibp=--/-- lat=227us total=51
+[vitalsd] ECG  seq=39     hr=168.6 spo2=-- nibp=--/-- lat=239us total=52
+[vitalsd] SpO2 seq=10     hr=75.9 spo2=98.1 nibp=--/-- lat=166us total=53
+[alarmd] sensor->alarm latency: n=51 min=163us mean=436us max=2803us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         4 ####
+[alarmd]   250-500us        40 ########################################
+[alarmd]   500-1000us        5 #####
+[alarmd]   1000-2000us       1 #
+[alarmd]   2000-5000us       1 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=2      hr=-- spo2=-- nibp=120/79 lat=105us total=54
+[vitalsd] ECG  seq=40     hr=167.4 spo2=-- nibp=--/-- lat=160us total=55
+VitalWatch console dashboard          03:12:10   up 00:01:14
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      11.2s ago  n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     11.1s ago  n=109
+  NIBP   126/80  mmHg             seq 21      14.2s ago  n=22
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   120        0.4s ago    1
+  alarmd    UP       679955   616        0.1s ago    2
+  ecg       UP       679956   454        0.1s ago    2
+  spo2      UP       679957   120        0.1s ago    1
+  nibp      UP       679958   25         0.1s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=41     hr=168.0 spo2=-- nibp=--/-- lat=206us total=56
+[vitalsd] ECG  seq=42     hr=169.4 spo2=-- nibp=--/-- lat=168us total=57
+[vitalsd] ECG  seq=43     hr=167.1 spo2=-- nibp=--/-- lat=192us total=58
+[vitalsd] SpO2 seq=11     hr=77.4 spo2=98.1 nibp=--/-- lat=131us total=59
+[vitalsd] ECG  seq=44     hr=166.8 spo2=-- nibp=--/-- lat=208us total=60
+VitalWatch console dashboard          03:12:11   up 00:01:15
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      12.3s ago  n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     12.3s ago  n=109
+  NIBP   126/80  mmHg             seq 21      15.4s ago  n=22
+         ** SENSOR STALE: no readings for 15s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   121        0.5s ago    1
+  alarmd    UP       679955   621        0.2s ago    2
+  ecg       UP       679956   458        0.2s ago    2
+  spo2      UP       679957   121        0.2s ago    1
+  nibp      UP       679958   25         1.2s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=45     hr=168.2 spo2=-- nibp=--/-- lat=200us total=61
+[watchdog] (+ 121.00s) status: vitalsd=up(pid 663568, restarts 1) | alarmd=up(pid 679955, restarts 2) | ecg=up(pid 679956, restarts 2) | spo2=up(pid 679957, restarts 1) | nibp=up(pid 679958, restarts 1)
+[vitalsd] ECG  seq=46     hr=169.2 spo2=-- nibp=--/-- lat=236us total=62
+[vitalsd] ECG  seq=47     hr=166.7 spo2=-- nibp=--/-- lat=195us total=63
+[vitalsd] SpO2 seq=12     hr=75.9 spo2=98.4 nibp=--/-- lat=162us total=64
+[vitalsd] ECG  seq=48     hr=169.1 spo2=-- nibp=--/-- lat=194us total=65
+[vitalsd] ECG  seq=49     hr=167.1 spo2=-- nibp=--/-- lat=189us total=66
+VitalWatch console dashboard          03:12:12   up 00:01:16
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      13.4s ago  n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     13.4s ago  n=109
+  NIBP   126/80  mmHg             seq 21      16.5s ago  n=22
+         ** SENSOR STALE: no readings for 16s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   122        0.6s ago    1
+  alarmd    UP       679955   627        0.0s ago    2
+  ecg       UP       679956   463        0.0s ago    2
+  spo2      UP       679957   122        0.3s ago    1
+  nibp      UP       679958   25         2.3s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=50     hr=169.4 spo2=-- nibp=--/-- lat=179us total=67
+[vitalsd] ECG  seq=51     hr=168.2 spo2=-- nibp=--/-- lat=259us total=68
+[vitalsd] SpO2 seq=13     hr=75.1 spo2=98.4 nibp=--/-- lat=190us total=69
+[vitalsd] ECG  seq=52     hr=168.7 spo2=-- nibp=--/-- lat=207us total=70
+[vitalsd] ECG  seq=53     hr=167.2 spo2=-- nibp=--/-- lat=197us total=71
+VitalWatch console dashboard          03:12:13   up 00:01:17
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      14.5s ago  n=413
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     14.5s ago  n=109
+  NIBP   126/80  mmHg             seq 21      17.6s ago  n=22
+         ** SENSOR STALE: no readings for 18s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   123        0.8s ago    1
+  alarmd    UP       679955   632        0.1s ago    2
+  ecg       UP       679956   467        0.1s ago    2
+  spo2      UP       679957   123        0.5s ago    1
+  nibp      UP       679958   25         3.4s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=54     hr=169.2 spo2=-- nibp=--/-- lat=236us total=72
+[vitalsd] ECG  seq=55     hr=166.5 spo2=-- nibp=--/-- lat=190us total=73
+[vitalsd] SpO2 seq=14     hr=76.8 spo2=98.5 nibp=--/-- lat=200us total=74
+[vitalsd] ECG  seq=56     hr=168.3 spo2=-- nibp=--/-- lat=195us total=75
+[vitalsd] ECG  seq=57     hr=167.9 spo2=-- nibp=--/-- lat=205us total=76
+VitalWatch console dashboard          03:12:15   up 00:01:18
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      15.6s ago  n=413
+         ** SENSOR STALE: no readings for 16s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     15.6s ago  n=109
+         ** SENSOR STALE: no readings for 16s **
+  NIBP   126/80  mmHg             seq 21      18.7s ago  n=22
+         ** SENSOR STALE: no readings for 19s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   124        0.9s ago    1
+  alarmd    UP     [vitalsd] ECG  seq=58     hr=166.5 spo2=-- nibp=--/-- lat=127us total=77
+  679955   637        0.2s ago    2
+  ecg       UP       679956   471        0.2s ago    2
+  spo2      UP       679957   124        0.6s ago    1
+  nibp      UP       679958   25         4.6s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=59     hr=166.8 spo2=-- nibp=--/-- lat=193us total=78
+[vitalsd] SpO2 seq=15     hr=75.0 spo2=98.2 nibp=--/-- lat=236us total=79
+[alarmd] sensor->alarm latency: n=77 min=163us mean=427us max=2803us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         5 ###
+[alarmd]   250-500us        63 ########################################
+[alarmd]   500-1000us        6 ###
+[alarmd]   1000-2000us       2 #
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=3      hr=-- spo2=-- nibp=122/79 lat=144us total=80
+[vitalsd] ECG  seq=60     hr=168.9 spo2=-- nibp=--/-- lat=233us total=81
+[vitalsd] ECG  seq=61     hr=168.6 spo2=-- nibp=--/-- lat=239us total=82
+[vitalsd] ECG  seq=62     hr=168.7 spo2=-- nibp=--/-- lat=197us total=83
+VitalWatch console dashboard          03:12:16   up 00:01:20
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      16.8s ago  n=413
+         ** SENSOR STALE: no readings for 17s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     16.7s ago  n=109
+         ** SENSOR STALE: no readings for 17s **
+  NIBP   126/80  mmHg             seq 21      19.8s ago  n=22
+         ** SENSOR STALE: no readings for 20s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   125        1.0s ago    1
+  alarmd    UP       679955   645        0.1s ago    2
+  ecg       UP       679956   476        0.1s ago    2
+  spo2      UP       679957   125        0.7s ago    1
+  nibp      UP       679958   26         0.7s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=63     hr=168.2 spo2=-- nibp=--/-- lat=206us total=84
+[vitalsd] SpO2 seq=16     hr=75.6 spo2=97.9 nibp=--/-- lat=201us total=85
+[vitalsd] ECG  seq=64     hr=168.9 spo2=-- nibp=--/-- lat=188us total=86
+[vitalsd] ECG  seq=65     hr=168.0 spo2=-- nibp=--/-- lat=218us total=87
+[vitalsd] ECG  seq=66     hr=168.7 spo2=-- nibp=--/-- lat=188us total=88
+VitalWatch console dashboard          03:12:17   up 00:01:21
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      17.9s ago  n=413
+         ** SENSOR STALE: no readings for 18s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     17.8s ago  n=109
+         ** SENSOR STALE: no readings for 18s **
+  NIBP   126/80  mmHg             seq 21      20.9s ago  n=22
+         ** SENSOR STALE: no readings for 21s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   127        0.1s ago    1
+  alarmd    UP       679955   650        0.2s ago    2
+  ecg       UP       679956   480        0.2s ago    2
+  spo2      UP       679957   126        0.8s ago    1
+  nibp      UP       679958   26         1.8s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=67     hr=167.6 spo2=-- nibp=--/-- lat=190us total=89
+[vitalsd] SpO2 seq=17     hr=74.1 spo2=98.2 nibp=--/-- lat=195us total=90
+[vitalsd] ECG  seq=68     hr=166.7 spo2=-- nibp=--/-- lat=185us total=91
+[vitalsd] ECG  seq=69     hr=166.8 spo2=-- nibp=--/-- lat=202us total=92
+[vitalsd] ECG  seq=70     hr=169.5 spo2=-- nibp=--/-- lat=233us total=93
+[vitalsd] ECG  seq=71     hr=167.3 spo2=-- nibp=--/-- lat=195us total=94
+VitalWatch console dashboard          03:12:18   up 00:01:22
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      19.0s ago  n=413
+         ** SENSOR STALE: no readings for 19s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     18.9s ago  n=109
+         ** SENSOR STALE: no readings for 19s **
+  NIBP   126/80  mmHg             seq 21      22.0s ago  n=22
+         ** SENSOR STALE: no readings for 22s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   128        0.2s ago    1
+  alarmd    UP       679955   656        0.1s ago    2
+  ecg       UP       679956   485        0.1s ago    2
+  spo2      UP       679957   127        0.9s ago    1
+  nibp      UP       679958   26         2.9s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] SpO2 seq=18     hr=75.0 spo2=98.4 nibp=--/-- lat=219us total=95
+[vitalsd] ECG  seq=72     hr=166.5 spo2=-- nibp=--/-- lat=439us total=96
+[vitalsd] ECG  seq=73     hr=168.9 spo2=-- nibp=--/-- lat=185us total=97
+[vitalsd] ECG  seq=74     hr=167.9 spo2=-- nibp=--/-- lat=195us total=98
+[vitalsd] ECG  seq=75     hr=169.4 spo2=-- nibp=--/-- lat=170us total=99
+[vitalsd] SpO2 seq=19     hr=73.0 spo2=98.0 nibp=--/-- lat=206us total=100
+VitalWatch console dashboard          03:12:19   up 00:01:23
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      20.1s ago  n=413
+         ** SENSOR STALE: no readings for 20s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     20.0s ago  n=109
+         ** SENSOR STALE: no readings for 20s **
+  NIBP   126/80  mmHg             seq 21      23.2s ago  n=22
+         ** SENSOR STALE: no readings for 23s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   129        0.3s ago    1
+  alarmd    UP       679955   662        0.0s ago    2
+  ecg       UP       679956   489        0.2s ago    2
+  spo2      UP       679957   129        0.0s ago    1
+  nibp      UP       679958   26         4.0s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=76     hr=168.5 spo2=-- nibp=--/-- lat=269us total=101
+[vitalsd] ECG  seq=77     hr=167.0 spo2=-- nibp=--/-- lat=230us total=102
+[vitalsd] ECG  seq=78     hr=168.7 spo2=-- nibp=--/-- lat=273us total=103
+[vitalsd] ECG  seq=79     hr=169.0 spo2=-- nibp=--/-- lat=189us total=104
+[alarmd] sensor->alarm latency: n=102 min=163us mean=443us max=2803us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         5 ##
+[alarmd]   250-500us        82 ########################################
+[alarmd]   500-1000us       10 ####
+[alarmd]   1000-2000us       4 #
+[alarmd]   2000-5000us       1 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=4      hr=-- spo2=-- nibp=120/80 lat=206us total=105
+[vitalsd] SpO2 seq=20     hr=73.2 spo2=98.2 nibp=--/-- lat=844us total=106
+[vitalsd] ECG  seq=80     hr=168.9 spo2=-- nibp=--/-- lat=200us total=107
+VitalWatch console dashboard          03:12:20   up 00:01:24
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      21.2s ago  n=413
+         ** SENSOR STALE: no readings for 21s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     21.2s ago  n=109
+         ** SENSOR STALE: no readings for 21s **
+  NIBP   126/80  mmHg             seq 21      24.3s ago  n=22
+         ** SENSOR STALE: no readings for 24s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   130        0.4s ago    1
+  alarmd    UP       679955   670        0.0s ago    2
+  ecg       UP       679956   494        0.0s ago    2
+  spo2      UP       679957   130        0.1s ago    1
+  nibp      UP       679958   27         0.1s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=81     hr=166.7 spo2=-- nibp=--/-- lat=300us total=108
+[vitalsd] ECG  seq=82     hr=166.5 spo2=-- nibp=--/-- lat=181us total=109
+[vitalsd] ECG  seq=83     hr=167.4 spo2=-- nibp=--/-- lat=157us total=110
+[vitalsd] SpO2 seq=21     hr=71.1 spo2=98.5 nibp=--/-- lat=293us total=111
+[vitalsd] ECG  seq=84     hr=168.3 spo2=-- nibp=--/-- lat=190us total=112
+VitalWatch console dashboard          03:12:21   up 00:01:25
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      22.3s ago  n=413
+         ** SENSOR STALE: no readings for 22s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     22.3s ago  n=109
+         ** SENSOR STALE: no readings for 22s **
+  NIBP   126/80  mmHg             seq 21      25.4s ago  n=22
+         ** SENSOR STALE: no readings for 25s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   131        0.5s ago    1
+  alarmd    UP       679955   675        0.1s ago    2
+  ecg       UP       679956   498        0.1s ago    2
+  spo2      UP       679957   131        0.2s ago    1
+  nibp      UP       679958   27         1.2s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=85     hr=168.7 spo2=-- nibp=--/-- lat=242us total=113
+[vitalsd] ECG  seq=86     hr=168.5 spo2=-- nibp=--/-- lat=227us total=114
+[vitalsd] ECG  seq=87     hr=168.3 spo2=-- nibp=--/-- lat=188us total=115
+[vitalsd] SpO2 seq=22     hr=72.3 spo2=98.0 nibp=--/-- lat=239us total=116
+[vitalsd] ECG  seq=88     hr=167.7 spo2=-- nibp=--/-- lat=217us total=117
+VitalWatch console dashboard          03:12:22   up 00:01:26
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      23.4s ago  n=413
+         ** SENSOR STALE: no readings for 23s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     23.4s ago  n=109
+         ** SENSOR STALE: no readings for 23s **
+  NIBP   126/80  mmHg             seq 21      26.5s ago  n=22
+         ** SENSOR STALE: no readings for 26s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   132        0.7s ago    1
+  alarmd    UP       679955   680        0.2s ago    2
+  ecg       UP       679956   502        0.2s ago    2
+  spo2      UP       679957   132        0.3s ago    1
+  nibp      UP       679958   27         2.3s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=89     hr=168.3 spo2=-- nibp=--/-- lat=204us total=118
+[vitalsd] ECG  seq=90     hr=169.0 spo2=-- nibp=--/-- lat=232us total=119
+[vitalsd] ECG  seq=91     hr=166.8 spo2=-- nibp=--/-- lat=180us total=120
+[vitalsd] SpO2 seq=23     hr=69.5 spo2=98.1 nibp=--/-- lat=184us total=121
+[vitalsd] ECG  seq=92     hr=169.1 spo2=-- nibp=--/-- lat=239us total=122
+[vitalsd] ECG  seq=93     hr=167.2 spo2=-- nibp=--/-- lat=188us total=123
+VitalWatch console dashboard          03:12:23   up 00:01:27
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      24.5s ago  n=413
+         ** SENSOR STALE: no readings for 25s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     24.5s ago  n=109
+         ** SENSOR STALE: no readings for 24s **
+  NIBP   126/80  mmHg             seq 21      27.6s ago  n=22
+         ** SENSOR STALE: no readings for 28s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   133        0.8s ago    1
+  alarmd    UP       679955   686        0.1s ago    2
+  ecg       UP       679956   507        0.1s ago    2
+  spo2      UP       679957   133        0.5s ago    1
+  nibp      UP       679958   27         3.5s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=94     hr=166.8 spo2=-- nibp=--/-- lat=216us total=124
+[vitalsd] ECG  seq=95     hr=166.6 spo2=-- nibp=--/-- lat=233us total=125
+[vitalsd] SpO2 seq=24     hr=70.9 spo2=97.9 nibp=--/-- lat=188us total=126
+[vitalsd] ECG  seq=96     hr=167.3 spo2=-- nibp=--/-- lat=246us total=127
+[vitalsd] ECG  seq=97     hr=166.6 spo2=-- nibp=--/-- lat=213us total=128
+VitalWatch console dashboard          03:12:25   up 00:01:28
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      25.7s ago  n=413
+         ** SENSOR STALE: no readings for 26s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     25.6s ago  n=109
+         ** SENSOR STALE: no readings for 26s **
+  NIBP   126/80  mmHg             seq 21      28.7s ago  n=22
+         ** SENSOR STALE: no readings for 29s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   134        0.9s ago    1
+  alarmd    UP       679955   691        0.2s ago    2
+  ecg       UP       679956   511        0.2s ago    2
+  spo2      UP       679957   134        0.6s ago    1
+  nibp      UP       679958   27         4.6s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=98     hr=167.8 spo2=-- nibp=--/-- lat=201us total=129
+[vitalsd] ECG  seq=99     hr=168.7 spo2=-- nibp=--/-- lat=268us total=130
+[alarmd] sensor->alarm latency: n=128 min=163us mean=516us max=4564us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         5 ##
+[alarmd]   250-500us        99 ########################################
+[alarmd]   500-1000us       15 ######
+[alarmd]   1000-2000us       6 ##
+[alarmd]   2000-5000us       3 #
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=5      hr=-- spo2=-- nibp=120/79 lat=197us total=131
+[vitalsd] SpO2 seq=25     hr=70.0 spo2=98.2 nibp=--/-- lat=91us total=132
+[vitalsd] ECG  seq=100    hr=169.4 spo2=-- nibp=--/-- lat=239us total=133
+[vitalsd] ECG  seq=101    hr=168.6 spo2=-- nibp=--/-- lat=229us total=134
+[vitalsd] ECG  seq=102    hr=166.8 spo2=-- nibp=--/-- lat=194us total=135
+VitalWatch console dashboard          03:12:26   up 00:01:30
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      26.8s ago  n=413
+         ** SENSOR STALE: no readings for 27s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     26.7s ago  n=109
+         ** SENSOR STALE: no readings for 27s **
+  NIBP   126/80  mmHg             seq 21      29.8s ago  n=22
+         ** SENSOR STALE: no readings for 30s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   136        0.0s ago    1
+  alarmd    UP       679955   699        0.0s ago    2
+  ecg       UP       679956   516        0.0s ago    2
+  spo2      UP       679957   135        0.7s ago    1
+  nibp      UP       679958   28         0.7s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=103    hr=166.5 spo2=-- nibp=--/-- lat=197us total=136
+[vitalsd] SpO2 seq=26     hr=69.8 spo2=98.2 nibp=--/-- lat=181us total=137
+[vitalsd] ECG  seq=104    hr=168.2 spo2=-- nibp=--/-- lat=216us total=138
+[vitalsd] ECG  seq=105    hr=168.7 spo2=-- nibp=--/-- lat=201us total=139
+[watchdog] (+ 136.03s) status: vitalsd=up(pid 663568, restarts 1) | alarmd=up(pid 679955, restarts 2) | ecg=up(pid 679956, restarts 2) | spo2=up(pid 679957, restarts 1) | nibp=up(pid 679958, restarts 1)
+[vitalsd] ECG  seq=106    hr=167.2 spo2=-- nibp=--/-- lat=203us total=140
+VitalWatch console dashboard          03:12:27   up 00:01:31
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      27.9s ago  n=413
+         ** SENSOR STALE: no readings for 28s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     27.8s ago  n=109
+         ** SENSOR STALE: no readings for 28s **
+  NIBP   126/80  mmHg             seq 21      31.0s ago  n=22
+         ** SENSOR STALE: no readings for 31s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   137        0.1s ago    1
+  alarmd    UP       679955   704        0.1s ago    2
+  ecg       UP       679956   520        0.1s ago    2
+  spo2      UP       679957   136        0.8s ago    1
+  nibp      UP       679958   28         1.8s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=107    hr=167.7 spo2=-- nibp=--/-- lat=183us total=141
+[vitalsd] SpO2 seq=27     hr=68.1 spo2=97.9 nibp=--/-- lat=163us total=142
+[vitalsd] ECG  seq=108    hr=168.7 spo2=-- nibp=--/-- lat=260us total=143
+[vitalsd] ECG  seq=109    hr=167.5 spo2=-- nibp=--/-- lat=215us total=144
+[vitalsd] ECG  seq=110    hr=169.1 spo2=-- nibp=--/-- lat=190us total=145
+VitalWatch console dashboard          03:12:28   up 00:01:32
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      29.0s ago  n=413
+         ** SENSOR STALE: no readings for 29s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     29.0s ago  n=109
+         ** SENSOR STALE: no readings for 29s **
+  NIBP   126/80  mmHg             seq 21      32.1s ago  n=22
+         ** SENSOR STALE: no readings for 32s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   138        0.2s ago    1
+  alarmd    UP       679955   709        0.2s ago    2
+  ecg       UP       679956   524        0.2s ago    2
+  spo2      UP       679957   137        0.9s ago    1
+  nibp      UP       679958   28         2.9s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=111    hr=166.6 spo2=-- nibp=--/-- lat=152us total=146
+[vitalsd] SpO2 seq=28     hr=67.1 spo2=98.1 nibp=--/-- lat=202us total=147
+[vitalsd] ECG  seq=112    hr=166.8 spo2=-- nibp=--/-- lat=199us total=148
+[vitalsd] ECG  seq=113    hr=169.0 spo2=-- nibp=--/-- lat=200us total=149
+[vitalsd] ECG  seq=114    hr=169.2 spo2=-- nibp=--/-- lat=237us total=150
+[vitalsd] ECG  seq=115    hr=167.8 spo2=-- nibp=--/-- lat=212us total=151
+[vitalsd] SpO2 seq=29     hr=66.8 spo2=97.7 nibp=--/-- lat=222us total=152
+VitalWatch console dashboard          03:12:29   up 00:01:33
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      30.1s ago  n=413
+         ** SENSOR STALE: no readings for 30s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     30.1s ago  n=109
+         ** SENSOR STALE: no readings for 30s **
+  NIBP   126/80  mmHg             seq 21      33.2s ago  n=22
+         ** SENSOR STALE: no readings for 33s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   139        0.3s ago    1
+  alarmd    UP       679955   716        0.0s ago    2
+  ecg       UP       679956   529        0.1s ago    2
+  spo2      UP       679957   139        0.0s ago    1
+  nibp      UP       679958   28         4.0s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=116    hr=168.1 spo2=-- nibp=--/-- lat=216us total=153
+[vitalsd] ECG  seq=117    hr=167.8 spo2=-- nibp=--/-- lat=241us total=154
+[vitalsd] ECG  seq=118    hr=168.9 spo2=-- nibp=--/-- lat=195us total=155
+[vitalsd] ECG  seq=119    hr=167.1 spo2=-- nibp=--/-- lat=189us total=156
+[alarmd] sensor->alarm latency: n=154 min=163us mean=490us max=4564us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         6 #
+[alarmd]   250-500us       124 ########################################
+[alarmd]   500-1000us       15 ####
+[alarmd]   1000-2000us       6 #
+[alarmd]   2000-5000us       3 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=6      hr=-- spo2=-- nibp=117/78 lat=181us total=157
+[vitalsd] SpO2 seq=30     hr=66.0 spo2=97.9 nibp=--/-- lat=188us total=158
+VitalWatch console dashboard          03:12:30   up 00:01:34
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      31.2s ago  n=413
+         ** SENSOR STALE: no readings for 31s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     31.2s ago  n=109
+         ** SENSOR STALE: no readings for 31s **
+  NIBP   126/80  mmHg             seq 21      34.3s ago  n=22
+         ** SENSOR STALE: no readings for 34s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   140        0.4s ago    1
+  alarmd    UP       679955   723        0.1s ago    2
+  ecg       UP       679956   533        0.2s ago    2
+  spo2      UP       679957   140        0.1s ago    1
+  nibp      UP       679958   29         0.1s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=120    hr=169.2 spo2=-- nibp=--/-- lat=239us total=159
+[vitalsd] ECG  seq=121    hr=168.3 spo2=-- nibp=--/-- lat=202us total=160
+[vitalsd] ECG  seq=122    hr=168.7 spo2=-- nibp=--/-- lat=211us total=161
+[vitalsd] ECG  seq=123    hr=166.9 spo2=-- nibp=--/-- lat=186us total=162
+[vitalsd] SpO2 seq=31     hr=67.6 spo2=97.4 nibp=--/-- lat=193us total=163
+[vitalsd] ECG  seq=124    hr=168.4 spo2=-- nibp=--/-- lat=203us total=164
+VitalWatch console dashboard          03:12:31   up 00:01:35
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      32.3s ago  n=413
+         ** SENSOR STALE: no readings for 32s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     32.3s ago  n=109
+         ** SENSOR STALE: no readings for 32s **
+  NIBP   126/80  mmHg             seq 21      35.4s ago  n=22
+         ** SENSOR STALE: no readings for 35s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   141        0.5s ago    1
+  alarmd    UP       679955   729        0.0s ago    2
+  ecg       UP       679956   538        0.0s ago    2
+  spo2      UP       679957   141        0.2s ago    1
+  nibp      UP       679958   29         1.2s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=125    hr=169.3 spo2=-- nibp=--/-- lat=227us total=165
+[vitalsd] ECG  seq=126    hr=168.9 spo2=-- nibp=--/-- lat=182us total=166
+[vitalsd] ECG  seq=127    hr=167.3 spo2=-- nibp=--/-- lat=207us total=167
+[vitalsd] SpO2 seq=32     hr=67.5 spo2=97.3 nibp=--/-- lat=240us total=168
+[vitalsd] ECG  seq=128    hr=168.6 spo2=-- nibp=--/-- lat=199us total=169
+VitalWatch console dashboard          03:12:32   up 00:01:36
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      33.4s ago  n=413
+         ** SENSOR STALE: no readings for 33s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     33.4s ago  n=109
+         ** SENSOR STALE: no readings for 33s **
+  NIBP   126/80  mmHg             seq 21      36.5s ago  n=22
+         ** SENSOR STALE: no readings for 36s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   142        0.6s ago    1
+  alarmd    UP       679955   734        0.1s ago    2
+  ecg       UP       679956   542        0.1s ago    2
+  spo2      UP       679957   142        0.3s ago    1
+  nibp      UP       679958   29         2.3s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=129    hr=168.4 spo2=-- nibp=--/-- lat=242us total=170
+[vitalsd] ECG  seq=130    hr=169.2 spo2=-- nibp=--/-- lat=177us total=171
+[vitalsd] ECG  seq=131    hr=168.4 spo2=-- nibp=--/-- lat=223us total=172
+[vitalsd] SpO2 seq=33     hr=65.8 spo2=97.4 nibp=--/-- lat=204us total=173
+[vitalsd] ECG  seq=132    hr=168.0 spo2=-- nibp=--/-- lat=178us total=174
+VitalWatch console dashboard          03:12:33   up 00:01:37
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      34.5s ago  n=413
+         ** SENSOR STALE: no readings for 35s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     34.5s ago  n=109
+         ** SENSOR STALE: no readings for 34s **
+  NIBP   126/80  mmHg             seq 21      37.6s ago  n=22
+         ** SENSOR STALE: no readings for 38s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   143        0.8s ago    1
+  alarmd    UP       679955   739        0.2s ago    2
+  ecg       UP       679956   546        0.2s ago    2
+  spo2      UP       679957   143        0.4s ago    1
+  nibp      UP       679958   29         3.5s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=133    hr=169.0 spo2=-- nibp=--/-- lat=187us total=175
+[vitalsd] ECG  seq=134    hr=169.2 spo2=-- nibp=--/-- lat=489us total=176
+[vitalsd] ECG  seq=135    hr=167.7 spo2=-- nibp=--/-- lat=187us total=177
+[vitalsd] SpO2 seq=34     hr=67.0 spo2=97.8 nibp=--/-- lat=192us total=178
+[vitalsd] ECG  seq=136    hr=167.9 spo2=-- nibp=--/-- lat=233us total=179
+[vitalsd] ECG  seq=137    hr=167.3 spo2=-- nibp=--/-- lat=195us total=180
+VitalWatch console dashboard          03:12:35   up 00:01:38
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      35.6s ago  n=413
+         ** SENSOR STALE: no readings for 36s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     35.6s ago  n=109
+         ** SENSOR STALE: no readings for 36s **
+  NIBP   126/80  mmHg             seq 21      38.7s ago  n=22
+         ** SENSOR STALE: no readings for 39s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   144        0.9s ago    1
+  alarmd    UP       679955   745        0.1s ago    2
+  ecg       UP       679956   551        0.1s ago    2
+  spo2      UP       679957   144        0.5s ago    1
+  nibp      UP       679958   29         4.6s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=138    hr=168.2 spo2=-- nibp=--/-- lat=202us total=181
+[vitalsd] ECG  seq=139    hr=169.0 spo2=-- nibp=--/-- lat=179us total=182
+[alarmd] sensor->alarm latency: n=180 min=163us mean=476us max=4564us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         6 #
+[alarmd]   250-500us       149 ########################################
+[alarmd]   500-1000us       16 ####
+[alarmd]   1000-2000us       6 #
+[alarmd]   2000-5000us       3 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=7      hr=-- spo2=-- nibp=118/80 lat=122us total=183
+[vitalsd] SpO2 seq=35     hr=67.2 spo2=97.7 nibp=--/-- lat=163us total=184
+[vitalsd] ECG  seq=140    hr=169.0 spo2=-- nibp=--/-- lat=174us total=185
+[vitalsd] ECG  seq=141    hr=168.0 spo2=-- nibp=--/-- lat=173us total=186
+VitalWatch console dashboard          03:12:36   up 00:01:40
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      36.8s ago  n=413
+         ** SENSOR STALE: no readings for 37s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     36.7s ago  n=109
+         ** SENSOR STALE: no readings for 37s **
+  NIBP   126/80  mmHg             seq 21      39.8s ago  n=22
+         ** SENSOR STALE: no readings for 40s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   145        1.0s ago    1
+  alarmd    UP       679955   752        0.2s ago    2
+  ecg       UP       679956   555        0.2s ago    2
+  spo2      UP       679957   145        0.7s ago    1
+  nibp      UP       679958   30         0.7s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=142    hr=167.2 spo2=-- nibp=--/-- lat=196us total=187
+[vitalsd] ECG  seq=143    hr=168.9 spo2=-- nibp=--/-- lat=243us total=188
+[vitalsd] SpO2 seq=36     hr=67.4 spo2=97.7 nibp=--/-- lat=210us total=189
+[vitalsd] ECG  seq=144    hr=167.9 spo2=-- nibp=--/-- lat=201us total=190
+[vitalsd] ECG  seq=145    hr=169.1 spo2=-- nibp=--/-- lat=206us total=191
+[vitalsd] ECG  seq=146    hr=169.1 spo2=-- nibp=--/-- lat=200us total=192
+VitalWatch console dashboard          03:12:37   up 00:01:41
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      37.9s ago  n=413
+         ** SENSOR STALE: no readings for 38s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     37.8s ago  n=109
+         ** SENSOR STALE: no readings for 38s **
+  NIBP   126/80  mmHg             seq 21      40.9s ago  n=22
+         ** SENSOR STALE: no readings for 41s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   147        0.1s ago    1
+  alarmd    UP       679955   758        0.0s ago    2
+  ecg       UP       679956   560        0.0s ago    2
+  spo2      UP       679957   146        0.8s ago    1
+  nibp      UP       679958   30         1.8s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=147    hr=168.8 spo2=-- nibp=--/-- lat=206us total=193
+[vitalsd] SpO2 seq=37     hr=66.9 spo2=97.1 nibp=--/-- lat=182us total=194
+[vitalsd] ECG  seq=148    hr=167.8 spo2=-- nibp=--/-- lat=190us total=195
+[vitalsd] ECG  seq=149    hr=166.8 spo2=-- nibp=--/-- lat=196us total=196
+[vitalsd] ECG  seq=150    hr=168.5 spo2=-- nibp=--/-- lat=211us total=197
+VitalWatch console dashboard          03:12:38   up 00:01:42
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      39.0s ago  n=413
+         ** SENSOR STALE: no readings for 39s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     38.9s ago  n=109
+         ** SENSOR STALE: no readings for 39s **
+  NIBP   126/80  mmHg             seq 21      42.0s ago  n=22
+         ** SENSOR STALE: no readings for 42s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   148        0.2s ago    1
+  alarmd    UP       679955   763        0.1s ago    2
+  ecg       UP       679956   564        0.1s ago    2
+  spo2      UP       679957   147        0.9s ago    1
+  nibp      UP       679958   30         2.9s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vitalsd] ECG  seq=151    hr=167.5 spo2=-- nibp=--/-- lat=216us total=198
+[vitalsd] SpO2 seq=38     hr=68.1 spo2=97.3 nibp=--/-- lat=151us total=199
+[vitalsd] ECG  seq=152    hr=168.1 spo2=-- nibp=--/-- lat=206us total=200
+[vitalsd] ECG  seq=153    hr=166.6 spo2=-- nibp=--/-- lat=214us total=201
+[vitalsd] ECG  seq=154    hr=168.8 spo2=-- nibp=--/-- lat=238us total=202
+slay vwdash
+VitalWatch console dashboard          03:12:39   up 00:01:43
+==================================================================
+ PATIENT VITALS (latest per sensor, vitals ring)
+  ECG    HR  168.6 bpm              seq 61      40.1s ago  n=413
+         ** SENSOR STALE: no readings for 40s **
+  SpO2   SpO2  97.0 %  pulse   73.6 bpm  seq 108     40.0s ago  n=109
+         ** SENSOR STALE: no readings for 40s **
+  NIBP   126/80  mmHg             seq 21      43.1s ago  n=22
+         ** SENSOR STALE: no readings for 43s **
+
+ ALARM STATE: CRITICAL   (HR <50 bpm)
+  HR        CRITICAL   73.6 bpm   HR <50 bpm
+  SpO2      OK         97.0 %     in range
+  NIBPsys   OK          126 mmHg  in range
+  NIBPdia   OK           80 mmHg  in range
+
+ SENSOR->EVAL LATENCY (live ring drain, sensor ClockCycles basis)
+  n=311  last=7903us  mean=6105us  max=20003us
+
+ PIPELINE (watchdog heartbeat table)
+  component state     pid      beats      last beat   restarts*
+  vitalsd   UP       663568   149        0.3s ago    1
+  alarmd    UP       679955   768        0.2s ago    2
+  ecg       UP       679956   568        0.2s ago    2
+  spo2      UP       679957   148        1.0s ago    1
+  nibp      UP       679958   30         4.0s ago    1
+  * restarts counted from pid changes since this dashboard started
+==================================================================
+
+[vwdash] dashboard stopping - 94 frames, 544 readings drained, latency n=311
+[vitalsd] ECG  seq=155    hr=167.3 spo2=-- nibp=--/-- lat=142us total=203
+# [vitalsd] SpO2 seq=39     hr=67.4 spo2=96.9 nibp=--/-- lat=160us total=204
+[vitalsd] ECG  seq=156    hr=167.3 spo2=-- nibp=--/-- lat=208us total=205
+[vitalsd] ECG  seq=157    hr=167.8 spo2=-- nibp=--/-- lat=215us total=206
+[vitalsd] ECG  seq=158    hr=167.2 spo2=-- nibp=--/-- lat=223us total=207
+[alarmd] sensor->alarm latency: n=205 min=163us mean=464us max=4564us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         6 #
+[alarmd]   250-500us       173 ########################################
+[alarmd]   500-1000us       17 ###
+[alarmd]   1000-2000us       6 #
+[alarmd]   2000-5000us       3 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[vitalsd] NIBP seq=8      hr=-- spo2=-- nibp=122/81 lat=180us total=208
+[vitalsd] ECG  seq=159    hr=169.5 spo2=-- nibp=--/-- lat=108us total=209
+[vitalsd] SpO2 seq=40     hr=69.2 spo2=97.5 nibp=--/-- lat=103us total=210
+[vitalsd] ECG  seq=160    hr=166.9 spo2=-- nibp=--/-- lat=156us total=211
+[vitalsd] ECG  seq=161    hr=168.2 spo2=-- nibp=--/-- lat=279us total=212
+[vitalsd] ECG  seq=162    hr=168.5 spo2=-- nibp=--/-- lat=228us total=213
+[vitalsd] ECG  seq=163    hr=167.5 spo2=-- nibp=--/-- lat=229us total=214
+[vitalsd] SpO2 seq=41     hr=69.1 spo2=97.0 nibp=--/-- lat=134us total=215
+[vitalsd] ECG  seq=164    hr=168.7 spo2=-- nibp=--/-- lat=149us total=216
+[vitalsd] ECG  seq=165    hr=169.4 spo2=-- nibp=--/-- lat=282us total=217
+[watchdog] (+ 151.07s) status: vitalsd=up(pid 663568, restarts 1) | alarmd=up(pid 679955, restarts 2) | ecg=up(pid 679956, restarts 2) | spo2=up(pid 679957, restarts 1) | nibp=up(pid 679958, restarts 1)
+[vitalsd] ECG  seq=166    hr=168.7 spo2=-- nibp=--/-- lat=235us total=218
+[vitalsd] ECG  seq=167    hr=166.6 spo2=-- nibp=--/-- lat=216us total=219
+[vitalsd] SpO2 seq=42     hr=70.8 spo2=96.7 nibp=--/-- lat=82us total=220
+[vitalsd] ECG  seq=168    hr=166.5 spo2=-- nibp=--/-- lat=284us total=221
+[vitalsd] ECG  seq=169    hr=168.1 spo2=-- nibp=--/-- lat=214us total=222
+[vitalsd] ECG  seq=170    hr=167.4 spo2=-- nibp=--/-- lat=228us total=223
+slay watchdogd
+[watchdog] 03:12:43.441 (+ 152.50s) watchdog stopping - shutting the pipeline down
+[2] + Done                 /data/vitalwatch/vwdash --plain 1000 
+# [vitalsd] SpO2 seq=43     hr=69.7 spo2=97.0 nibp=--/-- lat=196us total=224
+[vitalsd] ECG  seq=171    hr=167.2 spo2=-- nibp=--/-- lat=89us total=225
+[alarmd] supervisor stopping - 223 readings evaluated, alarms raised: HR=2 SpO2=0 NIBPsys=0 NIBPdia=0
+[alarmd] sensor->alarm latency: n=223 min=163us mean=457us max=4564us
+[alarmd]   0-100us           0 
+[alarmd]   100-250us         9 #
+[alarmd]   250-500us       185 ########################################
+[alarmd]   500-1000us       20 ####
+[alarmd]   1000-2000us       6 #
+[alarmd]   2000-5000us       3 
+[alarmd]   5000-10000us      0 
+[alarmd]   >=10000us         0 
+[watchdog] summary: vitalsd restarts=1 alarmd restarts=2 ecg restarts=2 spo2 restarts=1 nibp restarts=1 - total supervised runtime 153.0s

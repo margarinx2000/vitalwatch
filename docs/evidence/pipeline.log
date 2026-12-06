@@ -1,0 +1,25 @@
+/data/vitalwatch/vitalsd &
+[1] 618498
+# [vitalsd] /dev/vitals resource manager up (pid 618498)
+/data/vitalwatch/sensor_sim ecg 8
+[sensor_sim] ecg -> /dev/vitals, 8 readings at 4.0 Hz
+[vitalsd] ECG  seq=0      hr=73.4 spo2=-- nibp=--/-- lat=1048us total=1
+[vitalsd] ECG  seq=1      hr=72.2 spo2=-- nibp=--/-- lat=383us total=2
+[vitalsd] ECG  seq=2      hr=71.6 spo2=-- nibp=--/-- lat=239us total=3
+[vitalsd] ECG  seq=3      hr=71.3 spo2=-- nibp=--/-- lat=204us total=4
+[vitalsd] ECG  seq=4      hr=73.1 spo2=-- nibp=--/-- lat=234us total=5
+[vitalsd] ECG  seq=5      hr=71.6 spo2=-- nibp=--/-- lat=229us total=6
+[vitalsd] ECG  seq=6      hr=73.6 spo2=-- nibp=--/-- lat=244us total=7
+[vitalsd] ECG  seq=7      hr=72.2 spo2=-- nibp=--/-- lat=368us total=8
+[sensor_sim] ecg done (8 readings)
+# /data/vitalwatch/sensor_sim spo2 3; echo ===; cat /dev/vitals
+[sensor_sim] spo2 -> /dev/vitals, 3 readings at 1.0 Hz
+[vitalsd] SpO2 seq=0      hr=71.2 spo2=97.2 nibp=--/-- lat=275us total=9
+[vitalsd] SpO2 seq=1      hr=73.2 spo2=97.7 nibp=--/-- lat=236us total=10
+[vitalsd] SpO2 seq=2      hr=73.6 spo2=97.8 nibp=--/-- lat=255us total=11
+[sensor_sim] spo2 done (3 readings)
+===
+VitalWatch /dev/vitals snapshot (total readings: 11)
+ECG  count=8        last_seq=7      hr_x10=722 spo2_x10=-1 nibp=-1/-1 lat_us=368 max_lat_us=1048
+SpO2 count=3        last_seq=2      hr_x10=736 spo2_x10=978 nibp=-1/-1 lat_us=255 max_lat_us=275
+# 
