@@ -2,10 +2,11 @@
 # Placeholder for local list of files to add to data partition
 
 # VitalWatch binaries -> /data/vitalwatch/ on the target
+# (paths are relative to the vm/ project dir, so any clone builds as-is)
 [uid=0 gid=0 dperms=755 type=dir] vitalwatch
-[uid=0 gid=0 perms=755] vitalwatch/vitalsd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/vitalsd
-[uid=0 gid=0 perms=755] vitalwatch/sensor_sim=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/sensor_sim
-[uid=0 gid=0 perms=755] vitalwatch/alarmd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/alarmd
-[uid=0 gid=0 perms=755] vitalwatch/watchdogd=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/watchdogd
-[uid=0 gid=0 perms=755] vitalwatch/fault_inject=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/fault_inject
-[uid=0 gid=0 perms=755] vitalwatch/vwdash=/home/hatch/workspace/qnx-hackathon/vitalwatch/build/x86_64/vwdash
+[uid=0 gid=0 perms=755] vitalwatch/vitalsd=../build/x86_64/vitalsd
+[uid=0 gid=0 perms=755] vitalwatch/sensor_sim=../build/x86_64/sensor_sim
+[uid=0 gid=0 perms=755] vitalwatch/alarmd=../build/x86_64/alarmd
+[uid=0 gid=0 perms=755] vitalwatch/watchdogd=../build/x86_64/watchdogd
+[uid=0 gid=0 perms=755] vitalwatch/fault_inject=../build/x86_64/fault_inject
+[uid=0 gid=0 perms=755] vitalwatch/vwdash=../build/x86_64/vwdash

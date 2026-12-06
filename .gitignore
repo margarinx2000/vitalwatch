@@ -2,3 +2,4 @@ build/
 vm/output/
 vm/local/qemu-options
 *.o
+vm/local/misc_files/

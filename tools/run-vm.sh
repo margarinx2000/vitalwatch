@@ -1,14 +1,23 @@
 #!/bin/bash
 # Launch the VitalWatch QNX VM headless (serial console on /tmp/vw-serial.sock).
-# QEMU lives in ~/qnx/qemu-host (extracted .debs) because this VM's root
-# overlay does not persist apt installs across exec sessions.
-QH=~/qnx/qemu-host
-export LD_LIBRARY_PATH=$QH/usr/lib/x86_64-linux-gnu:$QH/lib/x86_64-linux-gnu
-export QEMU_MODULE_DIR=$QH/usr/lib/x86_64-linux-gnu/qemu
-cd ~/workspace/qnx-hackathon/vitalwatch/vm
+# Works from any clone location: the VM dir is resolved from this script.
+#
+# QEMU: prefers the pinned extraction in ~/qnx/qemu-host when present
+# (the dev VM this project was built on does not persist apt installs
+# across sessions, so QEMU 8.2.2 lives there extracted from .debs);
+# otherwise falls back to a system qemu-system-x86_64.
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+cd "$SCRIPT_DIR/../vm" || exit 1
 rm -f /tmp/vw-serial.sock /tmp/vw-mon.sock
-exec $QH/usr/bin/qemu-system-x86_64 \
-  -L $QH/usr/share/qemu -L $QH/usr/share/seabios \
+QH=~/qnx/qemu-host
+if [ -x "$QH/usr/bin/qemu-system-x86_64" ]; then
+  export LD_LIBRARY_PATH=$QH/usr/lib/x86_64-linux-gnu:$QH/lib/x86_64-linux-gnu
+  export QEMU_MODULE_DIR=$QH/usr/lib/x86_64-linux-gnu/qemu
+  QEMU=("$QH/usr/bin/qemu-system-x86_64" -L "$QH/usr/share/qemu" -L "$QH/usr/share/seabios")
+else
+  QEMU=(qemu-system-x86_64)
+fi
+exec "${QEMU[@]}" \
   -m 1G -smp 2 -cpu max \
   -kernel output/ifs.bin \
   -drive file=output/disk-qemu,if=ide,format=raw \
